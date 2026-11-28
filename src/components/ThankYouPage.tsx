@@ -199,7 +199,9 @@ export default function ThankYouPage({
               <div className="w-11 h-11 rounded-sm overflow-hidden bg-[#FAF7F2] border border-stone-200 p-1 flex items-center justify-center flex-shrink-0">
                 <img
                   src={BRAND.logoUrl}
-                  alt={`${BRAND.name} Logo`}
+                  alt={`${BRAND.name} Private Bali Ubud Tours Logo`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain"
                   referrerPolicy="no-referrer"
                 />
@@ -229,6 +231,8 @@ export default function ThankYouPage({
             <img
               src={booking.experienceImage}
               alt={booking.experienceTitle}
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               className="w-full sm:w-28 h-36 sm:h-20 object-cover rounded-sm border border-stone-200 flex-shrink-0"
             />

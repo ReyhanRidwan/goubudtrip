@@ -914,7 +914,9 @@ Halo Tim ${BRAND.name}, saya ingin mengonfirmasi ketersediaan dan pemesanan untu
                       <div className="w-12 h-12 rounded-sm overflow-hidden bg-[#FAF7F2] border border-stone-200 p-1 flex items-center justify-center flex-shrink-0">
                         <img
                           src={BRAND.logoUrl}
-                          alt={`${BRAND.name} Logo`}
+                          alt={`${BRAND.name} Private Bali Ubud Tours Logo`}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-contain"
                           referrerPolicy="no-referrer"
                         />

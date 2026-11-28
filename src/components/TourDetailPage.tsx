@@ -372,7 +372,8 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                 <img
                   src={galleryImages[1]}
                   alt={`${experience.title} - 2`}
-                  loading="eager"
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
@@ -411,7 +412,8 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                   <img
                     src={imgUrl}
                     alt={`${experience.title} - ${idx + 2}`}
-                    loading="eager"
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
@@ -1233,6 +1235,8 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
             <img
               src={galleryImages[lightboxIndex]}
               alt={`${experience.title} - ${lightboxIndex + 1}`}
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               className="max-h-[70vh] max-w-full w-auto object-contain rounded-lg border border-gold-400/20 shadow-2xl"
             />
@@ -1270,7 +1274,9 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                 >
                   <img
                     src={imgUrl}
-                    alt=""
+                    alt={`${experience.title} thumbnail ${idx + 1}`}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
                   />

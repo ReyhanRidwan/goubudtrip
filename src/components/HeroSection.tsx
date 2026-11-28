@@ -4,6 +4,7 @@ import { ChevronDown } from 'lucide-react';
 import { Experience } from '../types';
 import { getHeroExperiences } from '../data';
 import { useLanguage } from '../i18n';
+import { getPathForRoute } from '../routes';
 import TourImageSlider from './TourImageSlider';
 
 interface HeroSectionProps {
@@ -251,7 +252,7 @@ export default function HeroSection({
             {currentExp.images && currentExp.images.length > 1 ? (
               <TourImageSlider
                 images={currentExp.images}
-                alt={currentExp.tagline}
+                alt={`${currentExp.title} — ${currentExp.tagline}`}
                 variant="hero"
                 autoPlayInterval={2600}
                 loading="eager"
@@ -260,7 +261,7 @@ export default function HeroSection({
             ) : (
               <img
                 src={currentExp.bgImage}
-                alt={currentExp.tagline}
+                alt={`${currentExp.title} — ${currentExp.tagline}`}
                 loading="eager"
                 fetchPriority="high"
                 className="absolute inset-0 w-full h-full object-cover"
@@ -273,15 +274,15 @@ export default function HeroSection({
           </motion.div>
         </AnimatePresence>
 
-        {/* Eager preloading */}
+        {/* Deferred preloading */}
         <div className="hidden" aria-hidden="true" style={{ display: 'none' }}>
           {experiences.map((exp, idx) => (
             idx !== safeIndex && (
               <img
                 key={exp.id}
                 src={exp.bgImage}
-                alt=""
-                loading="eager"
+                alt={`${exp.title} — ${exp.tagline}`}
+                loading="lazy"
                 referrerPolicy="no-referrer"
               />
             )
@@ -332,13 +333,19 @@ export default function HeroSection({
                     {lang === 'en' ? 'Book Now' : 'Booking Sekarang'}
                   </button>
                   {onViewDetails && (
-                    <button
-                      onClick={() => onViewDetails(currentExp.id)}
+                    <a
+                      href={getPathForRoute('tour-detail', currentExp.id)}
+                      onClick={(e) => {
+                        if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                          e.preventDefault();
+                          onViewDetails(currentExp.id);
+                        }
+                      }}
                       id="btn-hero-package-details"
                       className="border border-white/55 hover:border-gold-400 bg-stone-950/35 hover:bg-stone-950/60 backdrop-blur-xs text-white hover:text-gold-300 font-sans text-xs uppercase tracking-[0.2em] font-semibold py-3.5 px-6 transition-all duration-300 rounded-sm text-center cursor-pointer shadow-sm"
                     >
                       {lang === 'en' ? 'Package Details' : 'Detail Paket'}
-                    </button>
+                    </a>
                   )}
                 </div>
               </motion.div>
@@ -394,8 +401,8 @@ export default function HeroSection({
                     >
                       <img
                         src={exp.cardImage}
-                        alt={exp.tagline}
-                        loading="eager"
+                        alt={`${exp.title} — ${exp.tagline}`}
+                        loading={index === safeIndex ? 'eager' : 'lazy'}
                         referrerPolicy="no-referrer"
                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       />

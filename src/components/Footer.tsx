@@ -1,9 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Mail, Compass, Globe, Send, Sun, CloudRain, Check, MapPin, Phone } from 'lucide-react';
 import { BRAND, useLanguage } from '../i18n';
+import { AppPage, getPathForRoute } from '../routes';
 import SocialChannels from './SocialChannels';
 
-export default function Footer() {
+interface FooterProps {
+  onNavigate?: (page: AppPage) => void;
+}
+
+export default function Footer({ onNavigate }: FooterProps) {
   const { lang } = useLanguage();
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState('');
@@ -58,7 +63,9 @@ export default function Footer() {
             <div className="w-12 h-12 rounded-sm overflow-hidden bg-white border border-gold-500/30 flex items-center justify-center p-1 shadow-sm flex-shrink-0">
               <img
                 src={BRAND.logoUrl}
-                alt={`${BRAND.name} Logo`}
+                alt={`${BRAND.name} Private Bali Ubud Tours Logo`}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-contain"
                 referrerPolicy="no-referrer"
               />
@@ -224,8 +231,40 @@ export default function Footer() {
 
       </div>
 
+      {/* SEO Internal Navigation Strip */}
+      <nav
+        aria-label={lang === 'en' ? 'Footer navigation' : 'Navigasi footer'}
+        className="max-w-7xl mx-auto px-6 md:px-12 pt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-mono uppercase tracking-wider text-stone-600"
+      >
+        {(
+          [
+            { id: 'home', en: 'Home', idLabel: 'Beranda' },
+            { id: 'tours', en: 'Tour Packages', idLabel: 'Paket Tour' },
+            { id: 'custom-tour', en: 'Customize Tour', idLabel: 'Custom Tour' },
+            { id: 'about', en: 'About Us', idLabel: 'Tentang Kami' },
+            { id: 'whyus', en: 'Why Us & FAQ', idLabel: 'Keunggulan & FAQ' },
+            { id: 'gallery', en: 'Gallery', idLabel: 'Galeri' },
+            { id: 'contact', en: 'Contact', idLabel: 'Kontak' },
+          ] as Array<{ id: AppPage; en: string; idLabel: string }>
+        ).map((item) => (
+          <a
+            key={item.id}
+            href={getPathForRoute(item.id)}
+            onClick={(e) => {
+              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onNavigate) {
+                e.preventDefault();
+                onNavigate(item.id);
+              }
+            }}
+            className="hover:text-gold-700 transition-colors"
+          >
+            {lang === 'en' ? item.en : item.idLabel}
+          </a>
+        ))}
+      </nav>
+
       {/* Copyright area */}
-      <div className="max-w-7xl mx-auto px-6 md:px-12 pt-8 flex flex-col md:flex-row items-center justify-between text-xs font-mono text-stone-500 gap-4">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 pt-5 flex flex-col md:flex-row items-center justify-between text-xs font-mono text-stone-500 gap-4">
         <span>© {new Date().getFullYear()} {BRAND.name}. {lang === 'en' ? 'All Rights Reserved.' : 'Hak Cipta Dilindungi.'}</span>
         
         <div className="flex space-x-6">

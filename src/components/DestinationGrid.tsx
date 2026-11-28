@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, Compass, ExternalLink, HeartHandshake, Landmark } from 'lucide-react';
 import { BRAND, useLanguage } from '../i18n';
+import { getPathForRoute } from '../routes';
 
 interface CuratedPhotoItem {
   id: string;
@@ -138,9 +139,14 @@ export default function DestinationGrid({ onLearnMoreAbout }: DestinationGridPro
             </p>
 
             <div className="pt-2">
-              <button
-                type="button"
-                onClick={onLearnMoreAbout}
+              <a
+                href={getPathForRoute('about')}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onLearnMoreAbout) {
+                    e.preventDefault();
+                    onLearnMoreAbout();
+                  }
+                }}
                 className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full border border-gold-600/60 bg-transparent hover:bg-gold-600 text-stone-800 hover:text-white font-sans text-sm font-medium transition-all duration-300 cursor-pointer group"
               >
                 <span>{lang === 'en' ? 'Learn More About Us' : 'Pelajari Tentang Kami'}</span>
@@ -148,7 +154,7 @@ export default function DestinationGrid({ onLearnMoreAbout }: DestinationGridPro
                   size={15}
                   className="text-gold-700 group-hover:text-white group-hover:translate-x-1 transition-all"
                 />
-              </button>
+              </a>
             </div>
 
             <div className="pt-1">

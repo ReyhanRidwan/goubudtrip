@@ -192,10 +192,12 @@ export default function TourCatalog({ onBookNow, onViewDetails, onCustomizeTour 
                       <a
                         href={getPathForRoute('tour-detail', exp.id)}
                         onClick={(e) => {
-                          e.preventDefault();
-                          onViewDetails(exp.id);
+                          if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                            e.preventDefault();
+                            onViewDetails(exp.id);
+                          }
                         }}
-                        className="hover:text-gold-700 transition-colors cursor-pointer"
+                        className="hover:text-gold-700 transition-colors duration-300"
                       >
                         {exp.title}
                       </a>
@@ -221,10 +223,12 @@ export default function TourCatalog({ onBookNow, onViewDetails, onCustomizeTour 
                     <a
                       href={getPathForRoute('tour-detail', exp.id)}
                       onClick={(e) => {
-                        e.preventDefault();
-                        onViewDetails(exp.id);
+                        if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                          e.preventDefault();
+                          onViewDetails(exp.id);
+                        }
                       }}
-                      className="bg-white border border-stone-300 hover:border-gold-600 text-stone-800 hover:text-gold-700 text-xs uppercase tracking-widest font-mono py-3 rounded-sm transition-all duration-300 cursor-pointer active:scale-95 flex items-center justify-center"
+                      className="bg-white border border-stone-300 hover:border-gold-600 text-stone-800 hover:text-gold-700 text-xs uppercase tracking-widest font-mono py-3 rounded-sm transition-all duration-300 cursor-pointer active:scale-95 text-center flex items-center justify-center"
                     >
                       {lang === 'en' ? 'Route Details' : 'Detail Rute'}
                     </a>
@@ -285,15 +289,20 @@ export default function TourCatalog({ onBookNow, onViewDetails, onCustomizeTour 
                   : 'Bebas pilih sendiri kombinasi pura, air terjun, jungle swing, ATV, hingga spa sesuai durasi dan jenis mobil privat yang Anda inginkan.'}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={onCustomizeTour}
+            <a
+              href={getPathForRoute('custom-tour')}
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  onCustomizeTour();
+                }
+              }}
               id="btn-catalog-customize-tour"
               className="bg-gold-600 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-[0.2em] font-bold px-7 py-4 rounded-sm transition-all shadow-sm flex items-center gap-2 flex-shrink-0 cursor-pointer active:scale-95"
             >
               <span>{lang === 'en' ? 'Customize Tour Now' : 'Customize Paket Tour'}</span>
               <ArrowRight size={14} />
-            </button>
+            </a>
           </div>
         )}
 

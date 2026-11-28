@@ -215,6 +215,8 @@ export default function TravelArticlesSection() {
                 <img
                   src={selectedArticle.image}
                   alt={lang === 'en' ? selectedArticle.title : selectedArticle.titleId}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />

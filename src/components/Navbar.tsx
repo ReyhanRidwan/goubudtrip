@@ -92,7 +92,9 @@ export default function Navbar({ activePage, setActivePage, onBookNow }: NavbarP
             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-sm overflow-hidden bg-white border border-gold-500/30 flex items-center justify-center p-0.5 shadow-sm group-hover:border-gold-600 transition-colors flex-shrink-0">
               <img
                 src={BRAND.logoUrl}
-                alt={`${BRAND.name} Logo`}
+                alt={`${BRAND.name} Private Bali Ubud Tours Logo`}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-contain"
                 referrerPolicy="no-referrer"
               />

@@ -84,7 +84,8 @@ export default function TourImageSlider({
           key={`${src}-${idx}`}
           src={src}
           alt={`${alt} - ${idx + 1}`}
-          loading={idx === 0 ? loading : 'eager'}
+          loading={loading}
+          decoding="async"
           referrerPolicy="no-referrer"
           className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out ${
             idx === currentIndex ? 'opacity-100 z-0' : 'opacity-0 z-0 pointer-events-none'

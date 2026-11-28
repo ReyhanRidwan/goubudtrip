@@ -215,11 +215,23 @@ export default function ActivitySection({ onBookNow, onViewDetails }: ActivitySe
                       {activity.badge}
                     </span>
                   </div>
-                  <h3
-                    onClick={() => (onViewDetails ? onViewDetails(activity.id) : onBookNow(activity.id))}
-                    className="font-serif text-lg md:text-xl text-stone-900 group-hover:text-gold-700 transition-colors font-medium mb-2 cursor-pointer"
-                  >
-                    {activity.title}
+                  <h3 className="font-serif text-lg md:text-xl text-stone-900 group-hover:text-gold-700 transition-colors font-medium mb-2">
+                    <a
+                      href={getPathForRoute('tour-detail', activity.id)}
+                      onClick={(e) => {
+                        if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                          e.preventDefault();
+                          if (onViewDetails) {
+                            onViewDetails(activity.id);
+                          } else {
+                            onBookNow(activity.id);
+                          }
+                        }
+                      }}
+                      className="hover:text-gold-700 transition-colors"
+                    >
+                      {activity.title}
+                    </a>
                   </h3>
                   <p className="font-sans text-xs text-stone-600 leading-relaxed mb-4 line-clamp-3">
                     {activity.shortDesc}
@@ -300,10 +312,12 @@ export default function ActivitySection({ onBookNow, onViewDetails }: ActivitySe
                       <a
                         href={getPathForRoute('tour-detail', activity.id)}
                         onClick={(e) => {
-                          e.preventDefault();
-                          onViewDetails(activity.id);
+                          if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                            e.preventDefault();
+                            onViewDetails(activity.id);
+                          }
                         }}
-                        className="bg-white border border-stone-300 hover:border-gold-600 text-stone-800 hover:text-gold-700 font-mono text-[10px] uppercase tracking-widest py-3 px-4 rounded-sm transition-all cursor-pointer inline-flex items-center justify-center"
+                        className="bg-white border border-stone-300 hover:border-gold-600 text-stone-800 hover:text-gold-700 font-mono text-[10px] uppercase tracking-widest py-3 px-4 rounded-sm transition-all cursor-pointer text-center"
                       >
                         {lang === 'en' ? 'Details' : 'Detail'}
                       </a>

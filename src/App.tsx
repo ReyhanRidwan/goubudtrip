@@ -22,12 +22,13 @@ import ContactSection from './components/ContactSection';
 import { BookingDetails, SubmittedBooking } from './types';
 import { EXPERIENCES, getHeroExperiences } from './data';
 import { LanguageProvider, useLanguage } from './i18n';
+import SEOHead from './components/SEOHead';
 import {
   AppPage,
+  getPageSeoConfig,
   getPathForRoute,
   parsePathname,
 } from './routes';
-import { syncDocumentSeo } from './seo';
 
 function AppContent() {
   const { lang } = useLanguage();
@@ -44,7 +45,7 @@ function AppContent() {
   );
   const [submittedBooking, setSubmittedBooking] = useState<SubmittedBooking | null>(null);
 
-  // Navigate to a named route (/home, /paket-tour, /<tour-slug>, etc.) with History API sync
+  // Navigate to a named route (/, /paket-tour, /<tour-slug>, etc.) with History API sync
   const navigateTo = useCallback(
     (page: AppPage, experienceId?: string, replace = false) => {
       if (experienceId) {
@@ -74,11 +75,11 @@ function AppContent() {
     [selectedDetailExperienceId]
   );
 
-  // Sync root "/" -> "/home" on initial load and listen for browser Back/Forward buttons
+  // Normalize alias paths and listen for browser Back/Forward buttons
   useEffect(() => {
     try {
       const normalizedPath = getPathForRoute(initialRoute.page, initialRoute.experienceId);
-      if (window.location.pathname === '/' || window.location.pathname !== normalizedPath) {
+      if (window.location.pathname !== normalizedPath) {
         window.history.replaceState(
           { page: initialRoute.page, experienceId: initialRoute.experienceId },
           '',
@@ -102,14 +103,11 @@ function AppContent() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Keep document title, canonical URL, meta tags, and Schema.org JSON-LD synchronized
-  useEffect(() => {
-    syncDocumentSeo(
-      activePage,
-      lang,
-      activePage === 'tour-detail' ? selectedDetailExperienceId : undefined
-    );
-  }, [activePage, lang, selectedDetailExperienceId]);
+  const seoConfig = getPageSeoConfig(
+    activePage,
+    lang,
+    activePage === 'tour-detail' ? selectedDetailExperienceId : undefined
+  );
 
   // Open booking modal preselected with a specific experience
   const handleOpenBooking = (experienceId: string) => {
@@ -154,7 +152,8 @@ function AppContent() {
 
   return (
     <div className="relative min-h-screen bg-[#FAF7F2] text-stone-900 font-sans selection:bg-gold-500/20 selection:text-stone-900">
-      
+      <SEOHead {...seoConfig} />
+
       {/* 1. Universal Luxury Navbar */}
       <Navbar
         activePage={activePage}
@@ -269,7 +268,7 @@ function AppContent() {
       </main>
 
       {/* 3. Universal Coordinates Footer */}
-      <Footer />
+      <Footer onNavigate={(page) => navigateTo(page)} />
 
       {/* 4. The Dynamic Booking & Checkout Modal System */}
       <BookingModal

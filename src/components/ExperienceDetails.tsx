@@ -89,11 +89,23 @@ export default function ExperienceDetails({ onBookNow, onViewDetails }: Experien
                   </div>
 
                   <div className="space-y-2">
-                    <h3
-                      onClick={() => (onViewDetails ? onViewDetails(exp.id) : onBookNow(exp.id))}
-                      className="font-serif text-xl md:text-2xl text-stone-900 font-medium group-hover:text-gold-700 transition-colors cursor-pointer"
-                    >
-                      {exp.title}
+                    <h3 className="font-serif text-xl md:text-2xl text-stone-900 font-medium group-hover:text-gold-700 transition-colors">
+                      <a
+                        href={getPathForRoute('tour-detail', exp.id)}
+                        onClick={(e) => {
+                          if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                            e.preventDefault();
+                            if (onViewDetails) {
+                              onViewDetails(exp.id);
+                            } else {
+                              onBookNow(exp.id);
+                            }
+                          }
+                        }}
+                        className="hover:text-gold-700 transition-colors"
+                      >
+                        {exp.title}
+                      </a>
                     </h3>
                     <p className="text-stone-600 text-xs md:text-sm font-sans leading-relaxed line-clamp-3">
                       {exp.shortDesc}
@@ -136,10 +148,12 @@ export default function ExperienceDetails({ onBookNow, onViewDetails }: Experien
                         <a
                           href={getPathForRoute('tour-detail', exp.id)}
                           onClick={(e) => {
-                            e.preventDefault();
-                            onViewDetails(exp.id);
+                            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                              e.preventDefault();
+                              onViewDetails(exp.id);
+                            }
                           }}
-                          className="bg-white border border-stone-300 hover:border-gold-600 text-stone-800 hover:text-gold-700 font-mono text-[10px] uppercase tracking-widest px-3.5 py-3.5 rounded-sm transition-all cursor-pointer inline-flex items-center justify-center"
+                          className="bg-white border border-stone-300 hover:border-gold-600 text-stone-800 hover:text-gold-700 font-mono text-[10px] uppercase tracking-widest px-3.5 py-3.5 rounded-sm transition-all cursor-pointer text-center"
                         >
                           {lang === 'en' ? 'Details' : 'Detail'}
                         </a>
