@@ -332,7 +332,7 @@ Halo Tim ${BRAND.name}, saya ingin mengonfirmasi ketersediaan dan pemesanan untu
 
                 {/* Select Package Dropdown */}
                 <div className="space-y-1.5 text-left">
-                  <label className="block text-xs uppercase tracking-widest text-stone-700 font-semibold font-mono">
+                  <label htmlFor="booking-select-experience" className="block text-xs uppercase tracking-widest text-stone-700 font-semibold font-mono">
                     {lang === 'en' ? 'Select Exclusive Tour Package' : 'Pilih Paket Perjalanan Eksklusif'}
                   </label>
                   <select
@@ -355,7 +355,7 @@ Halo Tim ${BRAND.name}, saya ingin mengonfirmasi ketersediaan dan pemesanan untu
                 {/* Date & Guest Selectors */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-left">
                   <div className="space-y-1.5">
-                    <label className="block text-xs uppercase tracking-widest text-stone-700 font-semibold font-mono flex items-center gap-1.5">
+                    <label htmlFor="booking-input-date" className="block text-xs uppercase tracking-widest text-stone-700 font-semibold font-mono flex items-center gap-1.5">
                       <Calendar size={13} className="text-gold-600" />
                       <span>{lang === 'en' ? 'Select Date' : 'Pilih Tanggal'}</span>
                     </label>
@@ -371,13 +371,18 @@ Halo Tim ${BRAND.name}, saya ingin mengonfirmasi ketersediaan dan pemesanan untu
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="block text-xs uppercase tracking-widest text-stone-700 font-semibold font-mono flex items-center gap-1.5">
+                    <p id="booking-guests-label" className="block text-xs uppercase tracking-widest text-stone-700 font-semibold font-mono flex items-center gap-1.5">
                       <Users size={13} className="text-gold-600" />
                       <span>{lang === 'en' ? 'Number of Guests' : 'Jumlah Peserta'}</span>
-                    </label>
-                    <div className="flex items-center border border-stone-300 rounded-sm bg-white">
+                    </p>
+                    <div
+                      role="group"
+                      aria-labelledby="booking-guests-label"
+                      className="flex items-center border border-stone-300 rounded-sm bg-white"
+                    >
                       <button
                         type="button"
+                        aria-label={lang === 'en' ? 'Decrease guests' : 'Kurangi jumlah peserta'}
                         onClick={() => setGuests(Math.max(1, guests - 1))}
                         className="px-4 py-3 text-stone-700 hover:text-gold-700 font-bold cursor-pointer"
                       >
@@ -388,6 +393,7 @@ Halo Tim ${BRAND.name}, saya ingin mengonfirmasi ketersediaan dan pemesanan untu
                       </span>
                       <button
                         type="button"
+                        aria-label={lang === 'en' ? 'Increase guests' : 'Tambah jumlah peserta'}
                         onClick={() => setGuests(Math.min(maxPeople, guests + 1))}
                         className="px-4 py-3 text-stone-700 hover:text-gold-700 font-bold cursor-pointer"
                       >
@@ -449,7 +455,13 @@ Halo Tim ${BRAND.name}, saya ingin mengonfirmasi ketersediaan dan pemesanan untu
                         </div>
 
                         <div>
+                          <label htmlFor={`booking-participant-${idx}`} className="sr-only">
+                            {lang === 'en'
+                              ? `Full Name of Guest #${idx + 1}`
+                              : `Nama Lengkap Peserta #${idx + 1}`}
+                          </label>
                           <input
+                            id={`booking-participant-${idx}`}
                             type="text"
                             required
                             placeholder={
@@ -475,49 +487,75 @@ Halo Tim ${BRAND.name}, saya ingin mengonfirmasi ketersediaan dan pemesanan untu
                       : 'Informasi Kontak Pemesan & Pengiriman E-Tiket'}
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <input
-                      type="text"
-                      required
-                      placeholder={lang === 'en' ? 'Lead Traveler Full Name' : 'Nama Pemesan Utama'}
-                      value={fullName}
-                      onChange={(e) => {
-                        setFullName(e.target.value);
-                        if (participants[0]) {
-                          handleParticipantChange(0, 'name', e.target.value);
-                        }
-                      }}
-                      className="w-full bg-white border border-stone-300 px-4 py-3 text-sm text-stone-900 rounded-sm focus:outline-none focus:border-gold-600 placeholder-stone-400"
-                    />
-                    <input
-                      type="email"
-                      required
-                      placeholder={lang === 'en' ? 'Email Address (for E-Ticket)' : 'Alamat Email (untuk E-Tiket)'}
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="w-full bg-white border border-stone-300 px-4 py-3 text-sm text-stone-900 rounded-sm focus:outline-none focus:border-gold-600 placeholder-stone-400"
-                    />
+                    <div>
+                      <label htmlFor="booking-lead-name" className="sr-only">
+                        {lang === 'en' ? 'Lead Traveler Full Name' : 'Nama Pemesan Utama'}
+                      </label>
+                      <input
+                        id="booking-lead-name"
+                        type="text"
+                        required
+                        placeholder={lang === 'en' ? 'Lead Traveler Full Name' : 'Nama Pemesan Utama'}
+                        value={fullName}
+                        onChange={(e) => {
+                          setFullName(e.target.value);
+                          if (participants[0]) {
+                            handleParticipantChange(0, 'name', e.target.value);
+                          }
+                        }}
+                        className="w-full bg-white border border-stone-300 px-4 py-3 text-sm text-stone-900 rounded-sm focus:outline-none focus:border-gold-600 placeholder-stone-400"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="booking-lead-email" className="sr-only">
+                        {lang === 'en' ? 'Email Address (for E-Ticket)' : 'Alamat Email (untuk E-Tiket)'}
+                      </label>
+                      <input
+                        id="booking-lead-email"
+                        type="email"
+                        required
+                        placeholder={lang === 'en' ? 'Email Address (for E-Ticket)' : 'Alamat Email (untuk E-Tiket)'}
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="w-full bg-white border border-stone-300 px-4 py-3 text-sm text-stone-900 rounded-sm focus:outline-none focus:border-gold-600 placeholder-stone-400"
+                      />
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <input
-                      type="tel"
-                      required
-                      placeholder={lang === 'en' ? 'Active WhatsApp Number' : 'Nomor WhatsApp Utama (aktif)'}
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      className="w-full bg-white border border-stone-300 px-4 py-3 text-sm text-stone-900 rounded-sm focus:outline-none focus:border-gold-600 placeholder-stone-400"
-                    />
-                    <input
-                      type="text"
-                      placeholder={
-                        lang === 'en'
+                    <div>
+                      <label htmlFor="booking-lead-phone" className="sr-only">
+                        {lang === 'en' ? 'Active WhatsApp Number' : 'Nomor WhatsApp Utama (aktif)'}
+                      </label>
+                      <input
+                        id="booking-lead-phone"
+                        type="tel"
+                        required
+                        placeholder={lang === 'en' ? 'Active WhatsApp Number' : 'Nomor WhatsApp Utama (aktif)'}
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        className="w-full bg-white border border-stone-300 px-4 py-3 text-sm text-stone-900 rounded-sm focus:outline-none focus:border-gold-600 placeholder-stone-400"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="booking-special-notes" className="sr-only">
+                        {lang === 'en'
                           ? 'Special Requests (Hotel pickup, dietary, etc.)'
-                          : 'Permintaan Khusus (Hotel jemput, diet, dll.)'
-                      }
-                      value={specialNotes}
-                      onChange={(e) => setSpecialNotes(e.target.value)}
-                      className="w-full bg-white border border-stone-300 px-4 py-3 text-sm text-stone-900 rounded-sm focus:outline-none focus:border-gold-600 placeholder-stone-400"
-                    />
+                          : 'Permintaan Khusus (Hotel jemput, diet, dll.)'}
+                      </label>
+                      <input
+                        id="booking-special-notes"
+                        type="text"
+                        placeholder={
+                          lang === 'en'
+                            ? 'Special Requests (Hotel pickup, dietary, etc.)'
+                            : 'Permintaan Khusus (Hotel jemput, diet, dll.)'
+                        }
+                        value={specialNotes}
+                        onChange={(e) => setSpecialNotes(e.target.value)}
+                        className="w-full bg-white border border-stone-300 px-4 py-3 text-sm text-stone-900 rounded-sm focus:outline-none focus:border-gold-600 placeholder-stone-400"
+                      />
+                    </div>
                   </div>
                 </div>
 
@@ -697,9 +735,9 @@ Halo Tim ${BRAND.name}, saya ingin mengonfirmasi ketersediaan dan pemesanan untu
                 {/* Formatted Message Preview Card */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="block text-xs uppercase tracking-widest text-stone-700 font-semibold font-mono">
+                    <p className="block text-xs uppercase tracking-widest text-stone-700 font-semibold font-mono">
                       {lang === 'en' ? 'WhatsApp Booking Summary Preview' : 'Pratinjau Format Pesanan WhatsApp'}
-                    </label>
+                    </p>
                     <button
                       type="button"
                       onClick={() => {

@@ -1017,7 +1017,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                 )}
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-sans font-semibold text-stone-800">
+                  <label htmlFor="enquiry-input-name" className="block text-xs font-sans font-semibold text-stone-800">
                     {lang === 'en' ? 'Name' : 'Nama Lengkap'}{' '}
                     <span className="text-gold-700">*</span>
                   </label>
@@ -1033,7 +1033,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-sans font-semibold text-stone-800">
+                  <label htmlFor="enquiry-input-email" className="block text-xs font-sans font-semibold text-stone-800">
                     {lang === 'en' ? 'Email' : 'Alamat Email'}{' '}
                     <span className="text-gold-700">*</span>
                   </label>
@@ -1049,7 +1049,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-sans font-semibold text-stone-800">
+                  <label htmlFor="enquiry-input-phone" className="block text-xs font-sans font-semibold text-stone-800">
                     {lang === 'en' ? 'Phone' : 'Nomor Telepon / WhatsApp'}{' '}
                     <span className="text-gold-700">*</span>
                   </label>
@@ -1065,7 +1065,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-sans font-semibold text-stone-800">
+                  <label htmlFor="enquiry-input-address" className="block text-xs font-sans font-semibold text-stone-800">
                     {lang === 'en' ? 'Address' : 'Alamat Hotel / Villa Jemput'}{' '}
                     <span className="text-gold-700">*</span>
                   </label>
@@ -1087,7 +1087,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                 {/* Tour Date & Guests */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="block text-xs font-sans font-semibold text-stone-800">
+                    <label htmlFor="enquiry-input-date" className="block text-xs font-sans font-semibold text-stone-800">
                       {lang === 'en' ? 'Tour Date' : 'Tanggal Tur'}{' '}
                       <span className="text-gold-700">*</span>
                     </label>
@@ -1103,13 +1103,18 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="block text-xs font-sans font-semibold text-stone-800">
+                    <p id="enquiry-guests-label" className="block text-xs font-sans font-semibold text-stone-800">
                       {lang === 'en' ? 'Guests' : 'Jumlah Peserta'}{' '}
                       <span className="text-gold-700">*</span>
-                    </label>
-                    <div className="flex items-center justify-between bg-[#FAF7F2] border border-stone-300 rounded-md px-2 py-1.5">
+                    </p>
+                    <div
+                      role="group"
+                      aria-labelledby="enquiry-guests-label"
+                      className="flex items-center justify-between bg-[#FAF7F2] border border-stone-300 rounded-md px-2 py-1.5"
+                    >
                       <button
                         type="button"
+                        aria-label={lang === 'en' ? 'Decrease guests' : 'Kurangi jumlah peserta'}
                         onClick={() => setGuests(Math.max(1, guests - 1))}
                         className="w-8 h-8 flex items-center justify-center text-stone-700 hover:text-gold-700 font-bold cursor-pointer"
                       >
@@ -1120,6 +1125,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                       </span>
                       <button
                         type="button"
+                        aria-label={lang === 'en' ? 'Increase guests' : 'Tambah jumlah peserta'}
                         onClick={() => setGuests(Math.min(maxPeople, guests + 1))}
                         className="w-8 h-8 flex items-center justify-center text-stone-700 hover:text-gold-700 font-bold cursor-pointer"
                       >
@@ -1131,7 +1137,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
 
                 {/* Pickup Time Selector */}
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-sans font-semibold text-stone-800">
+                  <label htmlFor="enquiry-select-pickup" className="block text-xs font-sans font-semibold text-stone-800">
                     {lang === 'en' ? 'Preferred Pick up Time' : 'Pilihan Jam Penjemputan'}
                   </label>
                   <select
@@ -1150,10 +1156,11 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
 
                 {/* Optional Message */}
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-sans font-semibold text-stone-800">
+                  <label htmlFor="enquiry-input-notes" className="block text-xs font-sans font-semibold text-stone-800">
                     {lang === 'en' ? 'Special Requests (Optional)' : 'Catatan Tambahan (Opsional)'}
                   </label>
                   <textarea
+                    id="enquiry-input-notes"
                     rows={2}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}

@@ -101,10 +101,14 @@ export default function TourCatalog({ onBookNow, onViewDetails, onCustomizeTour 
           </div>
 
           <div className="relative w-full lg:w-80">
+            <label htmlFor="catalog-search-input" className="sr-only">
+              {lang === 'en' ? 'Search destinations or tours' : 'Cari destinasi atau paket'}
+            </label>
             <span className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-stone-500">
               <Search size={16} />
             </span>
             <input
+              id="catalog-search-input"
               type="text"
               placeholder={lang === 'en' ? 'Search destinations or tours...' : 'Cari destinasi atau paket...'}
               value={searchQuery}
@@ -188,7 +192,7 @@ export default function TourCatalog({ onBookNow, onViewDetails, onCustomizeTour 
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-xl text-stone-900 font-medium group-hover:text-gold-700 transition-colors duration-300">
+                    <h2 className="font-serif text-xl text-stone-900 font-medium group-hover:text-gold-700 transition-colors duration-300">
                       <a
                         href={getPathForRoute('tour-detail', exp.id)}
                         onClick={(e) => {
@@ -201,7 +205,7 @@ export default function TourCatalog({ onBookNow, onViewDetails, onCustomizeTour 
                       >
                         {exp.title}
                       </a>
-                    </h3>
+                    </h2>
 
                     <p className="text-stone-600 text-xs leading-relaxed font-sans line-clamp-3">
                       {exp.shortDesc}
@@ -250,9 +254,9 @@ export default function TourCatalog({ onBookNow, onViewDetails, onCustomizeTour 
         {filteredExperiences.length === 0 && (
           <div className="py-24 text-center space-y-4">
             <Compass className="w-12 h-12 text-stone-300 mx-auto animate-pulse" />
-            <h3 className="font-serif text-lg text-stone-900">
+            <h2 className="font-serif text-lg text-stone-900">
               {lang === 'en' ? 'No matching packages found' : 'Tidak ada paket yang cocok'}
-            </h3>
+            </h2>
             <p className="text-stone-600 text-sm font-sans max-w-sm mx-auto">
               {lang === 'en'
                 ? 'No tour packages matched your search query. Please try another keyword or reset the filters.'
@@ -278,11 +282,11 @@ export default function TourCatalog({ onBookNow, onViewDetails, onCustomizeTour 
                 <SlidersHorizontal size={13} />
                 <span>{lang === 'en' ? 'Tailor-Made Private Route' : 'Rute Privat Sesuai Keinginan'}</span>
               </div>
-              <h3 className="font-serif text-2xl md:text-3xl text-stone-900 font-medium">
+              <h2 className="font-serif text-2xl md:text-3xl text-stone-900 font-medium">
                 {lang === 'en'
                   ? 'Want to Customize Your Own Tour Package?'
                   : 'Ingin Customize Paket Tour Pilihan Sendiri?'}
-              </h3>
+              </h2>
               <p className="font-sans text-xs md:text-sm text-stone-600 leading-relaxed">
                 {lang === 'en'
                   ? 'Pick your exact mix of temples, waterfalls, swings, ATV tracks, and dining stops with your preferred car and departure time.'

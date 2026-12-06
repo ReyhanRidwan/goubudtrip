@@ -1,11 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
 import { Experience } from '../types';
 import { getHeroExperiences } from '../data';
 import { useLanguage } from '../i18n';
 import { getPathForRoute } from '../routes';
-import TourImageSlider from './TourImageSlider';
 import { getCloudinarySrcSet, optimizeCloudinaryUrl } from '../utils/image';
 
 interface HeroSectionProps {
@@ -34,27 +32,6 @@ export default function HeroSection({
   const [containerWidth, setContainerWidth] = useState(0);
   const startXRef = useRef(0);
   const hasDraggedRef = useRef(false);
-
-  const autoplayTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  const startAutoplay = () => {
-    stopAutoplay();
-    autoplayTimerRef.current = setInterval(() => {
-      setActiveIndex((safeIndex + 1) % experiences.length);
-    }, 5000);
-  };
-
-  const stopAutoplay = () => {
-    if (autoplayTimerRef.current) {
-      clearInterval(autoplayTimerRef.current);
-      autoplayTimerRef.current = null;
-    }
-  };
-
-  useEffect(() => {
-    startAutoplay();
-    return () => stopAutoplay();
-  }, [activeIndex, setActiveIndex, experiences.length]);
 
   const getCardTag = (exp: Experience) => {
     if (exp.id === 'half-day-bali-temple-waterfall-terraces') {
@@ -149,7 +126,6 @@ export default function HeroSection({
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
-    stopAutoplay();
     setIsDragging(true);
     startXRef.current = e.clientX;
     hasDraggedRef.current = false;
@@ -190,14 +166,12 @@ export default function HeroSection({
       }
     }
     setDragOffset(0);
-    startAutoplay();
   };
 
   const handlePointerCancel = (e: React.PointerEvent<HTMLDivElement>) => {
     setIsDragging(false);
     setDragOffset(0);
     e.currentTarget.releasePointerCapture(e.pointerId);
-    startAutoplay();
   };
 
   const handleScrollDown = () => {
@@ -239,45 +213,24 @@ export default function HeroSection({
       id="hero-top"
       className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden bg-stone-950"
     >
-      {/* Background Images with Cross-fade Animation & Subtle Dark Scrim */}
+      {/* Background Image (Single stable high-priority LCP image, zero render delay) */}
       <div className="absolute inset-0 z-0">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={currentExp.id}
-            initial={{ opacity: 0, scale: 1.03 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
-            className="absolute inset-0"
-          >
-            {currentExp.images && currentExp.images.length > 1 ? (
-              <TourImageSlider
-                images={currentExp.images}
-                alt={`${currentExp.title} — ${currentExp.tagline}`}
-                variant="hero"
-                autoPlayInterval={2600}
-                loading="eager"
-                prioritizeFirst={safeIndex === 0}
-                hideControls
-              />
-            ) : (
-              <img
-                src={optimizeCloudinaryUrl(currentExp.bgImage, 1280)}
-                srcSet={getCloudinarySrcSet(currentExp.bgImage, [640, 1024, 1440])}
-                sizes="100vw"
-                alt={`${currentExp.title} — ${currentExp.tagline}`}
-                loading="eager"
-                fetchPriority="high"
-                decoding="sync"
-                className="absolute inset-0 w-full h-full object-cover"
-                referrerPolicy="no-referrer"
-              />
-            )}
-            {/* Subtle dark tint so the background photo stays clear and vivid without white haze */}
-            <div className="absolute inset-0 bg-stone-950/35" />
-            <div className="absolute inset-0 bg-gradient-to-r from-stone-950/55 via-stone-950/20 to-transparent" />
-          </motion.div>
-        </AnimatePresence>
+        <div key={currentExp.id} className="absolute inset-0">
+          <img
+            src={optimizeCloudinaryUrl(currentExp.bgImage, 1280)}
+            srcSet={getCloudinarySrcSet(currentExp.bgImage, [640, 960, 1280])}
+            sizes="100vw"
+            alt={`${currentExp.title} — ${currentExp.tagline}`}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover"
+            referrerPolicy="no-referrer"
+          />
+          {/* Subtle dark tint so the background photo stays clear and vivid without white haze */}
+          <div className="absolute inset-0 bg-stone-950/35" />
+          <div className="absolute inset-0 bg-gradient-to-r from-stone-950/55 via-stone-950/20 to-transparent" />
+        </div>
       </div>
 
       {/* Main Content Arena */}
@@ -286,15 +239,7 @@ export default function HeroSection({
           
           {/* Left Text Block */}
           <div className="lg:col-span-5 flex flex-col items-start text-left" id="hero-text-block">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={`${currentExp.id}-${lang}`}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.45, ease: 'easeOut' }}
-                className="space-y-6"
-              >
+            <div key={`${currentExp.id}-${lang}`} className="space-y-6">
                 {/* Dynamic Category/Tagline */}
                 <div className="flex items-center space-x-3">
                   <span className="h-[1.5px] w-5 bg-gold-400" />
@@ -338,8 +283,7 @@ export default function HeroSection({
                     </a>
                   )}
                 </div>
-              </motion.div>
-            </AnimatePresence>
+            </div>
           </div>
 
           {/* Right Interactive Slider Cards */}
@@ -375,6 +319,9 @@ export default function HeroSection({
                   return (
                     <button
                       key={exp.id}
+                      type="button"
+                      aria-label={exp.title}
+                      aria-pressed={isActive}
                       onClick={(e) => {
                         if (hasDraggedRef.current) {
                           e.preventDefault();
@@ -390,9 +337,11 @@ export default function HeroSection({
                       }`}
                     >
                       <img
-                        src={optimizeCloudinaryUrl(exp.cardImage, 400)}
+                        src={optimizeCloudinaryUrl(exp.cardImage, 240, 'auto:eco')}
+                        srcSet={getCloudinarySrcSet(exp.cardImage, [180, 240, 320], 'auto:eco')}
+                        sizes="(max-width: 768px) 144px, 192px"
                         alt={`${exp.title} — ${exp.tagline}`}
-                        loading={index <= 2 ? 'eager' : 'lazy'}
+                        loading={index === 0 ? 'eager' : 'lazy'}
                         decoding="async"
                         referrerPolicy="no-referrer"
                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
@@ -405,9 +354,9 @@ export default function HeroSection({
                         <p className="font-mono text-[9px] uppercase tracking-widest text-gold-300 font-bold mb-1">
                           {getCardTag(exp)}
                         </p>
-                        <h3 className="font-serif text-base md:text-lg text-white font-medium tracking-wide leading-snug">
+                        <p className="font-serif text-base md:text-lg text-white font-medium tracking-wide leading-snug">
                           {getCardTitle(exp)}
-                        </h3>
+                        </p>
                         {isActive && (
                           <span className="font-mono text-[8px] text-gold-300 uppercase tracking-wider mt-1 flex items-center space-x-1">
                             <span>{lang === 'en' ? 'Active Experience' : 'Pilihan Aktif'}</span>
@@ -433,18 +382,9 @@ export default function HeroSection({
           aria-label={lang === 'en' ? 'Scroll to experiences' : 'Gulir ke bawah'}
         >
           <div className="w-6 h-10 border border-white/45 bg-stone-950/25 backdrop-blur-xs rounded-full flex justify-center items-start p-1 hover:border-gold-400 transition-colors duration-300">
-            <motion.div
-              animate={{
-                y: [0, 12, 0],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
-            >
+            <div className="animate-bounce pt-1">
               <ChevronDown size={12} className="text-white/85 group-hover:text-gold-300 transition-colors" />
-            </motion.div>
+            </div>
           </div>
         </button>
       </div>

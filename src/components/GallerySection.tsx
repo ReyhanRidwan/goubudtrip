@@ -98,9 +98,9 @@ export default function GallerySection() {
                 <span className="font-mono text-[9px] uppercase tracking-widest text-gold-300 font-bold mb-1">
                   {photo.category}
                 </span>
-                <h3 className="font-serif text-base text-white font-medium tracking-wide leading-tight">
+                <h2 className="font-serif text-base text-white font-medium tracking-wide leading-tight">
                   {photo.title}
-                </h3>
+                </h2>
                 
                 <div className="mt-3 flex items-center space-x-1 text-[10px] uppercase font-mono tracking-widest text-gold-200/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <Eye size={12} className="text-gold-300" />
@@ -126,6 +126,8 @@ export default function GallerySection() {
             id="gallery-lightbox"
           >
             <button
+              type="button"
+              aria-label={lang === 'en' ? 'Close gallery' : 'Tutup galeri'}
               onClick={() => setLightboxIndex(null)}
               className="absolute top-6 right-6 text-stone-300 hover:text-gold-300 transition-colors p-2 z-50 cursor-pointer"
             >
@@ -133,6 +135,7 @@ export default function GallerySection() {
             </button>
 
             <button
+              type="button"
               onClick={handlePrev}
               className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 bg-stone-900/80 border border-white/20 hover:border-gold-400 text-white p-3 rounded-full transition-colors z-50 cursor-pointer"
               aria-label="Previous photograph"
@@ -154,9 +157,9 @@ export default function GallerySection() {
                 <span className="font-mono text-[9px] uppercase tracking-widest text-gold-300 font-bold mb-1 block">
                   {filteredPhotos[lightboxIndex].category} {lang === 'en' ? 'snapshot' : 'galeri'}
                 </span>
-                <h4 className="font-serif text-lg text-white font-medium tracking-wide">
+                <h3 className="font-serif text-lg text-white font-medium tracking-wide">
                   {filteredPhotos[lightboxIndex].title}
-                </h4>
+                </h3>
               </div>
             </div>
 

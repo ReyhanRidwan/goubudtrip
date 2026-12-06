@@ -76,17 +76,17 @@ export default function ContactSection() {
           {/* Left Column: Direct Contact info */}
           <div className="lg:col-span-5 space-y-8 text-left">
             <div className="bg-white border border-stone-200 p-8 rounded-lg space-y-6 shadow-sm">
-              <h3 className="font-serif text-2xl text-stone-900 font-medium border-b border-stone-200 pb-4">
+              <h2 className="font-serif text-2xl text-stone-900 font-medium border-b border-stone-200 pb-4">
                 {lang === 'en' ? 'Head Office Details' : 'Informasi Kantor Pusat'}
-              </h3>
+              </h2>
               
               <div className="space-y-6">
                 <div className="flex items-start space-x-4">
                   <MapPin className="text-gold-600 mt-1 flex-shrink-0" size={18} />
                   <div>
-                    <h4 className="font-mono text-xs uppercase tracking-widest text-gold-700 font-bold">
+                    <h3 className="font-mono text-xs uppercase tracking-widest text-gold-700 font-bold">
                       {lang === 'en' ? 'Ubud HQ Location' : 'Lokasi Kantor Ubud'}
-                    </h4>
+                    </h3>
                     <p className="text-stone-600 text-xs md:text-sm leading-relaxed mt-1">
                       {BRAND.address}
                     </p>
@@ -109,9 +109,9 @@ export default function ContactSection() {
                 <div className="flex items-start space-x-4">
                   <Phone className="text-gold-600 mt-1 flex-shrink-0" size={18} />
                   <div>
-                    <h4 className="font-mono text-xs uppercase tracking-widest text-gold-700 font-bold">
+                    <h3 className="font-mono text-xs uppercase tracking-widest text-gold-700 font-bold">
                       {lang === 'en' ? 'WhatsApp Booking & Concierge' : 'Hotline WhatsApp & Booking'}
-                    </h4>
+                    </h3>
                     <a
                       href={`https://wa.me/${BRAND.whatsappNumber}`}
                       target="_blank"
@@ -126,9 +126,9 @@ export default function ContactSection() {
                 <div className="flex items-start space-x-4">
                   <Mail className="text-gold-600 mt-1 flex-shrink-0" size={18} />
                   <div>
-                    <h4 className="font-mono text-xs uppercase tracking-widest text-gold-700 font-bold">
+                    <h3 className="font-mono text-xs uppercase tracking-widest text-gold-700 font-bold">
                       {lang === 'en' ? 'Official Company Email' : 'Email Resmi Perusahaan'}
-                    </h4>
+                    </h3>
                     <a
                       href={`mailto:${BRAND.email}`}
                       className="text-stone-700 hover:text-gold-700 text-xs md:text-sm leading-relaxed mt-1 inline-block transition-colors font-medium"
@@ -169,9 +169,9 @@ export default function ContactSection() {
 
           {/* Right Column: Inquiry Form */}
           <div className="lg:col-span-7 bg-white border border-stone-200 p-8 rounded-lg text-left shadow-sm">
-            <h3 className="font-serif text-2xl text-stone-900 font-medium mb-6">
+            <h2 className="font-serif text-2xl text-stone-900 font-medium mb-6">
               {lang === 'en' ? 'Inquiry & Custom Request Form' : 'Formulir Pertanyaan & Permintaan Khusus'}
-            </h3>
+            </h2>
 
             {!isSubmitted ? (
               <form onSubmit={handleSubmit} className="space-y-6" id="vip-contact-form">
@@ -183,10 +183,11 @@ export default function ContactSection() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="space-y-1.5">
-                    <label className="text-[10px] uppercase font-mono tracking-widest text-stone-600 font-semibold block">
+                    <label htmlFor="contact-fullname" className="text-[10px] uppercase font-mono tracking-widest text-stone-700 font-semibold block">
                       {lang === 'en' ? 'Full Name' : 'Nama Lengkap'}
                     </label>
                     <input
+                      id="contact-fullname"
                       type="text"
                       required
                       placeholder={lang === 'en' ? 'Enter your full name' : 'Masukkan nama lengkap'}
@@ -196,10 +197,11 @@ export default function ContactSection() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-[10px] uppercase font-mono tracking-widest text-stone-600 font-semibold block">
+                    <label htmlFor="contact-email" className="text-[10px] uppercase font-mono tracking-widest text-stone-700 font-semibold block">
                       {lang === 'en' ? 'Email Address' : 'Alamat Email'}
                     </label>
                     <input
+                      id="contact-email"
                       type="email"
                       required
                       placeholder={lang === 'en' ? 'Enter your email address' : 'Masukkan alamat email'}
@@ -212,10 +214,11 @@ export default function ContactSection() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="space-y-1.5">
-                    <label className="text-[10px] uppercase font-mono tracking-widest text-stone-600 font-semibold block">
+                    <label htmlFor="contact-phone" className="text-[10px] uppercase font-mono tracking-widest text-stone-700 font-semibold block">
                       {lang === 'en' ? 'Phone / WhatsApp Number' : 'Nomor Telepon / WhatsApp'}
                     </label>
                     <input
+                      id="contact-phone"
                       type="tel"
                       placeholder={lang === 'en' ? 'e.g. +62 877-6102-2499' : 'Contoh: +62 877-6102-2499'}
                       value={phone}
@@ -224,10 +227,11 @@ export default function ContactSection() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-[10px] uppercase font-mono tracking-widest text-stone-600 font-semibold block">
+                    <label htmlFor="contact-tour" className="text-[10px] uppercase font-mono tracking-widest text-stone-700 font-semibold block">
                       {lang === 'en' ? 'Preferred Tour Package' : 'Paket Tour yang Diminati'}
                     </label>
                     <select
+                      id="contact-tour"
                       value={selectedTour}
                       onChange={(e) => setSelectedTour(e.target.value)}
                       className="w-full bg-[#FAF7F2] border border-stone-300 px-4 py-3 text-sm text-stone-900 rounded-sm focus:outline-none focus:border-gold-600 font-sans transition-colors cursor-pointer"
@@ -245,10 +249,11 @@ export default function ContactSection() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-[10px] uppercase font-mono tracking-widest text-stone-600 font-semibold block">
+                  <label htmlFor="contact-message" className="text-[10px] uppercase font-mono tracking-widest text-stone-700 font-semibold block">
                     {lang === 'en' ? 'Message or Special Requests' : 'Pesan atau Kebutuhan Khusus Anda'}
                   </label>
                   <textarea
+                    id="contact-message"
                     rows={5}
                     required
                     placeholder={
@@ -277,9 +282,9 @@ export default function ContactSection() {
                   <CheckCircle size={32} />
                 </div>
                 <div className="space-y-2">
-                  <h4 className="font-serif text-2xl text-stone-900">
+                  <h3 className="font-serif text-2xl text-stone-900">
                     {lang === 'en' ? 'Inquiry Received Successfully' : 'Pertanyaan Terkirim dengan Sukses'}
-                  </h4>
+                  </h3>
                   <p className="text-stone-600 text-sm font-sans max-w-md mx-auto leading-relaxed">
                     {lang === 'en'
                       ? `Thank you, ${fullName}. Our ${BRAND.name} concierge team will review your request and respond shortly via email (${BRAND.email}) or WhatsApp.`

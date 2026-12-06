@@ -106,9 +106,9 @@ export default function WhyUsSection({ onNavigateToContact }: WhyUsSectionProps)
                 <div className="p-3 bg-gold-500/10 border border-gold-500/25 rounded-sm w-fit transition-transform duration-500 group-hover:scale-105">
                   {point.icon}
                 </div>
-                <h3 className="font-serif text-xl text-stone-900 font-medium tracking-wide">
+                <h2 className="font-serif text-xl text-stone-900 font-medium tracking-wide">
                   {point.title}
-                </h3>
+                </h2>
                 <p className="text-stone-600 text-xs md:text-sm leading-relaxed font-sans">
                   {point.desc}
                 </p>
@@ -122,11 +122,11 @@ export default function WhyUsSection({ onNavigateToContact }: WhyUsSectionProps)
         {/* Feature Highlight Block */}
         <div className="mt-20 bg-white border border-stone-200 rounded-xl p-8 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-sm" id="whyus-highlight-block">
           <div className="lg:col-span-8 text-left space-y-4">
-            <h3 className="font-serif text-2xl lg:text-3xl text-stone-900 font-medium tracking-wide">
+            <h2 className="font-serif text-2xl lg:text-3xl text-stone-900 font-medium tracking-wide">
               {lang === 'en'
                 ? 'Need a Custom Multi-Day Bali Itinerary?'
                 : 'Butuh Rencana Perjalanan Custom di Luar Paket?'}
-            </h3>
+            </h2>
             <p className="text-stone-600 text-xs md:text-sm font-sans leading-relaxed">
               {lang === 'en'
                 ? 'Our VIP travel designers can build a bespoke multi-day program tailored to your passions, honeymoon celebration, or family retreat across Bali.'

@@ -175,9 +175,9 @@ export default function SocialChannels({ variant = 'inline' }: SocialChannelsPro
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h4 className="font-serif text-lg text-stone-900 font-semibold group-hover:text-gold-700 transition-colors">
+                    <h3 className="font-serif text-lg text-stone-900 font-semibold group-hover:text-gold-700 transition-colors">
                       {ch.name}
-                    </h4>
+                    </h3>
                     {isTripAdvisor && (
                       <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-sm">
                         <Star size={10} className="fill-emerald-700 text-emerald-700" />

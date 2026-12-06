@@ -683,11 +683,19 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
                   <span className="font-mono text-[10px] uppercase tracking-widest text-gold-700 font-bold block">
                     {lang === 'en' ? 'Step 01' : 'Langkah 01'}
                   </span>
-                  <h3 className="font-serif text-xl md:text-2xl text-stone-900 font-medium">
-                    {lang === 'en'
-                      ? 'Choose Your Destinations & Activities'
-                      : 'Pilih Destinasi & Aktivitas Favorit'}
-                  </h3>
+                  {isStandalonePage ? (
+                    <h2 className="font-serif text-xl md:text-2xl text-stone-900 font-medium">
+                      {lang === 'en'
+                        ? 'Choose Your Destinations & Activities'
+                        : 'Pilih Destinasi & Aktivitas Favorit'}
+                    </h2>
+                  ) : (
+                    <h3 className="font-serif text-xl md:text-2xl text-stone-900 font-medium">
+                      {lang === 'en'
+                        ? 'Choose Your Destinations & Activities'
+                        : 'Pilih Destinasi & Aktivitas Favorit'}
+                    </h3>
+                  )}
                 </div>
 
                 {/* Quick Presets */}
@@ -735,6 +743,7 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
                   <button
                     key={tab.id}
                     type="button"
+                    aria-pressed={activeSpotTab === tab.id}
                     onClick={() => setActiveSpotTab(tab.id as typeof activeSpotTab)}
                     className={`px-3.5 py-1.5 rounded-sm font-mono text-[10px] uppercase tracking-wider transition-all cursor-pointer ${
                       activeSpotTab === tab.id
@@ -756,6 +765,7 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
                     <button
                       key={spot.id}
                       type="button"
+                      aria-pressed={isSelected}
                       onClick={() => toggleSpot(spot.id)}
                       className={`flex items-start justify-between gap-3 p-3.5 rounded-md border text-left transition-all cursor-pointer ${
                         isSelected
@@ -771,7 +781,7 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
                         >
                           {lang === 'en' ? spot.nameEn : spot.nameId}
                         </p>
-                        <p className="font-mono text-[10px] text-stone-500 flex items-center gap-1">
+                        <p className="font-mono text-[10px] text-stone-600 flex items-center gap-1">
                           <MapPin size={10} className="text-gold-600 flex-shrink-0" />
                           <span>{spot.area}</span>
                         </p>
@@ -792,13 +802,17 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
 
               {/* Add Any Custom Spot / Request */}
               <div className="pt-3 border-t border-stone-200 space-y-2">
-                <label className="block font-mono text-[10px] uppercase tracking-widest text-stone-700 font-semibold">
+                <label
+                  htmlFor="custom-tour-add-stop"
+                  className="block font-mono text-[10px] uppercase tracking-widest text-stone-700 font-semibold"
+                >
                   {lang === 'en'
                     ? 'Want somewhere else? Add your own stop (e.g., Uluwatu, Nusa Dua, Kintamani, Beach Club):'
                     : 'Ingin tempat lain? Tambahkan destinasi custom Anda (mis. Uluwatu, Kintamani, Beach Club):'}
                 </label>
                 <div className="flex gap-2">
                   <input
+                    id="custom-tour-add-stop"
                     type="text"
                     value={customPlaceInput}
                     onChange={(e) => setCustomPlaceInput(e.target.value)}
@@ -833,19 +847,30 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
                 <span className="font-mono text-[10px] uppercase tracking-widest text-gold-700 font-bold block">
                   {lang === 'en' ? 'Step 02' : 'Langkah 02'}
                 </span>
-                <h3 className="font-serif text-xl md:text-2xl text-stone-900 font-medium">
-                  {lang === 'en'
-                    ? 'Choose Duration, Private Car & Add-Ons'
-                    : 'Pilih Durasi, Mobil Privat & Layanan Tambahan'}
-                </h3>
+                {isStandalonePage ? (
+                  <h2 className="font-serif text-xl md:text-2xl text-stone-900 font-medium">
+                    {lang === 'en'
+                      ? 'Choose Duration, Private Car & Add-Ons'
+                      : 'Pilih Durasi, Mobil Privat & Layanan Tambahan'}
+                  </h2>
+                ) : (
+                  <h3 className="font-serif text-xl md:text-2xl text-stone-900 font-medium">
+                    {lang === 'en'
+                      ? 'Choose Duration, Private Car & Add-Ons'
+                      : 'Pilih Durasi, Mobil Privat & Layanan Tambahan'}
+                  </h3>
+                )}
               </div>
 
               {/* Duration Selector */}
-              <div className="space-y-2.5">
-                <label className="font-mono text-[10px] uppercase tracking-widest text-stone-700 font-semibold flex items-center gap-1.5">
+              <div className="space-y-2.5" role="group" aria-labelledby="custom-tour-duration-label">
+                <p
+                  id="custom-tour-duration-label"
+                  className="font-mono text-[10px] uppercase tracking-widest text-stone-700 font-semibold flex items-center gap-1.5"
+                >
                   <Clock size={12} className="text-gold-600" />
                   <span>{lang === 'en' ? 'Tour Duration' : 'Durasi Perjalanan'}</span>
-                </label>
+                </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {DURATION_OPTIONS.map((opt) => {
                     const active = durationId === opt.id;
@@ -853,6 +878,7 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
                       <button
                         key={opt.id}
                         type="button"
+                        aria-pressed={active}
                         onClick={() => setDurationId(opt.id)}
                         className={`p-3.5 rounded-md border text-left transition-all cursor-pointer ${
                           active
@@ -876,11 +902,14 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
               </div>
 
               {/* Vehicle Selector */}
-              <div className="space-y-2.5">
-                <label className="font-mono text-[10px] uppercase tracking-widest text-stone-700 font-semibold flex items-center gap-1.5">
+              <div className="space-y-2.5" role="group" aria-labelledby="custom-tour-vehicle-label">
+                <p
+                  id="custom-tour-vehicle-label"
+                  className="font-mono text-[10px] uppercase tracking-widest text-stone-700 font-semibold flex items-center gap-1.5"
+                >
                   <Car size={12} className="text-gold-600" />
                   <span>{lang === 'en' ? 'Private AC Vehicle + Driver & Fuel' : 'Mobil AC Privat + Driver & BBM'}</span>
-                </label>
+                </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {VEHICLE_OPTIONS.map((veh) => {
                     const active = vehicleId === veh.id;
@@ -888,6 +917,7 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
                       <button
                         key={veh.id}
                         type="button"
+                        aria-pressed={active}
                         onClick={() => setVehicleId(veh.id)}
                         className={`p-3.5 rounded-md border text-left transition-all cursor-pointer ${
                           active
@@ -915,11 +945,14 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
               </div>
 
               {/* Optional Add-ons */}
-              <div className="space-y-2.5">
-                <label className="font-mono text-[10px] uppercase tracking-widest text-stone-700 font-semibold flex items-center gap-1.5">
+              <div className="space-y-2.5" role="group" aria-labelledby="custom-tour-addons-label">
+                <p
+                  id="custom-tour-addons-label"
+                  className="font-mono text-[10px] uppercase tracking-widest text-stone-700 font-semibold flex items-center gap-1.5"
+                >
                   <Sparkles size={12} className="text-gold-600" />
                   <span>{lang === 'en' ? 'Optional VIP Add-Ons' : 'Layanan Tambahan Opsional'}</span>
-                </label>
+                </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   {CUSTOM_ADDONS.map((addon) => {
                     const checked = selectedAddonIds.includes(addon.id);
@@ -927,6 +960,7 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
                       <button
                         key={addon.id}
                         type="button"
+                        aria-pressed={checked}
                         onClick={() => toggleAddon(addon.id)}
                         className={`p-3 rounded-md border text-left transition-all flex flex-col justify-between cursor-pointer ${
                           checked
@@ -964,18 +998,28 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
                 <span className="font-mono text-[10px] uppercase tracking-widest text-gold-700 font-bold block">
                   {lang === 'en' ? 'Step 03' : 'Langkah 03'}
                 </span>
-                <h3 className="font-serif text-xl md:text-2xl text-stone-900 font-medium">
-                  {lang === 'en' ? 'Schedule & Guest Details' : 'Jadwal & Data Pemesan'}
-                </h3>
+                {isStandalonePage ? (
+                  <h2 className="font-serif text-xl md:text-2xl text-stone-900 font-medium">
+                    {lang === 'en' ? 'Schedule & Guest Details' : 'Jadwal & Data Pemesan'}
+                  </h2>
+                ) : (
+                  <h3 className="font-serif text-xl md:text-2xl text-stone-900 font-medium">
+                    {lang === 'en' ? 'Schedule & Guest Details' : 'Jadwal & Data Pemesan'}
+                  </h3>
+                )}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="space-y-1.5">
-                  <label className="font-mono text-[10px] uppercase tracking-wider text-stone-700 font-semibold flex items-center gap-1.5">
+                  <label
+                    htmlFor="custom-tour-date"
+                    className="font-mono text-[10px] uppercase tracking-wider text-stone-700 font-semibold flex items-center gap-1.5"
+                  >
                     <Calendar size={11} className="text-gold-600" />
                     <span>{lang === 'en' ? 'Tour Date *' : 'Tanggal Tour *'}</span>
                   </label>
                   <input
+                    id="custom-tour-date"
                     type="date"
                     min={new Date().toISOString().split('T')[0]}
                     value={tourDate}
@@ -985,11 +1029,15 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="font-mono text-[10px] uppercase tracking-wider text-stone-700 font-semibold flex items-center gap-1.5">
+                  <label
+                    htmlFor="custom-tour-pickup-time"
+                    className="font-mono text-[10px] uppercase tracking-wider text-stone-700 font-semibold flex items-center gap-1.5"
+                  >
                     <Clock size={11} className="text-gold-600" />
                     <span>{lang === 'en' ? 'Pickup Time' : 'Jam Jemput'}</span>
                   </label>
                   <select
+                    id="custom-tour-pickup-time"
                     value={pickupTime}
                     onChange={(e) => setPickupTime(e.target.value)}
                     className="w-full bg-[#FAF7F2] border border-stone-300 rounded-sm px-3 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-gold-600"
@@ -1003,13 +1051,21 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="font-mono text-[10px] uppercase tracking-wider text-stone-700 font-semibold flex items-center gap-1.5">
+                  <p
+                    id="custom-tour-guests-label"
+                    className="font-mono text-[10px] uppercase tracking-wider text-stone-700 font-semibold flex items-center gap-1.5"
+                  >
                     <Users size={11} className="text-gold-600" />
                     <span>{lang === 'en' ? 'Total Guests' : 'Jumlah Peserta'}</span>
-                  </label>
-                  <div className="flex items-center bg-[#FAF7F2] border border-stone-300 rounded-sm overflow-hidden">
+                  </p>
+                  <div
+                    role="group"
+                    aria-labelledby="custom-tour-guests-label"
+                    className="flex items-center bg-[#FAF7F2] border border-stone-300 rounded-sm overflow-hidden"
+                  >
                     <button
                       type="button"
+                      aria-label={lang === 'en' ? 'Decrease guests' : 'Kurangi jumlah peserta'}
                       onClick={() => setGuests((g) => Math.max(1, g - 1))}
                       className="px-3.5 py-2.5 text-stone-700 hover:bg-gold-100 font-mono text-xs font-bold cursor-pointer"
                     >
@@ -1020,6 +1076,7 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
                     </span>
                     <button
                       type="button"
+                      aria-label={lang === 'en' ? 'Increase guests' : 'Tambah jumlah peserta'}
                       onClick={() => setGuests((g) => Math.min(14, g + 1))}
                       className="px-3.5 py-2.5 text-stone-700 hover:bg-gold-100 font-mono text-xs font-bold cursor-pointer"
                     >
@@ -1031,10 +1088,14 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="font-mono text-[10px] uppercase tracking-wider text-stone-700 font-semibold">
+                  <label
+                    htmlFor="custom-tour-fullname"
+                    className="font-mono text-[10px] uppercase tracking-wider text-stone-700 font-semibold"
+                  >
                     {lang === 'en' ? 'Full Name *' : 'Nama Lengkap *'}
                   </label>
                   <input
+                    id="custom-tour-fullname"
                     type="text"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
@@ -1043,10 +1104,14 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="font-mono text-[10px] uppercase tracking-wider text-stone-700 font-semibold">
+                  <label
+                    htmlFor="custom-tour-phone"
+                    className="font-mono text-[10px] uppercase tracking-wider text-stone-700 font-semibold"
+                  >
                     {lang === 'en' ? 'WhatsApp / Phone Number *' : 'Nomor WhatsApp / HP *'}
                   </label>
                   <input
+                    id="custom-tour-phone"
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
@@ -1058,10 +1123,14 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="font-mono text-[10px] uppercase tracking-wider text-stone-700 font-semibold">
+                  <label
+                    htmlFor="custom-tour-email"
+                    className="font-mono text-[10px] uppercase tracking-wider text-stone-700 font-semibold"
+                  >
                     {lang === 'en' ? 'Email Address *' : 'Alamat Email *'}
                   </label>
                   <input
+                    id="custom-tour-email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -1070,10 +1139,14 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="font-mono text-[10px] uppercase tracking-wider text-stone-700 font-semibold">
+                  <label
+                    htmlFor="custom-tour-pickup"
+                    className="font-mono text-[10px] uppercase tracking-wider text-stone-700 font-semibold"
+                  >
                     {lang === 'en' ? 'Hotel / Villa Pickup Area' : 'Hotel / Area Penjemputan'}
                   </label>
                   <input
+                    id="custom-tour-pickup"
                     type="text"
                     value={pickupAddress}
                     onChange={(e) => setPickupAddress(e.target.value)}
@@ -1088,12 +1161,16 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-mono text-[10px] uppercase tracking-wider text-stone-700 font-semibold">
+                <label
+                  htmlFor="custom-tour-notes"
+                  className="font-mono text-[10px] uppercase tracking-wider text-stone-700 font-semibold"
+                >
                   {lang === 'en'
                     ? 'Special Requests (Dietary / Child Seat / Itinerary Notes)'
                     : 'Catatan Khusus (Makanan / Baby Seat / Permintaan Rute)'}
                 </label>
                 <textarea
+                  id="custom-tour-notes"
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
@@ -1115,9 +1192,15 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
                 <span className="font-mono text-[10px] uppercase tracking-widest text-gold-700 font-bold block">
                   {lang === 'en' ? 'Live Custom Blueprint' : 'Ringkasan Rute Custom'}
                 </span>
-                <h3 className="font-serif text-xl text-stone-900 font-medium mt-0.5">
-                  {lang === 'en' ? 'Your Tailored Itinerary' : 'Rencana Perjalanan Anda'}
-                </h3>
+                {isStandalonePage ? (
+                  <h2 className="font-serif text-xl text-stone-900 font-medium mt-0.5">
+                    {lang === 'en' ? 'Your Tailored Itinerary' : 'Rencana Perjalanan Anda'}
+                  </h2>
+                ) : (
+                  <h3 className="font-serif text-xl text-stone-900 font-medium mt-0.5">
+                    {lang === 'en' ? 'Your Tailored Itinerary' : 'Rencana Perjalanan Anda'}
+                  </h3>
+                )}
               </div>
               <Compass className="w-7 h-7 text-gold-600" />
             </div>

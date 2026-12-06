@@ -43,7 +43,7 @@ function getPreloadForRoute(routePath: string): PrerenderRouteEntry['preloadImag
     if (firstImg) {
       return {
         href: optimizeCloudinaryUrl(firstImg, 1280),
-        srcSet: getCloudinarySrcSet(firstImg, [640, 1024, 1440]),
+        srcSet: getCloudinarySrcSet(firstImg, [640, 960, 1280]),
         sizes: '100vw',
       };
     }

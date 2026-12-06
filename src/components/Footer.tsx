@@ -104,9 +104,9 @@ export default function Footer({ onNavigate, onSelectExperience }: FooterProps) 
 
         {/* Contact Coordinates Column */}
         <div className="lg:col-span-3 space-y-4">
-          <h4 className="font-serif text-base text-stone-900 tracking-wide font-semibold">
+          <h2 className="font-serif text-base text-stone-900 tracking-wide font-semibold">
             {lang === 'en' ? 'Head Office & Desk' : 'Kantor Pusat & Kontak'}
-          </h4>
+          </h2>
           <ul className="space-y-3 text-xs md:text-sm text-stone-700 font-normal">
             <li className="flex items-start space-x-2.5">
               <MapPin size={14} className="text-gold-700 mt-0.5 flex-shrink-0" />
@@ -145,9 +145,9 @@ export default function Footer({ onNavigate, onSelectExperience }: FooterProps) 
 
         {/* Real-time Bali Weather Microclimate Widget */}
         <div className="lg:col-span-2 space-y-4">
-          <h4 className="font-serif text-base text-stone-900 tracking-wide font-semibold">
+          <h2 className="font-serif text-base text-stone-900 tracking-wide font-semibold">
             {lang === 'en' ? 'Bali Microclimates' : 'Cuaca Mikro Bali'}
-          </h4>
+          </h2>
           <div className="space-y-3 bg-white border border-stone-200 p-4 rounded-sm text-xs font-sans shadow-xs">
             <div className="flex justify-between items-center text-stone-600">
               <span>{lang === 'en' ? 'Local Time (WITA)' : 'Waktu Lokal (WITA)'}</span>
@@ -188,9 +188,9 @@ export default function Footer({ onNavigate, onSelectExperience }: FooterProps) 
 
         {/* Private Newsletter Column */}
         <div className="lg:col-span-3 space-y-4">
-          <h4 className="font-serif text-base text-stone-900 tracking-wide font-semibold">
+          <h2 className="font-serif text-base text-stone-900 tracking-wide font-semibold">
             {lang === 'en' ? 'The Private Ledger' : 'Buletin Eksklusif'}
-          </h4>
+          </h2>
           <p className="font-sans text-xs text-stone-600 leading-relaxed">
             {lang === 'en'
               ? 'Subscribe to receive curated seasonal Bali Ubud itineraries, hidden waterfall guides, and exclusive private tour privileges.'
@@ -205,6 +205,9 @@ export default function Footer({ onNavigate, onSelectExperience }: FooterProps) 
           ) : (
             <div className="space-y-2">
               <form onSubmit={handleSubscribe} className="flex items-center border border-stone-300 bg-white rounded-sm overflow-hidden focus-within:border-gold-600 transition-colors shadow-xs">
+                <label htmlFor="newsletter-email-input" className="sr-only">
+                  {lang === 'en' ? 'Email address for newsletter' : 'Alamat email untuk buletin'}
+                </label>
                 <input
                   type="email"
                   required
@@ -272,10 +275,10 @@ export default function Footer({ onNavigate, onSelectExperience }: FooterProps) 
         aria-label={lang === 'en' ? 'All Bali and Ubud tour packages' : 'Semua paket tour Bali dan Ubud'}
         className="max-w-7xl mx-auto px-6 md:px-12 pt-4 pb-2"
       >
-        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-stone-500 font-semibold mb-2">
+        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-stone-600 font-semibold mb-2">
           {lang === 'en' ? 'Private Bali & Ubud Tour Packages:' : 'Semua Paket Tour Privat Bali & Ubud:'}
         </p>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-stone-600">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-stone-700">
           {experiences.map((exp) => (
             <a
               key={exp.id}
@@ -295,7 +298,7 @@ export default function Footer({ onNavigate, onSelectExperience }: FooterProps) 
       </nav>
 
       {/* Copyright area */}
-      <div className="max-w-7xl mx-auto px-6 md:px-12 pt-5 flex flex-col md:flex-row items-center justify-between text-xs font-mono text-stone-500 gap-4">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 pt-5 flex flex-col md:flex-row items-center justify-between text-xs font-mono text-stone-600 gap-4">
         <span>© {new Date().getFullYear()} {BRAND.name}. {lang === 'en' ? 'All Rights Reserved.' : 'Hak Cipta Dilindungi.'}</span>
         
         <div className="flex space-x-6">

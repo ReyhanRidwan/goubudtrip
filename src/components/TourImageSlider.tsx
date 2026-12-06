@@ -33,9 +33,10 @@ export default function TourImageSlider({
   const [isPaused, setIsPaused] = useState(false);
 
   const count = validImages.length;
-  const targetWidth = variant === 'hero' ? 1280 : 640;
-  const srcSetWidths = variant === 'hero' ? [640, 1024, 1440] : [360, 640, 800];
-  const sizesAttr = variant === 'hero' ? '100vw' : '(max-width: 768px) 100vw, 420px';
+  const targetWidth = variant === 'hero' ? 1280 : 480;
+  const srcSetWidths = variant === 'hero' ? [640, 960, 1280] : [320, 480, 640];
+  const qualityMode = variant === 'hero' ? 'auto:good' : 'auto:eco';
+  const sizesAttr = variant === 'hero' ? '100vw' : '(max-width: 768px) 92vw, 380px';
 
   useEffect(() => {
     setCurrentIndex(0);
@@ -57,8 +58,8 @@ export default function TourImageSlider({
   if (count === 0) return null;
 
   if (count === 1) {
-    const src = optimizeCloudinaryUrl(validImages[0], targetWidth);
-    const srcSet = getCloudinarySrcSet(validImages[0], srcSetWidths);
+    const src = optimizeCloudinaryUrl(validImages[0], targetWidth, qualityMode);
+    const srcSet = getCloudinarySrcSet(validImages[0], srcSetWidths, qualityMode);
 
     return (
       <div className={`relative w-full h-full overflow-hidden ${className}`}>
@@ -103,8 +104,8 @@ export default function TourImageSlider({
         if (!shouldMount) return null;
 
         const isFirstPrimary = idx === 0 && prioritizeFirst;
-        const src = optimizeCloudinaryUrl(rawSrc, targetWidth);
-        const srcSet = getCloudinarySrcSet(rawSrc, srcSetWidths);
+        const src = optimizeCloudinaryUrl(rawSrc, targetWidth, qualityMode);
+        const srcSet = getCloudinarySrcSet(rawSrc, srcSetWidths, qualityMode);
 
         return (
           <img

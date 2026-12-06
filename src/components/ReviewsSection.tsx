@@ -210,9 +210,9 @@ export default function ReviewsSection() {
           <div className="lg:col-span-7 bg-white p-6 border border-stone-200 rounded-xl shadow-sm flex flex-col justify-between gap-5 text-left">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-100 pb-4">
               <div>
-                <h4 className="font-serif text-lg text-stone-900 font-semibold">
+                <h3 className="font-serif text-lg text-stone-900 font-semibold">
                   {lang === 'en' ? 'Featured Google Maps Testimonials' : 'Testimoni Pilihan Google Maps'}
-                </h4>
+                </h3>
                 <p className="font-sans text-xs text-stone-600 mt-1">
                   {lang === 'en'
                     ? `Showing ${filteredReviews.length} featured stories from ${totalGoogleReviews} verified Google Maps reviews.`
@@ -220,7 +220,7 @@ export default function ReviewsSection() {
                 </p>
               </div>
 
-              <div className="flex items-center gap-2 text-stone-500 shrink-0">
+              <div className="flex items-center gap-2 text-stone-600 shrink-0">
                 <GoogleColorLogo className="w-4 h-4" />
                 <span className="font-mono text-[10px] uppercase tracking-wider font-semibold">
                   Google Maps
@@ -229,7 +229,7 @@ export default function ReviewsSection() {
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-stone-500 font-semibold">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-stone-600 font-semibold">
                 {lang === 'en' ? 'Filter by Star Rating' : 'Filter Rating Bintang'}
               </span>
 
@@ -293,9 +293,9 @@ export default function ReviewsSection() {
                 <div className="w-12 h-12 bg-emerald-50 text-emerald-700 rounded-full flex items-center justify-center border border-emerald-500">
                   <Check size={20} />
                 </div>
-                <h4 className="font-serif text-lg text-stone-900">
+                <h3 className="font-serif text-lg text-stone-900">
                   {lang === 'en' ? 'Review Submitted' : 'Ulasan Terkirim'}
-                </h4>
+                </h3>
                 <p className="font-sans text-xs text-stone-600">
                   {lang === 'en'
                     ? 'Thank you! Your review has been published to our guest ledger.'
@@ -311,8 +311,9 @@ export default function ReviewsSection() {
                   </h3>
                   <button
                     type="button"
+                    aria-label={lang === 'en' ? 'Close review form' : 'Tutup formulir ulasan'}
                     onClick={() => setIsFormOpen(false)}
-                    className="text-stone-500 hover:text-gold-700 p-1 cursor-pointer"
+                    className="text-stone-600 hover:text-gold-700 p-1 cursor-pointer"
                   >
                     <X size={16} />
                   </button>
@@ -328,10 +329,11 @@ export default function ReviewsSection() {
                   <div className="md:col-span-7 space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1">
-                        <label className="block text-[10px] uppercase tracking-wider font-mono text-stone-700 font-semibold">
+                        <label htmlFor="review-name" className="block text-[10px] uppercase tracking-wider font-mono text-stone-700 font-semibold">
                           {lang === 'en' ? 'Your Name' : 'Nama Anda'}
                         </label>
                         <input
+                          id="review-name"
                           type="text"
                           required
                           placeholder={lang === 'en' ? 'e.g. Sarah Jenkins' : 'Contoh: Budi Santoso'}
@@ -342,10 +344,11 @@ export default function ReviewsSection() {
                       </div>
 
                       <div className="space-y-1">
-                        <label className="block text-[10px] uppercase tracking-wider font-mono text-stone-700 font-semibold">
+                        <label htmlFor="review-experience" className="block text-[10px] uppercase tracking-wider font-mono text-stone-700 font-semibold">
                           {lang === 'en' ? 'Experience Taken' : 'Pengalaman yang Diambil'}
                         </label>
                         <select
+                          id="review-experience"
                           value={newExpId}
                           onChange={(e) => setNewExpId(e.target.value)}
                           className="w-full bg-[#FAF7F2] border border-stone-300 px-4 py-2.5 text-sm text-stone-900 rounded-sm focus:outline-none focus:border-gold-600 cursor-pointer"
@@ -360,10 +363,11 @@ export default function ReviewsSection() {
                     </div>
 
                     <div className="space-y-1">
-                      <label className="block text-[10px] uppercase tracking-wider font-mono text-stone-700 font-semibold">
+                      <label htmlFor="review-comment" className="block text-[10px] uppercase tracking-wider font-mono text-stone-700 font-semibold">
                         {lang === 'en' ? 'Your Testimonial Experience' : 'Cerita Pengalaman Anda'}
                       </label>
                       <textarea
+                        id="review-comment"
                         required
                         rows={4}
                         placeholder={
@@ -388,6 +392,12 @@ export default function ReviewsSection() {
                           <button
                             key={star}
                             type="button"
+                            aria-label={
+                              lang === 'en'
+                                ? `Rate ${star} out of 5 stars`
+                                : `Beri nilai ${star} dari 5 bintang`
+                            }
+                            aria-pressed={star === newRating}
                             onClick={() => setNewRating(star)}
                             className="text-gold-500 hover:scale-110 transition-transform cursor-pointer p-1"
                           >
@@ -446,11 +456,11 @@ export default function ReviewsSection() {
                       )}
                     </div>
                     <div>
-                      <h4 className="font-serif text-sm font-semibold text-stone-900">
+                      <h3 className="font-serif text-sm font-semibold text-stone-900">
                         {r.name}
-                      </h4>
+                      </h3>
                       {r.reviewerMeta && (
-                        <p className="font-sans text-[11px] text-stone-500 mt-0.5">
+                        <p className="font-sans text-[11px] text-stone-600 mt-0.5">
                           {r.reviewerMeta}
                         </p>
                       )}
