@@ -7,6 +7,7 @@ import {
 import { BookingDetails } from '../types';
 import { getExperiences, getBookingAddons, formatPrice, getTierPricePerPerson, getAddonPrice } from '../data';
 import { BRAND, useLanguage } from '../i18n';
+import { optimizeCloudinaryUrl } from '../utils/image';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -575,9 +576,10 @@ Halo Tim ${BRAND.name}, saya ingin mengonfirmasi ketersediaan dan pemesanan untu
 
                   <div className="flex items-center space-x-3 mb-6 bg-[#FAF7F2] p-3 border border-stone-200 rounded-md">
                     <img
-                      src={currentExp.cardImage}
+                      src={optimizeCloudinaryUrl(currentExp.cardImage, 200)}
                       alt={currentExp.title}
                       loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="w-12 h-16 object-cover rounded-sm border border-stone-200 flex-shrink-0"
                     />
@@ -913,7 +915,7 @@ Halo Tim ${BRAND.name}, saya ingin mengonfirmasi ketersediaan dan pemesanan untu
                     <div className="flex items-center space-x-3 text-left">
                       <div className="w-12 h-12 rounded-sm overflow-hidden bg-[#FAF7F2] border border-stone-200 p-1 flex items-center justify-center flex-shrink-0">
                         <img
-                          src={BRAND.logoUrl}
+                          src={optimizeCloudinaryUrl(BRAND.logoUrl, 128)}
                           alt={`${BRAND.name} Private Bali Ubud Tours Logo`}
                           loading="lazy"
                           decoding="async"

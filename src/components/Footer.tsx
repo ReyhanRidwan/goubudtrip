@@ -2,14 +2,18 @@ import React, { useState, useEffect } from 'react';
 import { Mail, Compass, Globe, Send, Sun, CloudRain, Check, MapPin, Phone } from 'lucide-react';
 import { BRAND, useLanguage } from '../i18n';
 import { AppPage, getPathForRoute } from '../routes';
+import { getExperiences } from '../data';
 import SocialChannels from './SocialChannels';
+import { optimizeCloudinaryUrl } from '../utils/image';
 
 interface FooterProps {
   onNavigate?: (page: AppPage) => void;
+  onSelectExperience?: (experienceId: string) => void;
 }
 
-export default function Footer({ onNavigate }: FooterProps) {
+export default function Footer({ onNavigate, onSelectExperience }: FooterProps) {
   const { lang } = useLanguage();
+  const experiences = getExperiences(lang);
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState('');
   const [success, setSuccess] = useState(false);
@@ -62,7 +66,7 @@ export default function Footer({ onNavigate }: FooterProps) {
           <div className="flex items-center space-x-3">
             <div className="w-12 h-12 rounded-sm overflow-hidden bg-white border border-gold-500/30 flex items-center justify-center p-1 shadow-sm flex-shrink-0">
               <img
-                src={BRAND.logoUrl}
+                src={optimizeCloudinaryUrl(BRAND.logoUrl, 128)}
                 alt={`${BRAND.name} Private Bali Ubud Tours Logo`}
                 loading="lazy"
                 decoding="async"
@@ -231,7 +235,7 @@ export default function Footer({ onNavigate }: FooterProps) {
 
       </div>
 
-      {/* SEO Internal Navigation Strip */}
+      {/* SEO Internal Navigation Strip: Core Pages */}
       <nav
         aria-label={lang === 'en' ? 'Footer navigation' : 'Navigasi footer'}
         className="max-w-7xl mx-auto px-6 md:px-12 pt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-mono uppercase tracking-wider text-stone-600"
@@ -261,6 +265,33 @@ export default function Footer({ onNavigate }: FooterProps) {
             {lang === 'en' ? item.en : item.idLabel}
           </a>
         ))}
+      </nav>
+
+      {/* SEO Internal Navigation Strip: All 17 Private Tour Packages */}
+      <nav
+        aria-label={lang === 'en' ? 'All Bali and Ubud tour packages' : 'Semua paket tour Bali dan Ubud'}
+        className="max-w-7xl mx-auto px-6 md:px-12 pt-4 pb-2"
+      >
+        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-stone-500 font-semibold mb-2">
+          {lang === 'en' ? 'Private Bali & Ubud Tour Packages:' : 'Semua Paket Tour Privat Bali & Ubud:'}
+        </p>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-stone-600">
+          {experiences.map((exp) => (
+            <a
+              key={exp.id}
+              href={getPathForRoute('tour-detail', exp.id)}
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onSelectExperience) {
+                  e.preventDefault();
+                  onSelectExperience(exp.id);
+                }
+              }}
+              className="hover:text-gold-700 underline-offset-4 hover:underline transition-colors"
+            >
+              {exp.title}
+            </a>
+          ))}
+        </div>
       </nav>
 
       {/* Copyright area */}

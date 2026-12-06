@@ -1,23 +1,24 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
-import DestinationGrid from './components/DestinationGrid';
-import ActivitySection from './components/ActivitySection';
-import ExperienceDetails from './components/ExperienceDetails';
-import GallerySection from './components/GallerySection';
-import ReviewsSection from './components/ReviewsSection';
-import TravelArticlesSection from './components/TravelArticlesSection';
 import Footer from './components/Footer';
-import BookingModal from './components/BookingModal';
 
-// Multi-page components
-import TourCatalog from './components/TourCatalog';
-import TourDetailPage from './components/TourDetailPage';
-import CustomTourSection from './components/CustomTourSection';
-import ThankYouPage from './components/ThankYouPage';
-import AboutSection from './components/AboutSection';
-import WhyUsSection from './components/WhyUsSection';
-import ContactSection from './components/ContactSection';
+const DestinationGrid = lazy(() => import('./components/DestinationGrid'));
+const ActivitySection = lazy(() => import('./components/ActivitySection'));
+const ExperienceDetails = lazy(() => import('./components/ExperienceDetails'));
+const GallerySection = lazy(() => import('./components/GallerySection'));
+const ReviewsSection = lazy(() => import('./components/ReviewsSection'));
+const TravelArticlesSection = lazy(() => import('./components/TravelArticlesSection'));
+const BookingModal = lazy(() => import('./components/BookingModal'));
+
+// Multi-page components (lazy-loaded per route)
+const TourCatalog = lazy(() => import('./components/TourCatalog'));
+const TourDetailPage = lazy(() => import('./components/TourDetailPage'));
+const CustomTourSection = lazy(() => import('./components/CustomTourSection'));
+const ThankYouPage = lazy(() => import('./components/ThankYouPage'));
+const AboutSection = lazy(() => import('./components/AboutSection'));
+const WhyUsSection = lazy(() => import('./components/WhyUsSection'));
+const ContactSection = lazy(() => import('./components/ContactSection'));
 
 import { BookingDetails, SubmittedBooking } from './types';
 import { EXPERIENCES, getHeroExperiences } from './data';
@@ -30,9 +31,15 @@ import {
   parsePathname,
 } from './routes';
 
-function AppContent() {
+interface AppProps {
+  initialPath?: string;
+}
+
+function AppContent({ initialPath }: AppProps) {
   const { lang } = useLanguage();
-  const initialRoute = parsePathname(window.location.pathname);
+  const resolvedPath =
+    initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/');
+  const initialRoute = parsePathname(resolvedPath);
 
   const [activePage, setActivePage] = useState<AppPage>(initialRoute.page);
   const [heroActiveIndex, setHeroActiveIndex] = useState<number>(0);
@@ -165,7 +172,7 @@ function AppContent() {
       <main className="min-h-[80vh]">
         {activePage === 'home' && (
           <div className="animate-fade-in">
-            {/* Showstopper Hero Carousel */}
+            {/* Showstopper Hero Carousel (renders synchronously for instant LCP) */}
             <HeroSection
               activeIndex={heroActiveIndex}
               setActiveIndex={setHeroActiveIndex}
@@ -174,118 +181,135 @@ function AppContent() {
               onViewDetails={handleViewDetails}
             />
 
-            {/* Welcome & Curated Ubud Destination Photos */}
-            <DestinationGrid onLearnMoreAbout={() => navigateTo('about')} />
+            <Suspense fallback={<div className="min-h-[400px] bg-[#FAF7F2]" aria-hidden="true" />}>
+              {/* Welcome & Curated Ubud Destination Photos */}
+              <DestinationGrid
+                onLearnMoreAbout={() => navigateTo('about')}
+                onViewDetails={handleViewDetails}
+              />
 
-            {/* Premium Outdoor Adventure & Wilderness Activities */}
-            <ActivitySection
-              onBookNow={handleOpenBooking}
-              onViewDetails={handleViewDetails}
-            />
+              {/* Premium Outdoor Adventure & Wilderness Activities */}
+              <ActivitySection
+                onBookNow={handleOpenBooking}
+                onViewDetails={handleViewDetails}
+              />
 
-            {/* Signature Activity Section */}
-            <ExperienceDetails
-              onBookNow={handleOpenBooking}
-              onViewDetails={handleViewDetails}
-            />
+              {/* Signature Activity Section */}
+              <ExperienceDetails
+                onBookNow={handleOpenBooking}
+                onViewDetails={handleViewDetails}
+              />
 
-            {/* Customize Your Own Tour Builder */}
-            <CustomTourSection onSubmitEmailBooking={handleEmailBookingRedirect} />
+              {/* Customize Your Own Tour Builder */}
+              <CustomTourSection onSubmitEmailBooking={handleEmailBookingRedirect} />
 
-            {/* Testimonials Review section */}
-            <ReviewsSection />
+              {/* Testimonials Review section */}
+              <ReviewsSection />
 
-            {/* Bali Travel Articles at Bottom */}
-            <TravelArticlesSection />
+              {/* Bali Travel Articles at Bottom */}
+              <TravelArticlesSection />
+            </Suspense>
           </div>
         )}
 
-        {activePage === 'tours' && (
-          <div className="animate-fade-in">
-            <TourCatalog
-              onBookNow={handleOpenBooking}
-              onViewDetails={handleViewDetails}
-              onCustomizeTour={() => navigateTo('custom-tour')}
-            />
-          </div>
-        )}
+        {activePage !== 'home' && (
+          <Suspense fallback={<div className="min-h-[60vh] bg-[#FAF7F2]" aria-hidden="true" />}>
+            {activePage === 'tours' && (
+              <div className="animate-fade-in">
+                <TourCatalog
+                  onBookNow={handleOpenBooking}
+                  onViewDetails={handleViewDetails}
+                  onCustomizeTour={() => navigateTo('custom-tour')}
+                />
+              </div>
+            )}
 
-        {activePage === 'custom-tour' && (
-          <div className="animate-fade-in">
-            <CustomTourSection
-              onSubmitEmailBooking={handleEmailBookingRedirect}
-              isStandalonePage
-              onBackHome={() => navigateTo('home')}
-            />
-          </div>
-        )}
+            {activePage === 'custom-tour' && (
+              <div className="animate-fade-in">
+                <CustomTourSection
+                  onSubmitEmailBooking={handleEmailBookingRedirect}
+                  isStandalonePage
+                  onBackHome={() => navigateTo('home')}
+                />
+              </div>
+            )}
 
-        {activePage === 'tour-detail' && (
-          <div className="animate-fade-in">
-            <TourDetailPage
-              experienceId={selectedDetailExperienceId}
-              onBackToTours={() => navigateTo('tours')}
-              onSelectExperience={handleViewDetails}
-              onSubmitEmailBooking={handleEmailBookingRedirect}
-              onOpenFullModal={handleOpenBooking}
-            />
-          </div>
-        )}
+            {activePage === 'tour-detail' && (
+              <div className="animate-fade-in">
+                <TourDetailPage
+                  experienceId={selectedDetailExperienceId}
+                  onBackToTours={() => navigateTo('tours')}
+                  onBackHome={() => navigateTo('home')}
+                  onSelectExperience={handleViewDetails}
+                  onSubmitEmailBooking={handleEmailBookingRedirect}
+                  onOpenFullModal={handleOpenBooking}
+                />
+              </div>
+            )}
 
-        {activePage === 'thankyou' && (
-          <div className="animate-fade-in">
-            <ThankYouPage
-              booking={submittedBooking}
-              onBackHome={() => navigateTo('home')}
-              onBrowseTours={() => navigateTo('tours')}
-            />
-          </div>
-        )}
+            {activePage === 'thankyou' && (
+              <div className="animate-fade-in">
+                <ThankYouPage
+                  booking={submittedBooking}
+                  onBackHome={() => navigateTo('home')}
+                  onBrowseTours={() => navigateTo('tours')}
+                />
+              </div>
+            )}
 
-        {activePage === 'about' && (
-          <div className="animate-fade-in">
-            <AboutSection />
-          </div>
-        )}
+            {activePage === 'about' && (
+              <div className="animate-fade-in">
+                <AboutSection />
+              </div>
+            )}
 
-        {activePage === 'gallery' && (
-          <div className="animate-fade-in">
-            <GallerySection />
-          </div>
-        )}
+            {activePage === 'gallery' && (
+              <div className="animate-fade-in">
+                <GallerySection />
+              </div>
+            )}
 
-        {activePage === 'whyus' && (
-          <div className="animate-fade-in">
-            <WhyUsSection onNavigateToContact={handleNavigateToContact} />
-          </div>
-        )}
+            {activePage === 'whyus' && (
+              <div className="animate-fade-in">
+                <WhyUsSection onNavigateToContact={handleNavigateToContact} />
+              </div>
+            )}
 
-        {activePage === 'contact' && (
-          <div className="animate-fade-in">
-            <ContactSection />
-          </div>
+            {activePage === 'contact' && (
+              <div className="animate-fade-in">
+                <ContactSection />
+              </div>
+            )}
+          </Suspense>
         )}
       </main>
 
       {/* 3. Universal Coordinates Footer */}
-      <Footer onNavigate={(page) => navigateTo(page)} />
-
-      {/* 4. The Dynamic Booking & Checkout Modal System */}
-      <BookingModal
-        isOpen={isBookingOpen}
-        onClose={() => setIsBookingOpen(false)}
-        initialExperienceId={preSelectedExperienceId}
-        onBookingSuccess={handleBookingSuccess}
+      <Footer
+        onNavigate={(page) => navigateTo(page)}
+        onSelectExperience={handleViewDetails}
       />
+
+      {/* 4. The Dynamic Booking & Checkout Modal System (loaded only when opened) */}
+      {isBookingOpen && (
+        <Suspense fallback={null}>
+          <BookingModal
+            isOpen={isBookingOpen}
+            onClose={() => setIsBookingOpen(false)}
+            initialExperienceId={preSelectedExperienceId}
+            onBookingSuccess={handleBookingSuccess}
+          />
+        </Suspense>
+      )}
 
     </div>
   );
 }
 
-export default function App() {
+export default function App({ initialPath }: AppProps = {}) {
   return (
     <LanguageProvider>
-      <AppContent />
+      <AppContent initialPath={initialPath} />
     </LanguageProvider>
   );
 }

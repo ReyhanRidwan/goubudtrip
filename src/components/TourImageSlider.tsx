@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { getCloudinarySrcSet, optimizeCloudinaryUrl } from '../utils/image';
 
 interface TourImageSliderProps {
   images: string[];
@@ -10,6 +11,7 @@ interface TourImageSliderProps {
   dotsClassName?: string;
   autoPlayInterval?: number;
   loading?: 'eager' | 'lazy';
+  prioritizeFirst?: boolean;
   hideControls?: boolean;
 }
 
@@ -22,17 +24,27 @@ export default function TourImageSlider({
   dotsClassName,
   autoPlayInterval = 4500,
   loading = 'lazy',
+  prioritizeFirst = false,
   hideControls = false,
 }: TourImageSliderProps) {
   const validImages = images.filter(Boolean);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [loadedIndices, setLoadedIndices] = useState<number[]>([0]);
   const [isPaused, setIsPaused] = useState(false);
 
   const count = validImages.length;
+  const targetWidth = variant === 'hero' ? 1280 : 640;
+  const srcSetWidths = variant === 'hero' ? [640, 1024, 1440] : [360, 640, 800];
+  const sizesAttr = variant === 'hero' ? '100vw' : '(max-width: 768px) 100vw, 420px';
 
   useEffect(() => {
     setCurrentIndex(0);
+    setLoadedIndices([0]);
   }, [validImages.join('|')]);
+
+  useEffect(() => {
+    setLoadedIndices((prev) => (prev.includes(currentIndex) ? prev : [...prev, currentIndex]));
+  }, [currentIndex]);
 
   useEffect(() => {
     if (count <= 1 || isPaused) return;
@@ -45,12 +57,19 @@ export default function TourImageSlider({
   if (count === 0) return null;
 
   if (count === 1) {
+    const src = optimizeCloudinaryUrl(validImages[0], targetWidth);
+    const srcSet = getCloudinarySrcSet(validImages[0], srcSetWidths);
+
     return (
       <div className={`relative w-full h-full overflow-hidden ${className}`}>
         <img
-          src={validImages[0]}
+          src={src}
+          srcSet={srcSet}
+          sizes={srcSet ? sizesAttr : undefined}
           alt={alt}
           loading={loading}
+          fetchPriority={prioritizeFirst ? 'high' : undefined}
+          decoding={prioritizeFirst ? 'sync' : 'async'}
           referrerPolicy="no-referrer"
           className={`w-full h-full object-cover ${imageClassName}`}
         />
@@ -79,19 +98,31 @@ export default function TourImageSlider({
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {validImages.map((src, idx) => (
-        <img
-          key={`${src}-${idx}`}
-          src={src}
-          alt={`${alt} - ${idx + 1}`}
-          loading={loading}
-          decoding="async"
-          referrerPolicy="no-referrer"
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out ${
-            idx === currentIndex ? 'opacity-100 z-0' : 'opacity-0 z-0 pointer-events-none'
-          } ${imageClassName}`}
-        />
-      ))}
+      {validImages.map((rawSrc, idx) => {
+        const shouldMount = idx === currentIndex || loadedIndices.includes(idx);
+        if (!shouldMount) return null;
+
+        const isFirstPrimary = idx === 0 && prioritizeFirst;
+        const src = optimizeCloudinaryUrl(rawSrc, targetWidth);
+        const srcSet = getCloudinarySrcSet(rawSrc, srcSetWidths);
+
+        return (
+          <img
+            key={`${rawSrc}-${idx}`}
+            src={src}
+            srcSet={srcSet}
+            sizes={srcSet ? sizesAttr : undefined}
+            alt={`${alt} - ${idx + 1}`}
+            loading={idx === 0 ? loading : 'lazy'}
+            fetchPriority={isFirstPrimary ? 'high' : undefined}
+            decoding={isFirstPrimary ? 'sync' : 'async'}
+            referrerPolicy="no-referrer"
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out ${
+              idx === currentIndex ? 'opacity-100 z-0' : 'opacity-0 z-0 pointer-events-none'
+            } ${imageClassName}`}
+          />
+        );
+      })}
 
       {!hideControls && (
         <>

@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /terima-kasih
 
 Sitemap: https://goubudtrip.com/sitemap.xml

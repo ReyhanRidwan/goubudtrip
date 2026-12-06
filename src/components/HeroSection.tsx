@@ -6,6 +6,7 @@ import { getHeroExperiences } from '../data';
 import { useLanguage } from '../i18n';
 import { getPathForRoute } from '../routes';
 import TourImageSlider from './TourImageSlider';
+import { getCloudinarySrcSet, optimizeCloudinaryUrl } from '../utils/image';
 
 interface HeroSectionProps {
   activeIndex: number;
@@ -240,13 +241,13 @@ export default function HeroSection({
     >
       {/* Background Images with Cross-fade Animation & Subtle Dark Scrim */}
       <div className="absolute inset-0 z-0">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={currentExp.id}
-            initial={{ opacity: 0, scale: 1.05 }}
+            initial={{ opacity: 0, scale: 1.03 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 1.2, ease: 'easeOut' }}
+            transition={{ duration: 0.7, ease: 'easeOut' }}
             className="absolute inset-0"
           >
             {currentExp.images && currentExp.images.length > 1 ? (
@@ -256,14 +257,18 @@ export default function HeroSection({
                 variant="hero"
                 autoPlayInterval={2600}
                 loading="eager"
+                prioritizeFirst={safeIndex === 0}
                 hideControls
               />
             ) : (
               <img
-                src={currentExp.bgImage}
+                src={optimizeCloudinaryUrl(currentExp.bgImage, 1280)}
+                srcSet={getCloudinarySrcSet(currentExp.bgImage, [640, 1024, 1440])}
+                sizes="100vw"
                 alt={`${currentExp.title} — ${currentExp.tagline}`}
                 loading="eager"
                 fetchPriority="high"
+                decoding="sync"
                 className="absolute inset-0 w-full h-full object-cover"
                 referrerPolicy="no-referrer"
               />
@@ -273,21 +278,6 @@ export default function HeroSection({
             <div className="absolute inset-0 bg-gradient-to-r from-stone-950/55 via-stone-950/20 to-transparent" />
           </motion.div>
         </AnimatePresence>
-
-        {/* Deferred preloading */}
-        <div className="hidden" aria-hidden="true" style={{ display: 'none' }}>
-          {experiences.map((exp, idx) => (
-            idx !== safeIndex && (
-              <img
-                key={exp.id}
-                src={exp.bgImage}
-                alt={`${exp.title} — ${exp.tagline}`}
-                loading="lazy"
-                referrerPolicy="no-referrer"
-              />
-            )
-          ))}
-        </div>
       </div>
 
       {/* Main Content Arena */}
@@ -296,13 +286,13 @@ export default function HeroSection({
           
           {/* Left Text Block */}
           <div className="lg:col-span-5 flex flex-col items-start text-left" id="hero-text-block">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={`${currentExp.id}-${lang}`}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -30 }}
-                transition={{ duration: 0.6, ease: 'easeOut' }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.45, ease: 'easeOut' }}
                 className="space-y-6"
               >
                 {/* Dynamic Category/Tagline */}
@@ -400,9 +390,10 @@ export default function HeroSection({
                       }`}
                     >
                       <img
-                        src={exp.cardImage}
+                        src={optimizeCloudinaryUrl(exp.cardImage, 400)}
                         alt={`${exp.title} — ${exp.tagline}`}
-                        loading={index === safeIndex ? 'eager' : 'lazy'}
+                        loading={index <= 2 ? 'eager' : 'lazy'}
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       />

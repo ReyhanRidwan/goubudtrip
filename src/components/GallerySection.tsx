@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Eye, X, ChevronLeft, ChevronRight, Image as ImageIcon } from 'lucide-react';
 import { getGalleryPhotos } from '../data';
 import { useLanguage } from '../i18n';
+import { optimizeCloudinaryUrl } from '../utils/image';
 
 export default function GallerySection() {
   const { lang } = useLanguage();
@@ -47,9 +48,9 @@ export default function GallerySection() {
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-gold-700 font-semibold">
               {lang === 'en' ? 'Visual Narrative' : 'Narasi Visual'}
             </p>
-            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-stone-900 font-medium tracking-wide">
+            <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl text-stone-900 font-medium tracking-wide">
               {lang === 'en' ? 'Capturing Divine Moments' : 'Mengabadikan Momen Istimewa'}
-            </h2>
+            </h1>
             <p className="font-sans text-sm text-stone-600 leading-relaxed font-normal">
               {lang === 'en'
                 ? 'Explore high-fidelity photographs from our bespoke private charters—rugged volcanic horizons, turquoise reefs, and Ubud’s misty valleys.'
@@ -83,9 +84,10 @@ export default function GallerySection() {
               className="group relative aspect-[4/3] bg-stone-200 border border-stone-200 rounded-sm overflow-hidden cursor-pointer shadow-md hover:shadow-xl hover:shadow-stone-900/15 hover:border-gold-500/40 transition-all duration-500"
             >
               <img
-                src={photo.url}
+                src={optimizeCloudinaryUrl(photo.url, 640)}
                 alt={photo.title}
                 loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
@@ -140,7 +142,7 @@ export default function GallerySection() {
 
             <div className="relative max-w-5xl max-h-[80vh] flex flex-col items-center">
               <img
-                src={filteredPhotos[lightboxIndex].url}
+                src={optimizeCloudinaryUrl(filteredPhotos[lightboxIndex].url, 1280)}
                 alt={filteredPhotos[lightboxIndex].title}
                 loading="lazy"
                 decoding="async"

@@ -21,6 +21,7 @@ import {
 import { SubmittedBooking } from '../types';
 import { formatPrice } from '../data';
 import { BRAND, useLanguage } from '../i18n';
+import { getPathForRoute } from '../routes';
 
 interface CustomTourSectionProps {
   onSubmitEmailBooking: (booking: SubmittedBooking) => void;
@@ -628,13 +629,18 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         {isStandalonePage && onBackHome && (
           <div className="mb-8 flex justify-start">
-            <button
-              type="button"
-              onClick={onBackHome}
+            <a
+              href={getPathForRoute('home')}
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  onBackHome();
+                }
+              }}
               className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-stone-700 hover:text-gold-700 transition-colors cursor-pointer"
             >
               <span>← {lang === 'en' ? 'Back to Home' : 'Kembali ke Beranda'}</span>
-            </button>
+            </a>
           </div>
         )}
 
@@ -646,11 +652,19 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
               {lang === 'en' ? 'Customize Tour Package' : 'Customize Paket Tour'}
             </span>
           </div>
-          <h2 className="font-serif text-3xl md:text-5xl text-stone-900 tracking-wide font-medium">
-            {lang === 'en'
-              ? 'Design Your Own Private Bali Ubud Itinerary'
-              : 'Rancang Sendiri Paket Tour Bali Ubud Anda'}
-          </h2>
+          {isStandalonePage ? (
+            <h1 className="font-serif text-3xl md:text-5xl text-stone-900 tracking-wide font-medium">
+              {lang === 'en'
+                ? 'Design Your Own Private Bali Ubud Itinerary'
+                : 'Rancang Sendiri Paket Tour Bali Ubud Anda'}
+            </h1>
+          ) : (
+            <h2 className="font-serif text-3xl md:text-5xl text-stone-900 tracking-wide font-medium">
+              {lang === 'en'
+                ? 'Design Your Own Private Bali Ubud Itinerary'
+                : 'Rancang Sendiri Paket Tour Bali Ubud Anda'}
+            </h2>
+          )}
           <p className="font-sans text-xs md:text-sm text-stone-600 leading-relaxed mt-4 max-w-2xl mx-auto">
             {lang === 'en'
               ? 'Mix and match your favorite Bali Ubud temples, emerald rice terraces, hidden waterfalls, jungle swings, ATV tracks, or Balinese spa sessions. Choose your trip duration and private vehicle, see an instant USD estimate, and send your custom Ubud route directly to our concierge.'

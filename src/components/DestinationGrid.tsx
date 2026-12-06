@@ -3,9 +3,11 @@ import { motion } from 'motion/react';
 import { ArrowRight, Compass, ExternalLink, HeartHandshake, Landmark } from 'lucide-react';
 import { BRAND, useLanguage } from '../i18n';
 import { getPathForRoute } from '../routes';
+import { getCloudinarySrcSet, optimizeCloudinaryUrl } from '../utils/image';
 
 interface CuratedPhotoItem {
   id: string;
+  experienceId: string;
   tag: string;
   tagId: string;
   title: string;
@@ -18,14 +20,16 @@ interface CuratedPhotoItem {
 
 interface DestinationGridProps {
   onLearnMoreAbout?: () => void;
+  onViewDetails?: (experienceId: string) => void;
 }
 
-export default function DestinationGrid({ onLearnMoreAbout }: DestinationGridProps) {
+export default function DestinationGrid({ onLearnMoreAbout, onViewDetails }: DestinationGridProps) {
   const { lang } = useLanguage();
 
   const curatedDestinations: CuratedPhotoItem[] = [
     {
       id: 'bali-swing-spa',
+      experienceId: 'bali-swing-spa-transport',
       tag: 'Ubud Swing & Spa',
       tagId: 'Ayunan & Spa Ubud',
       title: 'Ubud Jungle Swing & Balinese Spa',
@@ -38,6 +42,7 @@ export default function DestinationGrid({ onLearnMoreAbout }: DestinationGridPro
     },
     {
       id: 'ubud-iconic-tirta-empul',
+      experienceId: 'ubud-iconic-tirta-empul-swing',
       tag: 'Purification & Swing',
       tagId: 'Melukat & Ayunan',
       title: 'Ubud Palace, Tirta Empul & Jungle Swing',
@@ -50,6 +55,7 @@ export default function DestinationGrid({ onLearnMoreAbout }: DestinationGridPro
     },
     {
       id: 'ubud-ultimate-cascades',
+      experienceId: 'ubud-ultimate-culture-crafts-cascades',
       tag: 'Culture, Crafts & Cascades',
       tagId: 'Budaya, Kerajinan & Air Terjun',
       title: 'Ubud Waterfall, Culture & Crafts Tour',
@@ -170,9 +176,13 @@ export default function DestinationGrid({ onLearnMoreAbout }: DestinationGridPro
                 className="inline-flex items-center gap-3.5 p-2.5 pr-4 rounded-xl bg-white border border-stone-200 hover:border-emerald-500 shadow-xs hover:shadow-md transition-all duration-300 group"
               >
                 <img
-                  src="https://res.cloudinary.com/di6ziqvtp/image/upload/v1795319999/cb17c282-88a1-4826-b332-ba39c86b1a92.png"
+                  src={optimizeCloudinaryUrl(
+                    'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795319999/cb17c282-88a1-4826-b332-ba39c86b1a92.png',
+                    440
+                  )}
                   alt="TripAdvisor - Go Ubud Trip"
                   loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="h-14 w-auto max-w-[220px] object-contain rounded-lg"
                 />
@@ -226,37 +236,47 @@ export default function DestinationGrid({ onLearnMoreAbout }: DestinationGridPro
           </motion.div>
         </div>
 
-        {/* Static Image-Focused Bento Grid (3 Items, Non-slider) */}
+        {/* Static Image-Focused Bento Grid (3 Internal-Linked Items) */}
         <div
           className="grid grid-cols-1 lg:grid-cols-3 gap-6"
           id="bento-grid-destinations"
         >
           {curatedDestinations.map((dest, idx) => (
-            <motion.div
+            <motion.a
               key={dest.id}
+              href={getPathForRoute('tour-detail', dest.experienceId)}
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onViewDetails) {
+                  e.preventDefault();
+                  onViewDetails(dest.experienceId);
+                }
+              }}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.6, delay: idx * 0.08, ease: 'easeOut' }}
-              className={`${dest.cols} ${dest.rows} ${dest.heightClass} relative rounded-xl overflow-hidden shadow-lg shadow-stone-900/10 border border-stone-200 select-none pointer-events-none`}
+              className={`${dest.cols} ${dest.rows} ${dest.heightClass} group relative block rounded-xl overflow-hidden shadow-lg shadow-stone-900/10 border border-stone-200 hover:border-gold-500/60 transition-all cursor-pointer`}
             >
               <img
-                src={dest.image}
+                src={optimizeCloudinaryUrl(dest.image, dest.cols.includes('2') ? 960 : 640)}
+                srcSet={getCloudinarySrcSet(dest.image, [480, 768, 1024])}
+                sizes={dest.cols.includes('2') ? '(max-width: 1024px) 100vw, 66vw' : '(max-width: 1024px) 100vw, 33vw'}
                 alt={lang === 'en' ? dest.title : dest.titleId}
                 loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-stone-950/85 via-stone-950/35 to-transparent" />
               <div className="absolute bottom-4 left-5 right-5 text-left">
                 <span className="block font-mono text-[9px] uppercase tracking-[0.2em] text-gold-300 font-semibold">
                   {lang === 'en' ? dest.tag : dest.tagId}
                 </span>
-                <p className="font-serif text-sm md:text-base text-white font-medium leading-snug mt-0.5 line-clamp-1">
+                <p className="font-serif text-sm md:text-base text-white group-hover:text-gold-200 transition-colors font-medium leading-snug mt-0.5 line-clamp-1">
                   {lang === 'en' ? dest.title : dest.titleId}
                 </p>
               </div>
-            </motion.div>
+            </motion.a>
           ))}
         </div>
       </div>

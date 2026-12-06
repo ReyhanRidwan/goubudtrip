@@ -28,10 +28,13 @@ import {
 import { Experience, SubmittedBooking } from '../types';
 import { getExperiences, formatPrice, getTierPricePerPerson } from '../data';
 import { BRAND, useLanguage } from '../i18n';
+import { getPathForRoute } from '../routes';
+import { getCloudinarySrcSet, optimizeCloudinaryUrl } from '../utils/image';
 
 interface TourDetailPageProps {
   experienceId: string;
   onBackToTours: () => void;
+  onBackHome?: () => void;
   onSelectExperience?: (experienceId: string) => void;
   onSubmitEmailBooking: (booking: SubmittedBooking) => void;
   onOpenFullModal?: (experienceId: string) => void;
@@ -40,6 +43,7 @@ interface TourDetailPageProps {
 export default function TourDetailPage({
   experienceId,
   onBackToTours,
+  onBackHome,
   onSelectExperience,
   onSubmitEmailBooking,
   onOpenFullModal,
@@ -294,11 +298,52 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
       {/* 1. TOP UNOBSTRUCTED PHOTO SHOWCASE (WIDE SINGLE PHOTO OR BENTO PHOTO GRID) */}
       <section className="pt-24 pb-8 bg-[#FAF7F2]" id="tour-detail-gallery">
         <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-5">
-          {/* Top Action Row: Back Button & Photo Counter */}
+          {/* Breadcrumb Navigation for SEO & UX */}
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-stone-500"
+          >
+            <a
+              href={getPathForRoute('home')}
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onBackHome) {
+                  e.preventDefault();
+                  onBackHome();
+                }
+              }}
+              className="hover:text-gold-700 transition-colors"
+            >
+              {lang === 'en' ? 'Home' : 'Beranda'}
+            </a>
+            <span aria-hidden="true">/</span>
+            <a
+              href={getPathForRoute('tours')}
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  onBackToTours();
+                }
+              }}
+              className="hover:text-gold-700 transition-colors"
+            >
+              {lang === 'en' ? 'Tour Packages' : 'Paket Tour'}
+            </a>
+            <span aria-hidden="true">/</span>
+            <span className="text-stone-800 font-semibold truncate max-w-[260px] sm:max-w-md">
+              {experience.title}
+            </span>
+          </nav>
+
+          {/* Top Action Row: Back Link & Photo Counter */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={onBackToTours}
+            <a
+              href={getPathForRoute('tours')}
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  onBackToTours();
+                }
+              }}
               id="btn-back-to-catalog"
               className="inline-flex items-center gap-2 bg-white hover:bg-stone-50 border border-stone-300 hover:border-gold-600 text-stone-800 hover:text-gold-700 font-mono text-[11px] uppercase tracking-[0.18em] px-4 py-2 rounded-sm transition-all cursor-pointer shadow-sm"
             >
@@ -306,7 +351,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
               <span>
                 {lang === 'en' ? 'Back to Tour Packages' : 'Kembali ke Daftar Paket'}
               </span>
-            </button>
+            </a>
 
             <button
               type="button"
@@ -333,9 +378,13 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
               className="relative w-full h-[280px] sm:h-[380px] md:h-[440px] rounded-xl overflow-hidden border border-stone-200 shadow-lg shadow-stone-900/10 bg-stone-200 group cursor-pointer"
             >
               <img
-                src={galleryImages[0]}
+                src={optimizeCloudinaryUrl(galleryImages[0], 1200)}
+                srcSet={getCloudinarySrcSet(galleryImages[0], [640, 1024, 1280])}
+                sizes="(max-width: 1280px) 100vw, 1200px"
                 alt={experience.title}
                 loading="eager"
+                fetchPriority="high"
+                decoding="sync"
                 referrerPolicy="no-referrer"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
@@ -354,9 +403,13 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                 className="md:col-span-7 relative h-[220px] sm:h-[300px] md:h-full min-h-0 rounded-xl overflow-hidden border border-stone-200 shadow-md bg-stone-200 group cursor-pointer"
               >
                 <img
-                  src={galleryImages[0]}
+                  src={optimizeCloudinaryUrl(galleryImages[0], 960)}
+                  srcSet={getCloudinarySrcSet(galleryImages[0], [480, 800, 1024])}
+                  sizes="(max-width: 768px) 100vw, 58vw"
                   alt={`${experience.title} - 1`}
                   loading="eager"
+                  fetchPriority="high"
+                  decoding="sync"
                   referrerPolicy="no-referrer"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
@@ -370,7 +423,9 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                 className="md:col-span-5 relative h-[200px] sm:h-[260px] md:h-full min-h-0 rounded-xl overflow-hidden border border-stone-200 shadow-md bg-stone-200 group cursor-pointer"
               >
                 <img
-                  src={galleryImages[1]}
+                  src={optimizeCloudinaryUrl(galleryImages[1], 720)}
+                  srcSet={getCloudinarySrcSet(galleryImages[1], [400, 640, 800])}
+                  sizes="(max-width: 768px) 100vw, 42vw"
                   alt={`${experience.title} - 2`}
                   loading="lazy"
                   decoding="async"
@@ -392,9 +447,13 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                 className="col-span-2 md:col-span-7 md:row-span-2 relative h-[210px] sm:h-[270px] md:h-full min-h-0 rounded-xl overflow-hidden border border-stone-200 shadow-md bg-stone-200 group cursor-pointer"
               >
                 <img
-                  src={galleryImages[0]}
+                  src={optimizeCloudinaryUrl(galleryImages[0], 960)}
+                  srcSet={getCloudinarySrcSet(galleryImages[0], [480, 800, 1024])}
+                  sizes="(max-width: 768px) 100vw, 58vw"
                   alt={`${experience.title} - 1`}
                   loading="eager"
+                  fetchPriority="high"
+                  decoding="sync"
                   referrerPolicy="no-referrer"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
@@ -410,7 +469,9 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                   className="col-span-1 md:col-span-5 md:row-span-1 relative h-[130px] sm:h-[170px] md:h-full min-h-0 rounded-xl overflow-hidden border border-stone-200 shadow-md bg-stone-200 group cursor-pointer"
                 >
                   <img
-                    src={imgUrl}
+                    src={optimizeCloudinaryUrl(imgUrl, 640)}
+                    srcSet={getCloudinarySrcSet(imgUrl, [320, 560, 720])}
+                    sizes="(max-width: 768px) 50vw, 42vw"
                     alt={`${experience.title} - ${idx + 2}`}
                     loading="lazy"
                     decoding="async"
@@ -764,18 +825,21 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                 <span className="font-mono text-[10px] uppercase tracking-widest text-gold-700 font-bold block mb-1">
                   {lang === 'en' ? 'Related Tour Package' : 'Paket Terkait'}
                 </span>
-                {experience.relatedExperienceId && onSelectExperience ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onSelectExperience(experience.relatedExperienceId!);
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                {experience.relatedExperienceId ? (
+                  <a
+                    href={getPathForRoute('tour-detail', experience.relatedExperienceId)}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onSelectExperience) {
+                        e.preventDefault();
+                        onSelectExperience(experience.relatedExperienceId!);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }
                     }}
                     className="font-serif text-base md:text-lg text-stone-900 hover:text-gold-700 transition-colors text-left inline-flex items-center gap-2 cursor-pointer"
                   >
                     <span>{experience.relatedTitle}</span>
                     <ArrowRight size={15} className="text-gold-600 flex-shrink-0" />
-                  </button>
+                  </a>
                 ) : (
                   <p className="font-serif text-base md:text-lg text-stone-900">
                     {experience.relatedTitle}
@@ -1182,6 +1246,90 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
         </div>
       </section>
 
+      {/* EXPLORE MORE BALI & UBUD TOUR PACKAGES (INTERNAL CROSS-LINKING) */}
+      <section className="py-16 bg-[#F3EDE2] border-t border-stone-200" id="tour-detail-more-tours">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-gold-700 font-bold block mb-1.5">
+                {lang === 'en' ? 'Continue Exploring' : 'Jelajahi Paket Lainnya'}
+              </span>
+              <h2 className="font-serif text-2xl md:text-3xl text-stone-900 font-medium">
+                {lang === 'en'
+                  ? 'More Private Bali & Ubud Tours'
+                  : 'Pilihan Paket Tour Bali & Ubud Lainnya'}
+              </h2>
+            </div>
+            <a
+              href={getPathForRoute('tours')}
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  onBackToTours();
+                }
+              }}
+              className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider font-bold text-gold-700 hover:text-stone-900 transition-colors"
+            >
+              <span>{lang === 'en' ? 'View All 17 Packages' : 'Lihat Semua 17 Paket'}</span>
+              <ArrowRight size={14} />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {(() => {
+              const currentIdx = experiences.findIndex((e) => e.id === experience.id);
+              const others = experiences.filter(
+                (e) => e.id !== experience.id && e.id !== experience.relatedExperienceId
+              );
+              const start = currentIdx >= 0 ? currentIdx % Math.max(1, others.length) : 0;
+              const rotated = [...others.slice(start), ...others.slice(0, start)];
+              return rotated.slice(0, 3);
+            })().map((other) => (
+              <a
+                key={other.id}
+                href={getPathForRoute('tour-detail', other.id)}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onSelectExperience) {
+                    e.preventDefault();
+                    onSelectExperience(other.id);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
+                }}
+                className="group bg-white border border-stone-200 hover:border-gold-500/60 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col text-left"
+              >
+                <div className="relative h-44 overflow-hidden bg-stone-200">
+                  <img
+                    src={optimizeCloudinaryUrl(other.cardImage, 560)}
+                    alt={other.title}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute top-3 right-3 bg-stone-950/85 text-white px-2.5 py-1 rounded-sm font-mono text-xs font-bold">
+                    {formatPrice(other.pricePerPerson, other.currency || 'USD')}
+                  </div>
+                </div>
+                <div className="p-5 flex-grow flex flex-col justify-between space-y-3">
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-gold-700 font-semibold block mb-1">
+                      {other.duration}
+                    </span>
+                    <h3 className="font-serif text-lg text-stone-900 group-hover:text-gold-700 font-medium leading-snug transition-colors">
+                      {other.title}
+                    </h3>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-stone-700 group-hover:text-gold-700 font-semibold pt-2 border-t border-stone-100">
+                    <span>{lang === 'en' ? 'View Itinerary' : 'Lihat Detail'}</span>
+                    <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* FULL-SCREEN LIGHTBOX MODAL FOR GALLERY PHOTOS */}
       {lightboxIndex !== null && (
         <div
@@ -1233,7 +1381,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
             )}
 
             <img
-              src={galleryImages[lightboxIndex]}
+              src={optimizeCloudinaryUrl(galleryImages[lightboxIndex], 1400)}
               alt={`${experience.title} - ${lightboxIndex + 1}`}
               loading="lazy"
               decoding="async"
@@ -1273,7 +1421,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                   }`}
                 >
                   <img
-                    src={imgUrl}
+                    src={optimizeCloudinaryUrl(imgUrl, 200)}
                     alt={`${experience.title} thumbnail ${idx + 1}`}
                     loading="lazy"
                     decoding="async"

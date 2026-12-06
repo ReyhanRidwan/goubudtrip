@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { BookOpen, Clock, ArrowRight, X, Calendar } from 'lucide-react';
 import { useLanguage } from '../i18n';
+import { getCloudinarySrcSet, optimizeCloudinaryUrl } from '../utils/image';
 
 interface TravelArticle {
   id: string;
@@ -142,9 +143,12 @@ export default function TravelArticlesSection() {
             >
               <div className="relative h-52 overflow-hidden">
                 <img
-                  src={article.image}
+                  src={optimizeCloudinaryUrl(article.image, 640)}
+                  srcSet={getCloudinarySrcSet(article.image, [400, 640, 800])}
+                  sizes="(max-width: 768px) 100vw, 33vw"
                   alt={lang === 'en' ? article.title : article.titleId}
                   loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
@@ -213,7 +217,7 @@ export default function TravelArticlesSection() {
 
               <div className="h-56 sm:h-64 overflow-hidden">
                 <img
-                  src={selectedArticle.image}
+                  src={optimizeCloudinaryUrl(selectedArticle.image, 900)}
                   alt={lang === 'en' ? selectedArticle.title : selectedArticle.titleId}
                   loading="lazy"
                   decoding="async"

@@ -1,8 +1,17 @@
 import { EXPERIENCES, FAQS } from './data';
 import { Language } from './i18n';
 import type { SEOHeadProps } from './components/SEOHead';
+import { optimizeCloudinaryUrl } from './utils/image';
 
 export const SITE_URL = 'https://goubudtrip.com';
+
+function truncateMetaDescription(raw: string, maxLength = 148): string {
+  const text = raw.trim();
+  if (text.length <= maxLength) return text;
+  const sliced = text.slice(0, maxLength - 3);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return `${(lastSpace > 80 ? sliced.slice(0, lastSpace) : sliced).trimEnd()}...`;
+}
 
 export type AppPage =
   | 'home'
@@ -188,15 +197,13 @@ export function getPageSeoConfig(
     if (exp) {
       const slug = getExperienceSlug(exp.id);
       const canonicalUrl = `${SITE_URL}/${slug}`;
-      const rawDesc = exp.shortDesc.trim();
-      const description =
-        rawDesc.length > 160 ? `${rawDesc.slice(0, 157).trimEnd()}...` : rawDesc;
+      const description = truncateMetaDescription(exp.shortDesc, 148);
 
       return {
         title: `${exp.title} — GoUbudTrip`,
         description,
         canonicalUrl,
-        ogImage: exp.cardImage || exp.bgImage,
+        ogImage: optimizeCloudinaryUrl(exp.cardImage || exp.bgImage, 1200),
         ogType: 'product',
         schemas: [
           buildTouristTripSchema(exp, canonicalUrl),
@@ -210,14 +217,18 @@ export function getPageSeoConfig(
     }
   }
 
+  const defaultSocialImage = optimizeCloudinaryUrl(
+    'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164676/308b013b-5ab7-4c26-af73-b6f076232206.png',
+    1200
+  );
+
   const seoMap: Record<Exclude<AppPage, 'tour-detail'>, SEOHeadProps> = {
     home: {
       title: 'GoUbudTrip — Private Bali Ubud Tours, Activities & Custom Travel',
       description:
-        'Discover curated private Bali Ubud tours, sacred temple visits, hidden waterfalls, ATV & rafting adventures with local Balinese guides at GoUbudTrip.',
+        'Private Bali Ubud tours, hidden waterfalls, sacred temples, ATV & rafting adventures with friendly Balinese local guides at GoUbudTrip.',
       canonicalUrl: SITE_URL,
-      ogImage:
-        'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164676/308b013b-5ab7-4c26-af73-b6f076232206.png',
+      ogImage: defaultSocialImage,
       schemas: [
         {
           '@context': 'https://schema.org',
@@ -232,10 +243,9 @@ export function getPageSeoConfig(
     tours: {
       title: 'Ubud Tour Packages & Bali Day Trips — GoUbudTrip',
       description:
-        'Explore affordable private Ubud day tour packages including Kintamani Volcano, Tegalalang Rice Terrace, Tirta Empul, and custom Bali itineraries.',
+        'Browse 17 private Bali & Ubud tour packages with transparent USD pricing—waterfalls, Mount Batur sunrise, ATV, rafting, and Nusa Penida.',
       canonicalUrl: `${SITE_URL}/paket-tour`,
-      ogImage:
-        'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164676/308b013b-5ab7-4c26-af73-b6f076232206.png',
+      ogImage: defaultSocialImage,
       schemas: [
         {
           '@context': 'https://schema.org',
@@ -263,9 +273,10 @@ export function getPageSeoConfig(
           : 'Custom Paket Tour Ubud Privat — GoUbudTrip',
       description:
         lang === 'en'
-          ? 'Design your own private Bali Ubud itinerary with custom temples, waterfalls, swings, ATV, and private air-conditioned car.'
-          : 'Rancang sendiri rute wisata Ubud privat Anda: pilih pura, air terjun, jungle swing, ATV, serta mobil AC dan driver lokal.',
+          ? 'Design your private Bali Ubud itinerary with custom temples, waterfalls, jungle swings, ATV tracks, and a dedicated local driver.'
+          : 'Rancang rute wisata Ubud privat Anda: pilih pura, air terjun, jungle swing, ATV, serta mobil AC dan driver lokal Bali.',
       canonicalUrl: `${SITE_URL}/custom-tour`,
+      ogImage: defaultSocialImage,
       schemas: [
         buildBreadcrumbSchema([
           { name: 'Home', url: SITE_URL },
@@ -276,7 +287,7 @@ export function getPageSeoConfig(
     about: {
       title: 'About GoUbudTrip — Local Balinese Private Drivers & Tour Guides',
       description:
-        'Meet the local team behind GoUbudTrip. Trusted private Bali drivers and bespoke tour planners based in Ubud, Bali.',
+        'Meet GoUbudTrip—trusted local Balinese private drivers and bespoke Ubud tour planners offering authentic island hospitality.',
       canonicalUrl: `${SITE_URL}/tentang-kami`,
       ogImage: `${SITE_URL}/bali_jungle_bg_1783528784335.jpg`,
       schemas: [
@@ -293,8 +304,8 @@ export function getPageSeoConfig(
           : 'Galeri Foto Wisata Bali & Ubud — GoUbudTrip',
       description:
         lang === 'en'
-          ? 'Browse real travel photos from GoUbudTrip private tours across Ubud waterfalls, Mount Batur volcano, rice terraces, and eastern Bali reefs.'
-          : 'Lihat koleksi foto asli perjalanan privat GoUbudTrip di air terjun Ubud, Gunung Batur, terasering sawah, dan perairan Bali Timur.',
+          ? 'Browse real travel photos from GoUbudTrip private tours across Ubud waterfalls, Mount Batur, rice terraces, and eastern Bali reefs.'
+          : 'Lihat koleksi foto asli perjalanan privat GoUbudTrip di air terjun Ubud, Gunung Batur, terasering sawah, dan Bali Timur.',
       canonicalUrl: `${SITE_URL}/galeri`,
       ogImage: `${SITE_URL}/bali_volcano_bg_1783528702622.jpg`,
     },
@@ -305,9 +316,10 @@ export function getPageSeoConfig(
           : 'Keunggulan GoUbudTrip — Layanan Tour Ubud 100% Privat & FAQ',
       description:
         lang === 'en'
-          ? 'Learn why international travelers rate GoUbudTrip 5.0 stars: 100% private AC cars, local Ubud experts, transparent USD rates, and 48h free cancellation.'
-          : 'Alasan wisatawan memilih GoUbudTrip dengan rating 5.0: mobil AC 100% privat, driver lokal Ubud berpengalaman, tarif transparan, dan refund 48 jam.',
+          ? 'Rated 5.0 stars: 100% private AC cars, local Ubud experts, transparent USD rates, and free cancellation 48 hours before departure.'
+          : 'Dipercaya dengan rating 5.0: mobil AC 100% privat, driver lokal Ubud, tarif USD transparan, dan refund penuh 48 jam sebelumnya.',
       canonicalUrl: `${SITE_URL}/keunggulan`,
+      ogImage: defaultSocialImage,
       schemas: [buildFaqSchema()],
     },
     contact: {
@@ -317,9 +329,10 @@ export function getPageSeoConfig(
           : 'Hubungi GoUbudTrip — Konsultasi & Pemesanan Tour Ubud',
       description:
         lang === 'en'
-          ? 'Contact GoUbudTrip in Ubud, Bali via WhatsApp, email, or Google Maps to arrange your private Bali tour, airport transfer, or custom day trip.'
-          : 'Hubungi tim GoUbudTrip di Ubud, Bali melalui WhatsApp, email, atau Google Maps untuk konsultasi paket wisata privat dan sewa mobil.',
+          ? 'Contact GoUbudTrip in Ubud via WhatsApp, email, or Google Maps to book your private Bali tour, transfer, or custom day trip.'
+          : 'Hubungi tim GoUbudTrip di Ubud via WhatsApp, email, atau Google Maps untuk konsultasi paket wisata privat dan sewa mobil Bali.',
       canonicalUrl: `${SITE_URL}/kontak`,
+      ogImage: defaultSocialImage,
     },
     thankyou: {
       title:
@@ -329,6 +342,7 @@ export function getPageSeoConfig(
       description:
         'Your private GoUbudTrip Bali Ubud tour booking summary and WhatsApp confirmation.',
       canonicalUrl: `${SITE_URL}/terima-kasih`,
+      ogImage: defaultSocialImage,
       noindex: true,
     },
   };

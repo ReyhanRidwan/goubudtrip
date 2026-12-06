@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, Sparkles, Globe, ChevronRight } from 'lucide-react';
 import { BRAND, useLanguage } from '../i18n';
 import { AppPage, getPathForRoute } from '../routes';
+import { optimizeCloudinaryUrl } from '../utils/image';
 
 export type { AppPage };
 
@@ -91,9 +92,9 @@ export default function Navbar({ activePage, setActivePage, onBookNow }: NavbarP
           >
             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-sm overflow-hidden bg-white border border-gold-500/30 flex items-center justify-center p-0.5 shadow-sm group-hover:border-gold-600 transition-colors flex-shrink-0">
               <img
-                src={BRAND.logoUrl}
+                src={optimizeCloudinaryUrl(BRAND.logoUrl, 96)}
                 alt={`${BRAND.name} Private Bali Ubud Tours Logo`}
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 className="w-full h-full object-contain"
                 referrerPolicy="no-referrer"

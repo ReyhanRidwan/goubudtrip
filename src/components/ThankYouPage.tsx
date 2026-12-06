@@ -15,6 +15,7 @@ import {
 import { SubmittedBooking } from '../types';
 import { formatPrice } from '../data';
 import { BRAND, useLanguage } from '../i18n';
+import { optimizeCloudinaryUrl } from '../utils/image';
 
 interface ThankYouPageProps {
   booking: SubmittedBooking | null;
@@ -198,7 +199,7 @@ export default function ThankYouPage({
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-sm overflow-hidden bg-[#FAF7F2] border border-stone-200 p-1 flex items-center justify-center flex-shrink-0">
                 <img
-                  src={BRAND.logoUrl}
+                  src={optimizeCloudinaryUrl(BRAND.logoUrl, 128)}
                   alt={`${BRAND.name} Private Bali Ubud Tours Logo`}
                   loading="lazy"
                   decoding="async"
@@ -229,7 +230,7 @@ export default function ThankYouPage({
           {/* Selected Package Banner */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-[#FAF7F2] border border-stone-200 rounded-lg p-4">
             <img
-              src={booking.experienceImage}
+              src={optimizeCloudinaryUrl(booking.experienceImage, 320)}
               alt={booking.experienceTitle}
               loading="lazy"
               decoding="async"
