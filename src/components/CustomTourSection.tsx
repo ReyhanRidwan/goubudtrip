@@ -1372,6 +1372,64 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
             </div>
           </div>
         </form>
+
+        {isStandalonePage && (
+          <div className="mt-16 space-y-12 text-left">
+            {/* Static SEO Editorial Overview */}
+            <div className="bg-white border border-stone-200 rounded-xl p-7 md:p-10 shadow-sm space-y-4">
+              <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-gold-700 font-bold block">
+                Private Custom Charter Overview
+              </span>
+              <h2 className="font-serif text-2xl md:text-3xl text-stone-900 font-medium leading-snug">
+                Why Choose a Private Ubud Custom Day Trip for Families and Small Groups?
+              </h2>
+              <p className="font-sans text-sm md:text-base text-stone-700 leading-relaxed">
+                Traveling with family, kids, or a small group requires flexibility that fixed group tours rarely offer. Our private Ubud custom day trip for families and small groups lets you choose your own stops, start time, and pace—without waiting for other travelers. We provide door-to-door hotel pickup for Ubud tours from Seminyak, Canggu, Sanur, Kuta, as well as day trips from Nusa Dua to Ubud, complete with a dedicated Bali private driver and comfortable MPV or Toyota Hiace minibus.
+              </p>
+            </div>
+
+            {/* Static 3-Item FAQ Block */}
+            <div className="bg-white border border-stone-200 rounded-xl p-7 md:p-10 shadow-sm space-y-6">
+              <div className="border-b border-stone-200 pb-4">
+                <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-gold-700 font-bold block">
+                  Quick Answers
+                </span>
+                <h2 className="font-serif text-2xl md:text-3xl text-stone-900 font-medium mt-1">
+                  Private Ubud Custom Day Trip FAQ
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="bg-[#FAF7F2] border border-stone-200 rounded-lg p-5 space-y-2.5">
+                  <h3 className="font-serif text-lg text-stone-900 font-semibold leading-snug">
+                    Can we book Ubud tours from Seminyak, Canggu, or Nusa Dua?
+                  </h3>
+                  <p className="font-sans text-xs md:text-sm text-stone-700 leading-relaxed">
+                    Yes. All private custom tours include hotel or villa pickup and drop-off from Ubud, Seminyak, Canggu, Kuta, Sanur, and day trips from Nusa Dua to Ubud.
+                  </p>
+                </div>
+
+                <div className="bg-[#FAF7F2] border border-stone-200 rounded-lg p-5 space-y-2.5">
+                  <h3 className="font-serif text-lg text-stone-900 font-semibold leading-snug">
+                    Is this private Ubud custom day trip suitable for families and small groups?
+                  </h3>
+                  <p className="font-sans text-xs md:text-sm text-stone-700 leading-relaxed">
+                    Absolutely. Your vehicle and driver are 100% private for your group only. We offer comfortable MPVs for up to 5 guests, VIP Innova Reborn for up to 6 guests, and Toyota Hiace minibuses for small groups up to 14 guests.
+                  </p>
+                </div>
+
+                <div className="bg-[#FAF7F2] border border-stone-200 rounded-lg p-5 space-y-2.5">
+                  <h3 className="font-serif text-lg text-stone-900 font-semibold leading-snug">
+                    Are entrance tickets included in the base charter rate?
+                  </h3>
+                  <p className="font-sans text-xs md:text-sm text-stone-700 leading-relaxed">
+                    The base charter rate covers your private AC vehicle, English-speaking driver, fuel, and parking fees. Attraction tickets, lunch, and optional activities like ATV or spa can be paid on-site or arranged upon request.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

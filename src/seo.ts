@@ -1,6 +1,6 @@
 import { EXPERIENCES, EXPERIENCES_ID, FAQS, FAQS_ID, getTierPricePerPerson } from './data';
 import { BRAND, Language } from './i18n';
-import { AppPage, getDocumentTitle, getPathForRoute } from './routes';
+import { AppPage, getDocumentTitle, getPathForRoute, TOUR_SEO_OVERRIDES } from './routes';
 
 const DEFAULT_OG_IMAGE =
   'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173152/9bb672ca-3392-41be-97cc-fd736a8274e4.png';
@@ -41,6 +41,10 @@ function getPageDescription(page: AppPage, lang: Language, experienceId?: string
   const list = lang === 'id' ? EXPERIENCES_ID : EXPERIENCES;
 
   if (page === 'tour-detail' && experienceId) {
+    const override = TOUR_SEO_OVERRIDES[experienceId];
+    if (override) {
+      return override.description;
+    }
     const exp = list.find((e) => e.id === experienceId);
     if (exp) {
       const text = exp.shortDesc.trim();
@@ -50,7 +54,7 @@ function getPageDescription(page: AppPage, lang: Language, experienceId?: string
 
   const descriptions: Record<AppPage, { en: string; id: string }> = {
     home: {
-      en: 'Book private Bali Ubud day tours, waterfalls, jungle swings, ATV mud tracks, Nusa Penida, and custom itineraries with experienced Balinese local hosts.',
+      en: 'Book your private Ubud tour with local Balinese hosts. Explore Ubud city tour highlights, temples, waterfalls & rice terraces with private AC car & driver.',
       id: 'Pesan paket tour privat Bali Ubud, air terjun, jungle swing, ATV trek lumpur, Nusa Penida, dan itinerary custom bersama host lokal Bali berpengalaman.',
     },
     tours: {
@@ -58,7 +62,7 @@ function getPageDescription(page: AppPage, lang: Language, experienceId?: string
       id: 'Jelajahi 17 paket tour privat Bali & Ubud dengan harga transparan USD—half day tour, snorkeling, sunrise Batur, ATV, rafting, dan Nusa Penida.',
     },
     'custom-tour': {
-      en: 'Design your own bespoke Bali private tour with GoUbudTrip. Pick your favorite Ubud temples, waterfalls, swings, or beaches with a dedicated local driver.',
+      en: 'Design your private Ubud custom day trip for families and small groups. Flexible pickup from Seminyak, Nusa Dua, Canggu & Ubud with private car & driver.',
       id: 'Rancang sendiri rute tour privat Bali Anda bersama GoUbudTrip. Pilih pura, air terjun, ayunan Ubud, atau pantai favorit dengan driver lokal.',
     },
     'tour-detail': {

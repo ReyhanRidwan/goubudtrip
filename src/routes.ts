@@ -200,6 +200,19 @@ function buildBreadcrumbSchema(items: Array<{ name: string; url: string }>): Rec
   };
 }
 
+export const TOUR_SEO_OVERRIDES: Record<string, { title: string; description: string }> = {
+  'half-day-bali-temple-waterfall-terraces': {
+    title: 'Ubud Half Day Tour & Bali Day Tour Highlights | GoUbudTrip',
+    description:
+      'Short on time? Join our private Ubud half day tour visiting a 944 AD village temple, Tegenungan Waterfall & Tegalalang Rice Terraces. Private car included.',
+  },
+  'ubud-waterfalls-monkey-market': {
+    title: 'Bali Waterfall Tour: Ubud Waterfalls, Monkey Forest & Market',
+    description:
+      'Experience a private Bali waterfall tour in Ubud. Visit Tibumana & Kanto Lampo waterfalls, Tegalalang Rice Terrace, Sacred Monkey Forest & Ubud Art Market.',
+  },
+};
+
 export function getDocumentTitle(page: AppPage, lang: Language, experienceId?: string): string {
   return getPageSeoConfig(page, lang, experienceId).title;
 }
@@ -214,10 +227,12 @@ export function getPageSeoConfig(
     if (exp) {
       const slug = getExperienceSlug(exp.id);
       const canonicalUrl = `${SITE_URL}/${slug}`;
-      const description = truncateMetaDescription(exp.shortDesc, 148);
+      const override = TOUR_SEO_OVERRIDES[exp.id];
+      const title = override?.title ?? `${exp.title} — GoUbudTrip`;
+      const description = override?.description ?? truncateMetaDescription(exp.shortDesc, 148);
 
       return {
-        title: `${exp.title} — GoUbudTrip`,
+        title,
         description,
         canonicalUrl,
         ogImage: optimizeCloudinaryUrl(exp.cardImage || exp.bgImage, 1200),
@@ -241,9 +256,9 @@ export function getPageSeoConfig(
 
   const seoMap: Record<Exclude<AppPage, 'tour-detail'>, SEOHeadProps> = {
     home: {
-      title: 'GoUbudTrip — Private Bali Ubud Tours, Activities & Custom Travel',
+      title: 'Ubud Tour & Private Bali Day Trips | GoUbudTrip Local Host',
       description:
-        'Private Bali Ubud tours, hidden waterfalls, sacred temples, ATV & rafting adventures with friendly Balinese local guides at GoUbudTrip.',
+        'Book your private Ubud tour with local Balinese hosts. Explore Ubud city tour highlights, temples, waterfalls & rice terraces with private AC car & driver.',
       canonicalUrl: SITE_URL,
       ogImage: defaultSocialImage,
       schemas: [
@@ -284,14 +299,9 @@ export function getPageSeoConfig(
       ],
     },
     'custom-tour': {
-      title:
-        lang === 'en'
-          ? 'Customize Your Private Ubud Tour — GoUbudTrip'
-          : 'Custom Paket Tour Ubud Privat — GoUbudTrip',
+      title: 'Private Ubud Custom Day Trip for Families & Groups | GoUbudTrip',
       description:
-        lang === 'en'
-          ? 'Design your private Bali Ubud itinerary with custom temples, waterfalls, jungle swings, ATV tracks, and a dedicated local driver.'
-          : 'Rancang rute wisata Ubud privat Anda: pilih pura, air terjun, jungle swing, ATV, serta mobil AC dan driver lokal Bali.',
+        'Design your private Ubud custom day trip for families and small groups. Flexible pickup from Seminyak, Nusa Dua, Canggu & Ubud with private car & driver.',
       canonicalUrl: `${SITE_URL}/custom-tour`,
       ogImage: defaultSocialImage,
       schemas: [
@@ -299,6 +309,36 @@ export function getPageSeoConfig(
           { name: 'Home', url: SITE_URL },
           { name: 'Customize Tour', url: `${SITE_URL}/custom-tour` },
         ]),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Can we book Ubud tours from Seminyak, Canggu, or Nusa Dua?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes. All private custom tours include hotel or villa pickup and drop-off from Ubud, Seminyak, Canggu, Kuta, Sanur, and day trips from Nusa Dua to Ubud.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Is this private Ubud custom day trip suitable for families and small groups?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Absolutely. Your vehicle and driver are 100% private for your group only. We offer comfortable MPVs for up to 5 guests, VIP Innova Reborn for up to 6 guests, and Toyota Hiace minibuses for small groups up to 14 guests.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Are entrance tickets included in the base charter rate?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'The base charter rate covers your private AC vehicle, English-speaking driver, fuel, and parking fees. Attraction tickets, lunch, and optional activities like ATV or spa can be paid on-site or arranged upon request.',
+              },
+            },
+          ],
+        },
       ],
     },
     about: {
