@@ -133,16 +133,33 @@ function buildFaqSchema(): Record<string, unknown> {
 function buildTouristTripSchema(exp: (typeof EXPERIENCES)[number], canonicalUrl: string): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
-    '@type': 'TouristTrip',
+    '@type': ['Product', 'TouristTrip'],
     name: exp.title,
     description: exp.shortDesc,
+    sku: exp.id,
     url: canonicalUrl,
     image: exp.images && exp.images.length > 0 ? exp.images : [exp.cardImage],
+    brand: {
+      '@type': 'Brand',
+      name: 'GoUbudTrip',
+    },
     touristType: ['Couples', 'Families', 'Solo Travelers', 'Cultural Explorers'],
     provider: {
       '@type': 'TravelAgency',
       name: 'GoUbudTrip',
       url: SITE_URL,
+      telephone: '+62 877-6102-2499',
+      email: 'goubudtrip@gmail.com',
+      image:
+        'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164676/308b013b-5ab7-4c26-af73-b6f076232206.png',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Jalan Raya Ubud No. 88',
+        addressLocality: 'Ubud',
+        addressRegion: 'Bali',
+        postalCode: '80571',
+        addressCountry: 'ID',
+      },
     },
     itinerary: {
       '@type': 'ItemList',
