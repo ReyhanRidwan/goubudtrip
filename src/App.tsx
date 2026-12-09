@@ -99,6 +99,18 @@ function AppContent({ initialPath }: AppProps) {
 
     const handlePopState = () => {
       const parsed = parsePathname(window.location.pathname);
+      const canonicalPath = getPathForRoute(parsed.page, parsed.experienceId);
+      try {
+        if (window.location.pathname !== canonicalPath) {
+          window.history.replaceState(
+            { page: parsed.page, experienceId: parsed.experienceId },
+            '',
+            canonicalPath
+          );
+        }
+      } catch {
+        // Ignore history restriction errors
+      }
       if (parsed.experienceId) {
         setSelectedDetailExperienceId(parsed.experienceId);
       }

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShieldCheck, Sparkles, ChefHat, Camera, CalendarDays, Award } from 'lucide-react';
 import { BRAND, useLanguage } from '../i18n';
+import { getPathForRoute } from '../routes';
 
 interface WhyUsSectionProps {
   onNavigateToContact?: () => void;
@@ -134,14 +135,19 @@ export default function WhyUsSection({ onNavigateToContact }: WhyUsSectionProps)
             </p>
           </div>
           <div className="lg:col-span-4 flex justify-end">
-            <button
-              type="button"
-              onClick={onNavigateToContact}
+            <a
+              href={getPathForRoute('contact')}
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onNavigateToContact) {
+                  e.preventDefault();
+                  onNavigateToContact();
+                }
+              }}
               className="w-full lg:w-auto text-center bg-gold-600 hover:bg-gold-700 text-white text-xs uppercase tracking-widest font-mono font-bold px-8 py-4 rounded-sm transition-all shadow-md cursor-pointer active:scale-95"
               id="whyus-btn-custom-consult"
             >
               {lang === 'en' ? 'Free Private Consultation' : 'Konsultasi Privat Gratis'}
-            </button>
+            </a>
           </div>
         </div>
 

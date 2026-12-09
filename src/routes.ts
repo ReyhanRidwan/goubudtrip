@@ -259,7 +259,7 @@ export function getPageSeoConfig(
       title: 'Ubud Tour & Private Bali Day Trips | GoUbudTrip Local Host',
       description:
         'Book your private Ubud tour with local Balinese hosts. Explore Ubud city tour highlights, temples, waterfalls & rice terraces with private AC car & driver.',
-      canonicalUrl: SITE_URL,
+      canonicalUrl: `${SITE_URL}/`,
       ogImage: defaultSocialImage,
       schemas: [
         {

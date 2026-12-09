@@ -15,6 +15,7 @@ import {
 import { SubmittedBooking } from '../types';
 import { formatPrice } from '../data';
 import { BRAND, useLanguage } from '../i18n';
+import { getPathForRoute } from '../routes';
 import { optimizeCloudinaryUrl } from '../utils/image';
 
 interface ThankYouPageProps {
@@ -64,20 +65,30 @@ export default function ThankYouPage({
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-3">
-            <button
-              type="button"
-              onClick={onBrowseTours}
+            <a
+              href={getPathForRoute('tours')}
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  onBrowseTours();
+                }
+              }}
               className="bg-gold-600 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-widest font-bold px-6 py-3 rounded-sm cursor-pointer shadow-sm"
             >
               {lang === 'en' ? 'Browse Tour Packages' : 'Lihat Paket Tour'}
-            </button>
-            <button
-              type="button"
-              onClick={onBackHome}
+            </a>
+            <a
+              href={getPathForRoute('home')}
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  onBackHome();
+                }
+              }}
               className="bg-[#FAF7F2] border border-stone-300 hover:border-gold-600 text-stone-800 hover:text-gold-700 font-mono text-xs uppercase tracking-widest px-6 py-3 rounded-sm cursor-pointer"
             >
               {lang === 'en' ? 'Return Home' : 'Kembali ke Beranda'}
-            </button>
+            </a>
           </div>
         </div>
       </div>
@@ -355,24 +366,34 @@ export default function ThankYouPage({
             <span>{lang === 'en' ? 'Print Receipt' : 'Cetak Bukti'}</span>
           </button>
 
-          <button
-            type="button"
-            onClick={onBrowseTours}
+          <a
+            href={getPathForRoute('tours')}
+            onClick={(e) => {
+              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                e.preventDefault();
+                onBrowseTours();
+              }
+            }}
             id="btn-thankyou-browse-tours"
             className="bg-white border border-stone-300 hover:border-gold-600 text-stone-800 hover:text-gold-700 font-mono text-xs uppercase tracking-widest px-6 py-3.5 rounded-sm transition-all flex items-center gap-2 cursor-pointer shadow-sm"
           >
             <ArrowLeft size={14} />
             <span>{lang === 'en' ? 'Browse More Packages' : 'Lihat Paket Lainnya'}</span>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={onBackHome}
+          <a
+            href={getPathForRoute('home')}
+            onClick={(e) => {
+              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                e.preventDefault();
+                onBackHome();
+              }
+            }}
             id="btn-thankyou-home"
             className="bg-gold-600 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-widest font-bold px-7 py-3.5 rounded-sm transition-all cursor-pointer shadow-sm"
           >
             {lang === 'en' ? 'Return to Home' : 'Kembali ke Beranda'}
-          </button>
+          </a>
         </div>
       </div>
     </div>
