@@ -156,11 +156,11 @@ export const EXPERIENCES: Experience[] = [
     longDesc:
       'This is a special tour package that we offer to our valued customers for their Bali snorkeling trip. On this trip we more going to eastern part of Bali to explore Bali under sea, here you could enjoy the beauty of clear blue sea water with natural coral and all fishes, turtles and so on. There are two snorkeling spots that you will explore on this our product bloo lagoon and jepun. With two hours duration you will enjoy this trip so much, to reach the places you will transfer with traditional boat with different sensation. Lunch will include on this trip, after finish we will continue to the waterfall of Kanto Lampo and Tibumane to get your Instagram picture.',
     bgImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085408/7b52b661-2049-406d-adef-27a2f4516ea0.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085408/snorkeling-eastern-bali.png',
     cardImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085408/7b52b661-2049-406d-adef-27a2f4516ea0.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085408/snorkeling-eastern-bali.png',
     images: [
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085408/7b52b661-2049-406d-adef-27a2f4516ea0.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085408/snorkeling-eastern-bali.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795273432/66378fb7-3b1d-4bde-aaa8-4baa80adf78b.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795273483/traditional-jukung-boat-snorkeling-bali.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085329/tanjung-jepun-snorkeling-clear-water-bali.png',
