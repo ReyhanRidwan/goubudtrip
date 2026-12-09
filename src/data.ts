@@ -162,8 +162,8 @@ export const EXPERIENCES: Experience[] = [
     images: [
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085408/7b52b661-2049-406d-adef-27a2f4516ea0.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795273432/66378fb7-3b1d-4bde-aaa8-4baa80adf78b.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795273483/05d8a22b-4ae2-401f-8cb8-9ebc1428f862.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795273535/cc8f5707-3256-4e01-9e25-bd3d4a3dd71f.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795273483/traditional-jukung-boat-snorkeling-bali.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085329/tanjung-jepun-snorkeling-clear-water-bali.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795273538/327f6b59-391d-4f30-9dc4-38f3aaf79b90.png',
     ],
     pricePerPerson: 45,
