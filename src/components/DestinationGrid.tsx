@@ -35,7 +35,7 @@ export default function DestinationGrid({ onLearnMoreAbout, onViewDetails }: Des
       title: 'Ubud Jungle Swing & Balinese Spa',
       titleId: 'Ubud Jungle Swing & Spa Bali',
       image:
-        'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164224/dba9a562-fc7e-4657-9927-126b3daec054.png',
+        'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164224/ubud-jungle-swing.png',
       cols: 'lg:col-span-2',
       rows: 'lg:row-span-2',
       heightClass: 'h-[360px] lg:h-[520px]',
@@ -61,7 +61,7 @@ export default function DestinationGrid({ onLearnMoreAbout, onViewDetails }: Des
       title: 'Ubud Waterfall, Culture & Crafts Tour',
       titleId: 'Wisata Air Terjun, Budaya & Kerajinan Ubud',
       image:
-        'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173147/00f50a12-ac99-4b5d-acb2-1e0a6766f485.png',
+        'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173147/tegalalang-rice-terraces-ubud-bali.png',
       cols: 'lg:col-span-1',
       rows: 'lg:row-span-1',
       heightClass: 'h-[248px]',

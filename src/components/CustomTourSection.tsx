@@ -276,7 +276,7 @@ const CUSTOM_ADDONS: CustomAddonOption[] = [
 const PICKUP_TIME_OPTIONS = ['07:30 AM', '08:30 AM', '09:30 AM', '10:30 AM', '01:00 PM'];
 
 const DEFAULT_CUSTOM_IMAGE =
-  'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164645/6891ca5e-738a-4df3-9dea-defdfb13acc2.png';
+  'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164645/tirta-empul-temple-melukat-purification-bali.png';
 
 export default function CustomTourSection({
   onSubmitEmailBooking,

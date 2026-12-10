@@ -61,7 +61,7 @@ const TRAVEL_ARTICLES: TravelArticle[] = [
     excerptId:
       'Mengenal sistem pengairan tradisional Subak warisan budaya dunia yang membentuk lanskap terasering hijau memukau di utara Ubud.',
     image:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173152/9bb672ca-3392-41be-97cc-fd736a8274e4.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173152/tegenungan-waterfall.png',
     paragraphs: [
       'Just twenty minutes north of central Ubud, Tegalalang’s emerald amphitheater showcases Bali’s centuries-old Subak cooperative water irrigation system. Lush coconut palms frame steep terraced paddies fed by natural mountain streams.',
       'Arriving between 8:00 AM and 10:30 AM brings soft sunlight cutting through palm mist and cooler walking trails across the ridge paths. Along the valley walkways, you can chat with farmers tending rice plots and enjoy panoramic café overlooks.',
@@ -87,7 +87,7 @@ const TRAVEL_ARTICLES: TravelArticle[] = [
     excerptId:
       'Simak perbandingan akses, sudut foto terbaik, dan waktu kunjungan paling nyaman untuk menikmati tiga air terjun unggulan di sekitar Ubud.',
     image:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164645/6891ca5e-738a-4df3-9dea-defdfb13acc2.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164645/tirta-empul-temple-melukat-purification-bali.png',
     paragraphs: [
       'Ubud and neighboring Gianyar are blessed with dramatic volcanic river gorges where fresh spring water plunges through tropical canopy. Tegenungan Waterfall stands out for its grand curtain of mist and sweeping canyon views ideal for travelers of all ages.',
       'Further tucked among palm groves, Tibumana rewards morning visitors with a serene emerald plunge pool, while Kanto Lampo invites fun stepped-rock photos right beneath cooling cascades.',

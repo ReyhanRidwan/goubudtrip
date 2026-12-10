@@ -3,7 +3,7 @@ import { BRAND, Language } from './i18n';
 import { AppPage, getDocumentTitle, getPathForRoute, TOUR_SEO_OVERRIDES } from './routes';
 
 const DEFAULT_OG_IMAGE =
-  'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173152/9bb672ca-3392-41be-97cc-fd736a8274e4.png';
+  'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173152/tegenungan-waterfall.png';
 
 function upsertMetaTag(attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;

@@ -66,14 +66,14 @@ export const EXPERIENCES: Experience[] = [
     longDesc:
       'Half Day Bali Tour – This tour product is designed for our lovely customers who have limited time or do not want to spend all day long. This tour will take you to the highlight spots in Bali, showing you the Village Temple, Tegenungan Waterfall, and the beautiful Tegalalang Rice Terraces. Our focus is to make sure our customers have memorable experiences in a short day in Bali and bring unforgettable memories back home.',
     bgImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173152/9bb672ca-3392-41be-97cc-fd736a8274e4.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173152/tegenungan-waterfall.png',
     cardImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173152/9bb672ca-3392-41be-97cc-fd736a8274e4.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173152/tegenungan-waterfall.png',
     images: [
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173152/9bb672ca-3392-41be-97cc-fd736a8274e4.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795162357/30b47c4d-eecc-4f2f-bc63-f7e7c4b5348b.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164645/6891ca5e-738a-4df3-9dea-defdfb13acc2.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173147/00f50a12-ac99-4b5d-acb2-1e0a6766f485.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173152/tegenungan-waterfall.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795162357/tegalalang-rice-terraces-aerial-view-ubud.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164645/tirta-empul-temple-melukat-purification-bali.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173147/tegalalang-rice-terraces-ubud-bali.png',
     ],
     pricePerPerson: 40,
     currency: 'USD',
@@ -240,11 +240,11 @@ export const EXPERIENCES: Experience[] = [
     longDesc:
       'Bali cooking class is very popular and interesting to experiences, at the beginning we will start with the traditional market visiting to see how the local activities start so early and learn more about the spicy that we grow locally in Bali. The places where we will start your cooking class is in Ubud village, where all the organic stuffs and delicious culinary coming from. After that we heading to the cooking class that take place at one of the local house, before starting we have opportunity to see how the Balinese compound looks like and learn about local tradition. You will be handling by Balinese woman who professionally well known the way how to cook in authentic Balinese way. She will introduce to you a few popular dishes and often offer at the famous local restaurant.\n\nAfter you finish and enjoy your lunch there, we will bring you to the best spa in Ubud and get your one hour massage. It is a perfect day combination.',
     bgImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085422/66388523-59c7-411b-b2a6-ff1c1080200a.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085422/ubud-cooking-class.png',
     cardImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085422/66388523-59c7-411b-b2a6-ff1c1080200a.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085422/ubud-cooking-class.png',
     images: [
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085422/66388523-59c7-411b-b2a6-ff1c1080200a.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085422/ubud-cooking-class.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164265/3ae5e650-ad31-4549-a478-77fec634e853.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795273296/d3e70d94-f8de-4b68-b0ee-ca1f081df4be.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795273300/f8d7606f-d916-4954-9c4b-4bdcc7ea4f98.png',
@@ -416,14 +416,14 @@ export const EXPERIENCES: Experience[] = [
     longDesc:
       'Pack your cameras for a full day tour around some of Bali’s most picturesque waterfalls. Rather than rushing from site to site with a large group of tourists, spend around an hour at each location with only a private guide accompanying you. Get stunning shots of the lush rainforest surrounding Tibumana and the terraced cliff-side of Kanto Lampo. After that heading to visit the Tegalalang rice terrace with a spectacular view. Then next we have to visit Monkey forest. Here you can see and experience the sanctuary or natural habitat of Balinese long-tailed monkey is called Macaca fascicularis. And our last stop at ubud art market Experience the Balinese traditional market in Ubud.',
     bgImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795162357/30b47c4d-eecc-4f2f-bc63-f7e7c4b5348b.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795162357/tegalalang-rice-terraces-aerial-view-ubud.png',
     cardImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795162357/30b47c4d-eecc-4f2f-bc63-f7e7c4b5348b.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795162357/tegalalang-rice-terraces-aerial-view-ubud.png',
     images: [
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795162357/30b47c4d-eecc-4f2f-bc63-f7e7c4b5348b.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795162393/b3f3dfa4-0fef-4ab4-8006-433dae24dde6.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795273767/9c534976-e77e-499a-bab9-5e9a933f1e72.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795273771/7c761736-148e-4cc1-8f52-e31cc1c573de.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795162357/tegalalang-rice-terraces-aerial-view-ubud.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795162393/tibumana-waterfall-ubud-bali.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795273767/sacred-monkey-forest-sanctuary-ubud-bali.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795273771/ubud-art-market-handicrafts-rattan-bags-bali.png',
     ],
     pricePerPerson: 45,
     currency: 'USD',
@@ -589,11 +589,11 @@ export const EXPERIENCES: Experience[] = [
     longDesc:
       'Let challenge your self with shaking sensations of super beautiful swing with spectacular jungle and rice terrace view. This place are very instagramable for who love posted pictures. Then next let enjoy a one-hour massage treatment at the best one spa in Ubud. This tour includes lunch with flexible time you can take after or before Spa.',
     bgImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164224/dba9a562-fc7e-4657-9927-126b3daec054.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164224/ubud-jungle-swing.png',
     cardImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164224/dba9a562-fc7e-4657-9927-126b3daec054.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164224/ubud-jungle-swing.png',
     images: [
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164224/dba9a562-fc7e-4657-9927-126b3daec054.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164224/ubud-jungle-swing.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164236/68147218-7062-4aa3-bc9a-a2740be81d94.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164265/3ae5e650-ad31-4549-a478-77fec634e853.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795274009/97ab54c8-9913-4fc4-8fe2-7f09f42c166d.png',
@@ -754,11 +754,11 @@ export const EXPERIENCES: Experience[] = [
     longDesc:
       'This is a great custom tour with display the canter of Ubud to experience the popular sacred monkey forest and Ubud Palace where you can see around 800 populations of Balinese long-tailed macaques in the jungle. Continue to visiting stunning view of Tegalalang rice terrace Located around 10 km north of Ubud its terraced rice fields are a tourist attraction in the area you also able do the most popular jungle swing And Experience traditional balinese purification at Tirta Empul Temple.',
     bgImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164645/6891ca5e-738a-4df3-9dea-defdfb13acc2.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164645/tirta-empul-temple-melukat-purification-bali.png',
     cardImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164645/6891ca5e-738a-4df3-9dea-defdfb13acc2.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164645/tirta-empul-temple-melukat-purification-bali.png',
     images: [
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164645/6891ca5e-738a-4df3-9dea-defdfb13acc2.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164645/tirta-empul-temple-melukat-purification-bali.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164676/308b013b-5ab7-4c26-af73-b6f076232206.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795274274/46b26062-eab1-42e7-87fc-03541f5aff07.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795274286/7fed5a23-3571-49bb-99dd-916eb4f86faf.png',
@@ -1012,14 +1012,14 @@ export const EXPERIENCES: Experience[] = [
     longDesc:
       'Let’s enjoy Tour packed white water rafting with beautiful scenery at Ayung river located at northwest of Ubud. The duration would be 2 hours and along the river, you will see a very natural jungle with a beautiful waterfall. After the ride, this tour also includes Indonesian buffet lunch. Then we will show you the sacred monkey forest with 800 population of long tail monkeys.',
     bgImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795165877/b5ed250c-876d-4f3d-8f68-c1a76918fd1b.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795165877/ayung-river-rafting-ubud-bali.png',
     cardImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795165877/b5ed250c-876d-4f3d-8f68-c1a76918fd1b.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795165877/ayung-river-rafting-ubud-bali.png',
     images: [
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795165877/b5ed250c-876d-4f3d-8f68-c1a76918fd1b.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795165877/ayung-river-rafting-ubud-bali.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795274608/0fb8a0ad-97ee-499d-9648-9bda4cf039b0.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795274622/2a463ab8-fec6-4090-834b-8eeb05ffc1f6.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795273767/9c534976-e77e-499a-bab9-5e9a933f1e72.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795273767/sacred-monkey-forest-sanctuary-ubud-bali.png',
     ],
     pricePerPerson: 80,
     currency: 'USD',
@@ -1428,14 +1428,14 @@ export const EXPERIENCES: Experience[] = [
     longDesc:
       'Embark on an extraordinary 8-hour private adventure, unraveling the very essence of Ubud. This thoughtfully designed tour seamlessly blends cultural immersion with the awe-inspiring beauty of Bali’s landscapes. You’ll begin by witnessing a powerful natural waterfall, then immerse yourself in the intricate world of traditional Balinese craftsmanship.\n\nDelve into the island’s ancient past at a sacred cave and enjoy playful encounters in a mystical forest. The journey continues with breathtaking views of iconic rice terraces, before concluding with a unique taste of local flavors. This comprehensive tour promises genuine experiences, leaving you with cherished memories and a deeper connection to the magic of Bali.',
     bgImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173147/00f50a12-ac99-4b5d-acb2-1e0a6766f485.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173147/tegalalang-rice-terraces-ubud-bali.png',
     cardImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173147/00f50a12-ac99-4b5d-acb2-1e0a6766f485.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173147/tegalalang-rice-terraces-ubud-bali.png',
     images: [
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173147/00f50a12-ac99-4b5d-acb2-1e0a6766f485.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173152/9bb672ca-3392-41be-97cc-fd736a8274e4.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795275060/d46fc671-3975-4dfb-8b86-52270df84cb8.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795275064/a0c8907c-5720-4bac-9a9c-b89a4020c57f.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173147/tegalalang-rice-terraces-ubud-bali.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173152/tegenungan-waterfall.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795275060/celuk-village-silver-crafting-ubud-bali.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795275064/goa-gajah-elephant-cave-entrance-ubud-bali.png',
     ],
     pricePerPerson: 40,
     currency: 'USD',
