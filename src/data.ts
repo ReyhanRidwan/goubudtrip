@@ -759,7 +759,7 @@ export const EXPERIENCES: Experience[] = [
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164645/tirta-empul-temple-melukat-purification-bali.png',
     images: [
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164645/tirta-empul-temple-melukat-purification-bali.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164676/308b013b-5ab7-4c26-af73-b6f076232206.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164676/tegalalang-rice-terrace-green-valley-ubud-bali.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795274274/46b26062-eab1-42e7-87fc-03541f5aff07.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795274286/7fed5a23-3571-49bb-99dd-916eb4f86faf.png',
     ],

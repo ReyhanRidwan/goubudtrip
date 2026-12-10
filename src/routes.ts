@@ -151,7 +151,7 @@ function buildTouristTripSchema(exp: (typeof EXPERIENCES)[number], canonicalUrl:
       telephone: '+62 877-6102-2499',
       email: 'goubudtrip@gmail.com',
       image:
-        'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164676/308b013b-5ab7-4c26-af73-b6f076232206.png',
+        'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164676/tegalalang-rice-terrace-green-valley-ubud-bali.png',
       address: {
         '@type': 'PostalAddress',
         streetAddress: 'Jalan Raya Ubud No. 88',
@@ -253,7 +253,7 @@ export function getPageSeoConfig(
   }
 
   const defaultSocialImage = optimizeCloudinaryUrl(
-    'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164676/308b013b-5ab7-4c26-af73-b6f076232206.png',
+    'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164676/tegalalang-rice-terrace-green-valley-ubud-bali.png',
     1200
   );
 

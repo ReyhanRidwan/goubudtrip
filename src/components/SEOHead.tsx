@@ -11,7 +11,7 @@ export interface SEOHeadProps {
 }
 
 const DEFAULT_OG_IMAGE =
-  'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164676/308b013b-5ab7-4c26-af73-b6f076232206.png';
+  'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164676/tegalalang-rice-terrace-green-valley-ubud-bali.png';
 
 export default function SEOHead({
   title,

@@ -20,7 +20,7 @@ function buildRouteHeadReplacement(
     : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
   const ogImage =
     seo.ogImage ||
-    'https://res.cloudinary.com/di6ziqvtp/image/upload/f_auto,q_auto:good,w_1200,c_limit/v1795164676/308b013b-5ab7-4c26-af73-b6f076232206.png';
+    'https://res.cloudinary.com/di6ziqvtp/image/upload/f_auto,q_auto:good,w_1200,c_limit/v1795164676/tegalalang-rice-terrace-green-valley-ubud-bali.png';
   const ogType = seo.ogType || 'website';
 
   const lines: string[] = [];

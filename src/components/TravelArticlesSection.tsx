@@ -35,7 +35,7 @@ const TRAVEL_ARTICLES: TravelArticle[] = [
     excerptId:
       'Keluar sejenak dari keramaian menuju pura desa bersejarah tempat tradisi canang sari, budaya gotong royong, dan keramahan lokal tetap terjaga.',
     image:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164676/308b013b-5ab7-4c26-af73-b6f076232206.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164676/tegalalang-rice-terrace-green-valley-ubud-bali.png',
     paragraphs: [
       'Nestled among quiet Ubud villages stand sanctuaries dating back more than a millennium—including ancient village temples recorded as early as 944 AD. Visiting with a knowledgeable Balinese local host transforms carved mossy gates into living stories of ancestors, community harmony (Tri Hita Karana), and seasonal ceremonies.',
       'Before entering any sacred temple grounds, modest attire with a traditional sarong and sash is respected. Morning hours offer the most tranquil atmosphere, often accompanied by locals placing fresh flower offerings (Canang Sari) at family and village shrines.',

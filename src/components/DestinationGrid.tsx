@@ -48,7 +48,7 @@ export default function DestinationGrid({ onLearnMoreAbout, onViewDetails }: Des
       title: 'Ubud Palace, Tirta Empul & Jungle Swing',
       titleId: 'Puri Ubud, Tirta Empul & Jungle Swing',
       image:
-        'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164676/308b013b-5ab7-4c26-af73-b6f076232206.png',
+        'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164676/tegalalang-rice-terrace-green-valley-ubud-bali.png',
       cols: 'lg:col-span-1',
       rows: 'lg:row-span-1',
       heightClass: 'h-[248px]',
