@@ -174,12 +174,13 @@ function buildTouristTripSchema(exp: (typeof EXPERIENCES)[number], canonicalUrl:
       '@type': 'Offer',
       price: String(exp.pricePerPerson),
       priceCurrency: exp.currency || 'USD',
+      priceValidUntil: '2027-12-31',
       availability: 'https://schema.org/InStock',
       url: canonicalUrl,
     },
     aggregateRating: {
       '@type': 'AggregateRating',
-      ratingValue: String(exp.rating),
+      ratingValue: exp.rating.toFixed(1),
       reviewCount: String(exp.reviewCount),
       bestRating: '5',
       worstRating: '1',
@@ -191,12 +192,14 @@ function buildBreadcrumbSchema(items: Array<{ name: string; url: string }>): Rec
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: items.map((item, idx) => ({
-      '@type': 'ListItem',
-      position: idx + 1,
-      name: item.name,
-      item: item.url,
-    })),
+    itemListElement: items
+      .filter((item) => item.name.trim().length > 0 && item.url.trim().length > 0)
+      .map((item, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: item.name.trim(),
+        item: item.url.trim(),
+      })),
   };
 }
 
@@ -240,7 +243,7 @@ export function getPageSeoConfig(
         schemas: [
           buildTouristTripSchema(exp, canonicalUrl),
           buildBreadcrumbSchema([
-            { name: 'Home', url: SITE_URL },
+            { name: 'Home', url: `${SITE_URL}/` },
             { name: 'Tour Packages', url: `${SITE_URL}/paket-tour` },
             { name: exp.title, url: canonicalUrl },
           ]),
@@ -293,7 +296,7 @@ export function getPageSeoConfig(
           })),
         },
         buildBreadcrumbSchema([
-          { name: 'Home', url: SITE_URL },
+          { name: 'Home', url: `${SITE_URL}/` },
           { name: 'Tour Packages', url: `${SITE_URL}/paket-tour` },
         ]),
       ],
@@ -306,7 +309,7 @@ export function getPageSeoConfig(
       ogImage: defaultSocialImage,
       schemas: [
         buildBreadcrumbSchema([
-          { name: 'Home', url: SITE_URL },
+          { name: 'Home', url: `${SITE_URL}/` },
           { name: 'Customize Tour', url: `${SITE_URL}/custom-tour` },
         ]),
         {
@@ -349,7 +352,7 @@ export function getPageSeoConfig(
       ogImage: `${SITE_URL}/bali_jungle_bg_1783528784335.jpg`,
       schemas: [
         buildBreadcrumbSchema([
-          { name: 'Home', url: SITE_URL },
+          { name: 'Home', url: `${SITE_URL}/` },
           { name: 'About Us', url: `${SITE_URL}/tentang-kami` },
         ]),
       ],
@@ -365,6 +368,12 @@ export function getPageSeoConfig(
           : 'Lihat koleksi foto asli perjalanan privat GoUbudTrip di air terjun Ubud, Gunung Batur, terasering sawah, dan Bali Timur.',
       canonicalUrl: `${SITE_URL}/galeri`,
       ogImage: `${SITE_URL}/bali_volcano_bg_1783528702622.jpg`,
+      schemas: [
+        buildBreadcrumbSchema([
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'Gallery', url: `${SITE_URL}/galeri` },
+        ]),
+      ],
     },
     whyus: {
       title:
@@ -377,7 +386,13 @@ export function getPageSeoConfig(
           : 'Dipercaya dengan rating 5.0: mobil AC 100% privat, driver lokal Ubud, tarif USD transparan, dan refund penuh 48 jam sebelumnya.',
       canonicalUrl: `${SITE_URL}/keunggulan`,
       ogImage: defaultSocialImage,
-      schemas: [buildFaqSchema()],
+      schemas: [
+        buildBreadcrumbSchema([
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'Why Choose Us', url: `${SITE_URL}/keunggulan` },
+        ]),
+        buildFaqSchema(),
+      ],
     },
     contact: {
       title:
@@ -390,6 +405,12 @@ export function getPageSeoConfig(
           : 'Hubungi tim GoUbudTrip di Ubud via WhatsApp, email, atau Google Maps untuk konsultasi paket wisata privat dan sewa mobil Bali.',
       canonicalUrl: `${SITE_URL}/kontak`,
       ogImage: defaultSocialImage,
+      schemas: [
+        buildBreadcrumbSchema([
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'Contact', url: `${SITE_URL}/kontak` },
+        ]),
+      ],
     },
     thankyou: {
       title:

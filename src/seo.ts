@@ -1,4 +1,4 @@
-import { EXPERIENCES, EXPERIENCES_ID, FAQS, FAQS_ID, getTierPricePerPerson } from './data';
+import { EXPERIENCES, EXPERIENCES_ID, FAQS, FAQS_ID } from './data';
 import { BRAND, Language } from './i18n';
 import { AppPage, getDocumentTitle, getPathForRoute, TOUR_SEO_OVERRIDES } from './routes';
 
@@ -124,11 +124,6 @@ export function syncDocumentSeo(page: AppPage, lang: Language, experienceId?: st
 
   // Build route-specific Schema.org JSON-LD
   if (page === 'tour-detail' && activeExp) {
-    const groupPrice = getTierPricePerPerson(activeExp, 2);
-    const soloPrice = getTierPricePerPerson(activeExp, 1);
-    const lowPrice = Math.min(groupPrice, soloPrice);
-    const highPrice = Math.max(groupPrice, soloPrice);
-
     upsertDynamicJsonLd({
       '@context': 'https://schema.org',
       '@graph': [
@@ -143,7 +138,7 @@ export function syncDocumentSeo(page: AppPage, lang: Language, experienceId?: st
         {
           '@type': ['Product', 'TouristTrip'],
           name: activeExp.title,
-          description: activeExp.longDesc,
+          description: activeExp.shortDesc,
           sku: activeExp.id,
           image: activeExp.images && activeExp.images.length > 0 ? activeExp.images : [activeExp.cardImage],
           url: canonicalUrl,
@@ -168,17 +163,16 @@ export function syncDocumentSeo(page: AppPage, lang: Language, experienceId?: st
             name: BRAND.name,
           },
           offers: {
-            '@type': 'AggregateOffer',
-            priceCurrency: 'USD',
-            lowPrice: String(lowPrice),
-            highPrice: String(highPrice),
-            offerCount: '2',
+            '@type': 'Offer',
+            priceCurrency: activeExp.currency || 'USD',
+            price: String(activeExp.pricePerPerson),
+            priceValidUntil: '2027-12-31',
             availability: 'https://schema.org/InStock',
             url: canonicalUrl,
           },
           aggregateRating: {
             '@type': 'AggregateRating',
-            ratingValue: String(activeExp.rating),
+            ratingValue: activeExp.rating.toFixed(1),
             bestRating: '5',
             worstRating: '1',
             reviewCount: String(activeExp.reviewCount),
