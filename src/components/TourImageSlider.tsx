@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { getCloudinarySrcSet, optimizeCloudinaryUrl } from '../utils/image';
+import { useLanguage } from '../i18n';
+import { getCloudinarySrcSet, getImageAltText, optimizeCloudinaryUrl } from '../utils/image';
 
 interface TourImageSliderProps {
   images: string[];
@@ -27,6 +28,7 @@ export default function TourImageSlider({
   prioritizeFirst = false,
   hideControls = false,
 }: TourImageSliderProps) {
+  const { lang } = useLanguage();
   const validImages = images.filter(Boolean);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [loadedIndices, setLoadedIndices] = useState<number[]>([0]);
@@ -67,7 +69,7 @@ export default function TourImageSlider({
           src={src}
           srcSet={srcSet}
           sizes={srcSet ? sizesAttr : undefined}
-          alt={alt}
+          alt={getImageAltText(validImages[0], alt, lang)}
           loading={loading}
           fetchPriority={prioritizeFirst ? 'high' : undefined}
           decoding={prioritizeFirst ? 'sync' : 'async'}
@@ -113,7 +115,7 @@ export default function TourImageSlider({
             src={src}
             srcSet={srcSet}
             sizes={srcSet ? sizesAttr : undefined}
-            alt={`${alt} - ${idx + 1}`}
+            alt={getImageAltText(rawSrc, `${alt} - ${idx + 1}`, lang)}
             loading={idx === 0 ? loading : 'lazy'}
             fetchPriority={isFirstPrimary ? 'high' : undefined}
             decoding={isFirstPrimary ? 'sync' : 'async'}

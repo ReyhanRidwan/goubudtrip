@@ -29,7 +29,7 @@ import { Experience, SubmittedBooking } from '../types';
 import { getExperiences, formatPrice, getTierPricePerPerson } from '../data';
 import { BRAND, useLanguage } from '../i18n';
 import { getPathForRoute } from '../routes';
-import { getCloudinarySrcSet, optimizeCloudinaryUrl } from '../utils/image';
+import { getCloudinarySrcSet, getImageAltText, optimizeCloudinaryUrl } from '../utils/image';
 
 interface TourDetailPageProps {
   experienceId: string;
@@ -381,7 +381,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                 src={optimizeCloudinaryUrl(galleryImages[0], 1200)}
                 srcSet={getCloudinarySrcSet(galleryImages[0], [640, 1024, 1280])}
                 sizes="(max-width: 1280px) 100vw, 1200px"
-                alt={experience.title}
+                alt={getImageAltText(galleryImages[0], experience.title, lang)}
                 loading="eager"
                 fetchPriority="high"
                 decoding="sync"
@@ -406,7 +406,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                   src={optimizeCloudinaryUrl(galleryImages[0], 960)}
                   srcSet={getCloudinarySrcSet(galleryImages[0], [480, 800, 1024])}
                   sizes="(max-width: 768px) 100vw, 58vw"
-                  alt={`${experience.title} - 1`}
+                  alt={getImageAltText(galleryImages[0], `${experience.title} - 1`, lang)}
                   loading="eager"
                   fetchPriority="high"
                   decoding="sync"
@@ -426,7 +426,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                   src={optimizeCloudinaryUrl(galleryImages[1], 720)}
                   srcSet={getCloudinarySrcSet(galleryImages[1], [400, 640, 800])}
                   sizes="(max-width: 768px) 100vw, 42vw"
-                  alt={`${experience.title} - 2`}
+                  alt={getImageAltText(galleryImages[1], `${experience.title} - 2`, lang)}
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
@@ -450,7 +450,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                   src={optimizeCloudinaryUrl(galleryImages[0], 960)}
                   srcSet={getCloudinarySrcSet(galleryImages[0], [480, 800, 1024])}
                   sizes="(max-width: 768px) 100vw, 58vw"
-                  alt={`${experience.title} - 1`}
+                  alt={getImageAltText(galleryImages[0], `${experience.title} - 1`, lang)}
                   loading="eager"
                   fetchPriority="high"
                   decoding="sync"
@@ -472,7 +472,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                     src={optimizeCloudinaryUrl(imgUrl, 640)}
                     srcSet={getCloudinarySrcSet(imgUrl, [320, 560, 720])}
                     sizes="(max-width: 768px) 50vw, 42vw"
-                    alt={`${experience.title} - ${idx + 2}`}
+                    alt={getImageAltText(imgUrl, `${experience.title} - ${idx + 2}`, lang)}
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
@@ -1307,7 +1307,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                 <div className="relative h-44 overflow-hidden bg-stone-200">
                   <img
                     src={optimizeCloudinaryUrl(other.cardImage, 560)}
-                    alt={other.title}
+                    alt={getImageAltText(other.cardImage, other.title, lang)}
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
@@ -1389,7 +1389,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
 
             <img
               src={optimizeCloudinaryUrl(galleryImages[lightboxIndex], 1400)}
-              alt={`${experience.title} - ${lightboxIndex + 1}`}
+              alt={getImageAltText(galleryImages[lightboxIndex], `${experience.title} - ${lightboxIndex + 1}`, lang)}
               loading="lazy"
               decoding="async"
               referrerPolicy="no-referrer"
@@ -1429,7 +1429,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                 >
                   <img
                     src={optimizeCloudinaryUrl(imgUrl, 200)}
-                    alt={`${experience.title} thumbnail ${idx + 1}`}
+                    alt={getImageAltText(imgUrl, `${experience.title} thumbnail ${idx + 1}`, lang)}
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"

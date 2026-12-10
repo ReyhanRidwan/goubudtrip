@@ -16,7 +16,7 @@ import { SubmittedBooking } from '../types';
 import { formatPrice } from '../data';
 import { BRAND, useLanguage } from '../i18n';
 import { getPathForRoute } from '../routes';
-import { optimizeCloudinaryUrl } from '../utils/image';
+import { getImageAltText, optimizeCloudinaryUrl } from '../utils/image';
 
 interface ThankYouPageProps {
   booking: SubmittedBooking | null;
@@ -242,7 +242,7 @@ export default function ThankYouPage({
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-[#FAF7F2] border border-stone-200 rounded-lg p-4">
             <img
               src={optimizeCloudinaryUrl(booking.experienceImage, 320)}
-              alt={booking.experienceTitle}
+              alt={getImageAltText(booking.experienceImage, booking.experienceTitle, lang)}
               loading="lazy"
               decoding="async"
               referrerPolicy="no-referrer"

@@ -7,7 +7,7 @@ import {
 import { BookingDetails } from '../types';
 import { getExperiences, getBookingAddons, formatPrice, getTierPricePerPerson, getAddonPrice } from '../data';
 import { BRAND, useLanguage } from '../i18n';
-import { optimizeCloudinaryUrl } from '../utils/image';
+import { getImageAltText, optimizeCloudinaryUrl } from '../utils/image';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -615,7 +615,7 @@ Halo Tim ${BRAND.name}, saya ingin mengonfirmasi ketersediaan dan pemesanan untu
                   <div className="flex items-center space-x-3 mb-6 bg-[#FAF7F2] p-3 border border-stone-200 rounded-md">
                     <img
                       src={optimizeCloudinaryUrl(currentExp.cardImage, 200)}
-                      alt={currentExp.title}
+                      alt={getImageAltText(currentExp.cardImage, currentExp.title, lang)}
                       loading="lazy"
                       decoding="async"
                       referrerPolicy="no-referrer"

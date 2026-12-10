@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { ArrowRight, Compass, ExternalLink, HeartHandshake, Landmark } from 'lucide-react';
 import { BRAND, useLanguage } from '../i18n';
 import { getPathForRoute } from '../routes';
-import { getCloudinarySrcSet, optimizeCloudinaryUrl } from '../utils/image';
+import { getCloudinarySrcSet, getImageAltText, optimizeCloudinaryUrl } from '../utils/image';
 
 interface CuratedPhotoItem {
   id: string;
@@ -261,7 +261,7 @@ export default function DestinationGrid({ onLearnMoreAbout, onViewDetails }: Des
                 src={optimizeCloudinaryUrl(dest.image, dest.cols.includes('2') ? 960 : 640)}
                 srcSet={getCloudinarySrcSet(dest.image, [480, 768, 1024])}
                 sizes={dest.cols.includes('2') ? '(max-width: 1024px) 100vw, 66vw' : '(max-width: 1024px) 100vw, 33vw'}
-                alt={lang === 'en' ? dest.title : dest.titleId}
+                alt={getImageAltText(dest.image, lang === 'en' ? dest.title : dest.titleId, lang)}
                 loading="lazy"
                 decoding="async"
                 referrerPolicy="no-referrer"

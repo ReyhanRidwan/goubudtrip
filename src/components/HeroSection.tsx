@@ -4,7 +4,7 @@ import { Experience } from '../types';
 import { getHeroExperiences } from '../data';
 import { useLanguage } from '../i18n';
 import { getPathForRoute } from '../routes';
-import { getCloudinarySrcSet, optimizeCloudinaryUrl } from '../utils/image';
+import { getCloudinarySrcSet, getImageAltText, optimizeCloudinaryUrl } from '../utils/image';
 
 interface HeroSectionProps {
   activeIndex: number;
@@ -220,7 +220,7 @@ export default function HeroSection({
             src={optimizeCloudinaryUrl(currentExp.bgImage, 1280)}
             srcSet={getCloudinarySrcSet(currentExp.bgImage, [640, 960, 1280])}
             sizes="100vw"
-            alt={`${currentExp.title} — ${currentExp.tagline}`}
+            alt={getImageAltText(currentExp.bgImage, `${currentExp.title} — ${currentExp.tagline}`, lang)}
             loading="eager"
             fetchPriority="high"
             decoding="async"
@@ -340,7 +340,7 @@ export default function HeroSection({
                         src={optimizeCloudinaryUrl(exp.cardImage, 240, 'auto:eco')}
                         srcSet={getCloudinarySrcSet(exp.cardImage, [180, 240, 320], 'auto:eco')}
                         sizes="(max-width: 768px) 144px, 192px"
-                        alt={`${exp.title} — ${exp.tagline}`}
+                        alt={getImageAltText(exp.cardImage, `${exp.title} — ${exp.tagline}`, lang)}
                         loading={index === 0 ? 'eager' : 'lazy'}
                         decoding="async"
                         referrerPolicy="no-referrer"
