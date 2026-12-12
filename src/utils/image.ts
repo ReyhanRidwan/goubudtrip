@@ -188,6 +188,126 @@ const DESCRIPTIVE_IMAGE_ALTS: Record<string, { en: string; id: string }> = {
     en: 'Polaris 4x4 jungle buggy racing along muddy off-road forest tracks in Ubud, Bali',
     id: 'Petualangan mobil buggy off-road Polaris 4x4 melintasi sirkuit hutan berlumpur di Ubud, Bali',
   },
+  'polaris-jungle-buggy-fleet-ubud-basecamp-bali.png': {
+    en: 'Fleet of Polaris 4x4 off-road jungle buggies lined up at Ubud adventure basecamp, Bali',
+    id: 'Deretan armada mobil buggy off-road Polaris 4x4 siap berpetualang di basecamp Ubud, Bali',
+  },
+  'ubud-traditional-morning-market-cooking-class-bali.png': {
+    en: 'Fresh local spices and tropical produce at Ubud traditional morning market before Balinese cooking class',
+    id: 'Bumbu segar dan hasil bumi lokal di pasar pagi tradisional Ubud sebelum kelas memasak Bali',
+  },
+  'ubud-balinese-cooking-class-traditional-compound-bali.png': {
+    en: 'Hands-on Balinese culinary class inside an authentic family home compound in Ubud, Bali',
+    id: 'Kelas memasak kuliner Bali langsung di dapur rumah adat tradisional keluarga di Ubud, Bali',
+  },
+  'tibumana-waterfall-ubud-bali-private-tour.png': {
+    en: 'Private guided morning visit to secluded Tibumana Waterfall surrounded by palms near Ubud, Bali',
+    id: 'Kunjungan tur privat ke Air Terjun Tibumana yang asri dikelilingi pepohonan tropis dekat Ubud, Bali',
+  },
+  'kanto-lampo-waterfall-ubud-gianyar-bali.png': {
+    en: 'Stepped cliffside cascades of Kanto Lampo Waterfall in Gianyar near Ubud, Bali',
+    id: 'Air Terjun Kanto Lampo dengan undakan tebing batu alaminya di Gianyar dekat Ubud, Bali',
+  },
+  'mount-batur-sunrise-hiking-summit-silhouette-bali.png': {
+    en: 'Silhouette of hikers watching golden sunrise from Mount Batur crater summit in Kintamani, Bali',
+    id: 'Siluet pendaki menikmati matahari terbit keemasan dari puncak kawah Gunung Batur Kintamani, Bali',
+  },
+  'bali-pulina-luwak-coffee-tasting-ubud-bali.png': {
+    en: 'Traditional Balinese Luwak coffee and herbal tea tasting tray overlooking lush jungle at Bali Pulina, Ubud',
+    id: 'Sajian mencicipi kopi Luwak dan teh herbal Bali dengan pemandangan hutan hijau di Bali Pulina, Ubud',
+  },
+  'tegallalang-rice-terrace-ubud-gianyar-bali.png': {
+    en: 'Lush stepped rice terraces framed by coconut palms at Tegallalang in Gianyar, Ubud, Bali',
+    id: 'Terasering sawah hijau bertingkat dengan pepohonan kelapa di Tegallalang Gianyar, Ubud, Bali',
+  },
+  'nungnung-waterfall-petang-badung-bali.png': {
+    en: 'Powerful 70-meter Nungnung Waterfall plunging into misty rainforest canyon in Petang, Badung, Bali',
+    id: 'Air Terjun Nungnung setinggi 70 meter di tengah lembah hutan hujan berkabut, Petang, Badung, Bali',
+  },
+  'pura-taman-ayun-royal-temple-mengwi-bali.png': {
+    en: 'Multi-tiered Balinese Meru shrines of Pura Taman Ayun Royal Temple surrounded by lotus moat in Mengwi, Bali',
+    id: 'Deretan meru bertingkat Pura Kerajaan Taman Ayun yang dikelilingi kolam teratai di Mengwi, Bali',
+  },
+  'sayan-valley-sunset-restaurant-dining-ubud-bali.png': {
+    en: 'Scenic open-air restaurant dining overlooking lush Sayan Valley rainforest at sunset in Ubud, Bali',
+    id: 'Suasana bersantap di restoran terbuka dengan pemandangan lembah hijau Lembah Sayan saat senja di Ubud, Bali',
+  },
+  'traditional-luwak-coffee-roasting-ubud-bali.png': {
+    en: 'Traditional Balinese clay-pot roasting of Luwak coffee beans over wood fire in Ubud, Bali',
+    id: 'Proses sangrai tradisional biji kopi Luwak Bali menggunakan kuali tanah liat di atas tungku kayu di Ubud',
+  },
+  'kroya-waterfall-natural-waterslide-aling-aling-bali.png': {
+    en: 'Thrilling natural rock waterslide cascading down Kroya Waterfall near Aling-Aling in Sambangan, Bali',
+    id: 'Seluncuran batu alami di Air Terjun Kroya kawasan wisata Air Terjun Aling-Aling Sambangan, Bali',
+  },
+  'puri-saren-agung-ubud-royal-palace-gate-bali.png': {
+    en: 'Ornate carved stone entrance gate of historic Puri Saren Agung Ubud Royal Palace in Bali',
+    id: 'Gerbang batu berukir megah khas kerajaan Bali di Istana Kerajaan Puri Saren Agung Ubud',
+  },
+  'tirta-empul-holy-water-temple-melukat-purification-bali.png': {
+    en: 'Sacred spring water spouts during Melukat purification ceremony at Tirta Empul Holy Water Temple, Bali',
+    id: 'Pancuran mata air suci saat upacara penyucian Melukat di Pura Tirta Empul, Tampaksiring, Bali',
+  },
+  'tanjung-benoa-flying-fish-water-sport-bali.png': {
+    en: 'Exciting Flying Fish inflatable water sport soaring above turquoise waves at Tanjung Benoa beach, Bali',
+    id: 'Aktivitas watersport Flying Fish melayang di atas ombak laut jernih Pantai Tanjung Benoa, Bali',
+  },
+  'ubud-atv-cave-tunnel-adventure-bali.png': {
+    en: 'Off-road ATV quad bike riding through a dramatic carved stone cave tunnel in Ubud jungle, Bali',
+    id: 'Petualangan ATV quad bike melintasi terowongan gua batu alam di jalur hutan Ubud, Bali',
+  },
+  'authentic-balinese-indonesian-feast-lunch-ubud.png': {
+    en: 'Authentic Balinese and Indonesian buffet lunch spread with satay, tropical greens, and sambal in Ubud',
+    id: 'Sajian makan siang prasmanan khas Bali dan Indonesia autentik lengkap dengan sate lilit di Ubud',
+  },
+  'kanto-lampo-waterfall-swimming-pool-ubud-bali.png': {
+    en: 'Travelers enjoying the natural plunge pool beneath Kanto Lampo tiered rock waterfall near Ubud, Bali',
+    id: 'Wisatawan berenang di kolam alami di bawah air terjun tebing berundak Kanto Lampo dekat Ubud, Bali',
+  },
+  'sacred-monkey-forest-ubud-walkway-macaque-bali.png': {
+    en: 'Balinese long-tailed macaque seated along a shaded stone forest walkway in Sacred Monkey Forest Ubud',
+    id: 'Monyet ekor panjang Bali di jalur jalan setapak batu teduh kawasan Sacred Monkey Forest Ubud',
+  },
+  'ubud-atv-river-crossing-bamboo-forest-bali.png': {
+    en: 'Off-road ATV quad bike riding through a river crossing inside a shaded bamboo forest in Ubud, Bali',
+    id: 'Petualangan ATV quad bike melintasi aliran sungai di tengah hutan bambu teduh di Ubud, Bali',
+  },
+  'ubud-atv-waterfall-jungle-mud-track-bali.png': {
+    en: 'ATV quad bike riders cruising past a jungle waterfall and mud splash trail in Ubud, Bali',
+    id: 'Pengendara ATV quad bike melintasi jalur lumpur hutan dekat air terjun di Ubud, Bali',
+  },
+  'tegallalang-rice-terrace-bird-nest-photo-spot-ubud-bali.png': {
+    en: 'Woven hanging bird nest photo spot overlooking emerald Tegallalang rice terraces in Ubud, Bali',
+    id: 'Spot foto sarang burung gantung ikonik dengan pemandangan terasering sawah Tegallalang di Ubud, Bali',
+  },
+  'bali-swing-red-dress-tegallalang-rice-terrace-ubud.png': {
+    en: 'Woman in a flowing red dress soaring on a Bali jungle swing over Tegallalang rice terraces in Ubud',
+    id: 'Wisatawan bergaun merah mengayun di atas lembah hijau terasering sawah Tegallalang Ubud, Bali',
+  },
+  'seminyak-fine-dining-indonesian-cuisine-restaurant-bali.png': {
+    en: 'Contemporary fine dining Indonesian cuisine restaurant ambiance in Seminyak, Bali',
+    id: 'Suasana restoran fine dining hidangan Indonesia modern di kawasan Seminyak, Bali',
+  },
+  'ubud-jungle-buggy-mud-splash-track-bali.png': {
+    en: 'Off-road jungle buggy splashing through a muddy forest track in Ubud highlands, Bali',
+    id: 'Mobil buggy off-road melibas genangan lumpur di sirkuit hutan Ubud, Bali',
+  },
+  'ubud-atv-quad-bike-waterfall-splash-and-spa-bali.png': {
+    en: 'ATV quad bike riding past a scenic waterfall splash track in Ubud jungle, Bali',
+    id: 'Wisata ATV quad bike melintasi jalur air terjun di tengah hutan Ubud, Bali',
+  },
+  'diamond-beach-nusa-penida-cliff-stairs-bali.png': {
+    en: 'Carved limestone cliff stairs descending toward turquoise waves at Diamond Beach, Nusa Penida, Bali',
+    id: 'Tangga tebing kapur ikonik menuju pantai pasir putih dan laut biru di Diamond Beach, Nusa Penida, Bali',
+  },
+  'kelingking-beach-trex-cliff-nusa-penida-bali.png': {
+    en: 'Dramatic T-Rex-shaped coastal cliff and white-sand bay at Kelingking Beach, Nusa Penida, Bali',
+    id: 'Tebing karang menyerupai T-Rex yang megah di Pantai Kelingking, Nusa Penida, Bali',
+  },
+  'broken-beach-pasih-uug-nusa-penida-bali.png': {
+    en: 'Natural stone arch sea bridge enclosing turquoise waters at Broken Beach (Pasih Uug), Nusa Penida, Bali',
+    id: 'Lengkungan tebing batu alami di teluk laut biru Broken Beach (Pasih Uug), Nusa Penida, Bali',
+  },
 };
 
 export function getImageAltText(
