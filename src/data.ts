@@ -245,7 +245,7 @@ export const EXPERIENCES: Experience[] = [
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085422/ubud-cooking-class.png',
     images: [
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085422/ubud-cooking-class.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164265/3ae5e650-ad31-4549-a478-77fec634e853.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164265/traditional-balinese-massage-spa-ubud-bali.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795273296/d3e70d94-f8de-4b68-b0ee-ca1f081df4be.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795273300/f8d7606f-d916-4954-9c4b-4bdcc7ea4f98.png',
     ],
@@ -332,11 +332,11 @@ export const EXPERIENCES: Experience[] = [
     longDesc:
       'The private transfer of Batur Sunrise Trekking. Mount Batur located in kintamani village, Bangli district, Bali. It’s located around 1000 meters above the sea level. Batur sunrise trekkin will begin in darkness with flashlights with professional local guide provided, the first part is easy but once reaches half way you’ll pass slippery part and you need big effort to concur the summit. Once you reaches, the sky turns from black to inky blue to pink and orange that change slowly. The trek is about 2 hours, there are few best spots to enjoying sunrise on mount Batur and place where you can get your best picture shot.\n\nYou can sit on the chair overlooking the village rooftops in the bottom, sipping hot drink and having yummy breakfast. After completion breakfast and take several photos, we will going to concur the rim of main crater ahead bottom rim of main crater, here you can feed monkeys, take picture and make some video. The Sunrise trekking tour will complete around 9:00 am, it depending how quickly your speed during your trek.\n\nAfter that you meet your driver and continue the trip to the rice terraces of Tegalalang in Ubud. Here you will overlooking the best greenery landscape that will bring you peace and refreshing your mind, all your tiredness after the trekking will just suddenly gone.',
     bgImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085479/0a831e48-bfaf-4416-9ea4-7a0cc49b98f0.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085479/mount-batur-sunrise-trekking-bali.png',
     cardImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085479/0a831e48-bfaf-4416-9ea4-7a0cc49b98f0.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085479/mount-batur-sunrise-trekking-bali.png',
     images: [
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085479/0a831e48-bfaf-4416-9ea4-7a0cc49b98f0.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085479/mount-batur-sunrise-trekking-bali.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795273642/f63747c7-beda-4008-9741-df5158e30e28.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795273649/7da0325f-3abf-440b-b8e4-a9e082b3ab42.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795273652/df23ff59-3753-4447-8187-bfb90495e921.png',
@@ -504,12 +504,12 @@ export const EXPERIENCES: Experience[] = [
     longDesc:
       'Having picked you up at your hotel in Bali, we’ll make our way to the centre of the island to visit one of the most spectacular natural landscapes in the country: The Nung Nung Waterfalls , at over 330 feet (70 metres) tall. Then heading to Sangeh Monkey Forest is forest inhabited by gray long-tailed macaques (Macaca fascicularis) numbering approximately 600 tails. Our last stop is at Taman Ayun Temple is a Royal Temple of Mengwi Empire and it is located in Mengwi Village, It is set on the land which is surrounded by the big fish pond and look like a drift on the water.',
     bgImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795163744/532b45c4-3378-41c6-a098-449556419fc4.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795163744/ubud-monkey-forest-sacred-sanctuary-bali.png',
     cardImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795163744/532b45c4-3378-41c6-a098-449556419fc4.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795163744/ubud-monkey-forest-sacred-sanctuary-bali.png',
     images: [
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795163744/532b45c4-3378-41c6-a098-449556419fc4.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795163762/8456c43b-a7b0-426f-9f19-84e767831204.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795163744/ubud-monkey-forest-sacred-sanctuary-bali.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795163762/pura-taman-saraswati-ubud-water-palace-bali.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795273896/6c7f1856-a911-408f-9a0b-f5401aad10d8.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795273904/fd263ee8-1f4b-404a-a22d-2d99d22c9b6c.png',
     ],
@@ -595,7 +595,7 @@ export const EXPERIENCES: Experience[] = [
     images: [
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164224/ubud-jungle-swing.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164236/68147218-7062-4aa3-bc9a-a2740be81d94.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164265/3ae5e650-ad31-4549-a478-77fec634e853.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164265/traditional-balinese-massage-spa-ubud-bali.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795274009/97ab54c8-9913-4fc4-8fe2-7f09f42c166d.png',
     ],
     pricePerPerson: 80,
@@ -670,12 +670,12 @@ export const EXPERIENCES: Experience[] = [
       'If you’re looking for an adrenaline packed day in Bali then Jumping Sliding at Aling- Aling Waterfall one of the best waterfalls in Bali, here’s why. Challenge yourself by sliding through the waterfall with an provided sliding board. Afterward, direct to the next gorgeous waterfalls of Kroya, Kembar, Pucuk and Aling Aling Waterfall. Spend 8 hours visiting, enjoy 2 hours the best nature of waterfall also can rush your adrenaline with cliff jumping and sliding Including Lunch at beautiful view heading to instagramable handara gate and our last stop at coffee plantation for observed how balinese people make coffee by traditional way.',
     tourNote: 'Entry tickets & lunch included.',
     bgImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164500/a32092e2-026e-41df-a6b7-eb15b0d54df3.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164500/bali-handara-gate-bedugul-north-bali.png',
     cardImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164500/a32092e2-026e-41df-a6b7-eb15b0d54df3.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164500/bali-handara-gate-bedugul-north-bali.png',
     images: [
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164500/a32092e2-026e-41df-a6b7-eb15b0d54df3.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164533/bcef8053-1432-4d85-ba1f-d20f9687ad21.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164500/bali-handara-gate-bedugul-north-bali.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164533/aling-aling-waterfall-cliff-jumping-sambangan-bali.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795274105/4ce2284c-6abe-451c-8ac2-bac000d8ab50.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795274123/7cf4336d-1b95-4138-b5cc-084f418eb893.png',
     ],
@@ -840,13 +840,13 @@ export const EXPERIENCES: Experience[] = [
     longDesc:
       'Best combinations Bali Water Sports and Uluwatu Tour with wonderful experience for water activities combine with visiting Uluwatu temple which is built in the 11th century and its one of nine directional temples meant to protect Bali from evil spirits. The trip will be start at 9.00 AM form your hotel then Heading to Tanjung Benoa Nusa Dua where you can enjoy the water sports activities such as banana boat, jet ski, parasailing and Donat boat.',
     bgImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795165199/c71fa872-5200-47b3-8e3b-d0f212e2a895.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795165199/tanjung-benoa-bali-water-sports-parasailing.png',
     cardImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795165199/c71fa872-5200-47b3-8e3b-d0f212e2a895.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795165199/tanjung-benoa-bali-water-sports-parasailing.png',
     images: [
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795165199/c71fa872-5200-47b3-8e3b-d0f212e2a895.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795165210/ea7b8534-8d39-4124-b18c-f147d21519e6.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795165217/928310f3-ae81-4749-ac19-9ba6d8a18e83.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795165199/tanjung-benoa-bali-water-sports-parasailing.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795165210/uluwatu-temple-kecak-fire-dance-sunset-bali.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795165217/pura-luhur-uluwatu-cliff-temple-bali.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795274371/833c31e1-8ddc-46a5-bb82-04723cb0bc6c.png',
     ],
     pricePerPerson: 50,
@@ -924,12 +924,12 @@ export const EXPERIENCES: Experience[] = [
     longDesc:
       'This tour we provide for who like adventure with relaxation, first from the hotel we drive you to the country side where you can explore the village by ATV quad bike adventure, the duration about 2 hours especially this trip would be assisted by a professional instructor. This tour also includes buffet lunch. Your tour then finished at Spa. At the spa, you can enjoy a one-hour massage treatment.',
     bgImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795165670/805c6556-85d0-4a17-9ab1-07ab711f5b45.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795165670/ubud-atv-river-track-adventure-bali.png',
     cardImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795165670/805c6556-85d0-4a17-9ab1-07ab711f5b45.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795165670/ubud-atv-river-track-adventure-bali.png',
     images: [
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795165670/805c6556-85d0-4a17-9ab1-07ab711f5b45.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164265/3ae5e650-ad31-4549-a478-77fec634e853.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795165670/ubud-atv-river-track-adventure-bali.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164265/traditional-balinese-massage-spa-ubud-bali.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795274478/8ed6ff73-ac80-4c7e-a306-7e9924e49c1f.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795274515/18b338a2-d618-487c-b3e1-266d3497ed97.png',
     ],
@@ -1100,7 +1100,7 @@ export const EXPERIENCES: Experience[] = [
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795314084/90eef5c7-1bde-44b2-8faf-6542f83fb4a1.png',
     images: [
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795314084/90eef5c7-1bde-44b2-8faf-6542f83fb4a1.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795172267/b24e558f-fd07-4ff8-9bc9-de0cbc2619d0.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795172267/ubud-atv-mud-track-rice-field-adventure-bali.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795274728/05cd1969-51f0-424d-85bd-13dcdd6d3dc9.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795274715/e6999088-16ae-4515-b645-53955ade33c7.png',
     ],
@@ -1214,12 +1214,12 @@ export const EXPERIENCES: Experience[] = [
     longDesc:
       'Turn your Bali dreams into reality and touch the sky in Ubud!\n\nYour adventure begins as you step into a tropical paradise hidden away from the city noise. After a warm welcome and a quick safety briefing, you’ll be strapped into one of our various swing heights—ranging from “gentle and scenic” to “extreme adrenaline.”\n\nAs you are pushed off the platform, feel the cool mountain breeze on your face and watch the valley floor fall away beneath you. It’s a moment of pure freedom that words simply cannot describe. Whether you are looking for that iconic flowing-dress photo or a heart-pounding experience, our swings offer the perfect height for every comfort level.',
     bgImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795172676/8b4adc64-40a6-40c2-a902-ac043fa8031f.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795172676/ubud-jungle-bed-swing-aloha-ubud-bali.png',
     cardImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795172676/8b4adc64-40a6-40c2-a902-ac043fa8031f.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795172676/ubud-jungle-bed-swing-aloha-ubud-bali.png',
     images: [
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795172676/8b4adc64-40a6-40c2-a902-ac043fa8031f.png',
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795172679/c6408579-0509-4431-b15a-53fbdef59b54.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795172676/ubud-jungle-bed-swing-aloha-ubud-bali.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795172679/aloha-ubud-swing-balinese-gate-photo-spot-bali.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795274874/70a1d106-82f9-458b-af75-153c6ab2480e.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795274928/8b7e2c5e-78ff-405a-932f-d96082c8f33c.png',
     ],
@@ -1316,11 +1316,11 @@ export const EXPERIENCES: Experience[] = [
     longDesc:
       'Are you ready to get a little muddy and a lot of excited?\n\nStep away from the typical tourist trails and get behind the wheel for a pulse-pounding adventure in the highlands of Ubud. Your journey begins at our world-class motor park, where our professional guides will provide a comprehensive safety briefing and a practice lap to get you comfortable with the controls.\n\nOnce you’re ready, it’s time to hit the jungle. You’ll navigate through a custom-designed track that winds through thick tropical foliage and challenging terrain. Feel the adrenaline surge as you tackle the natural obstacles of the Balinese wilderness in a vehicle built for pure performance.',
     bgImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795172900/09b5ace9-1629-49c3-9e5c-80b6d068ad87.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795172900/ubud-polaris-jungle-buggy-off-road-adventure-bali.png',
     cardImage:
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795172900/09b5ace9-1629-49c3-9e5c-80b6d068ad87.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795172900/ubud-polaris-jungle-buggy-off-road-adventure-bali.png',
     images: [
-      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795172900/09b5ace9-1629-49c3-9e5c-80b6d068ad87.png',
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795172900/ubud-polaris-jungle-buggy-off-road-adventure-bali.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795172904/a501e706-3f84-4eb8-bf53-7c9a63870443.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795274928/8b7e2c5e-78ff-405a-932f-d96082c8f33c.png',
       'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795275002/74f74ccf-999f-440b-bb3a-66e8c077638b.png',
