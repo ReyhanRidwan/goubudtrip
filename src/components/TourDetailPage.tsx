@@ -38,6 +38,7 @@ interface TourDetailPageProps {
   onSelectExperience?: (experienceId: string) => void;
   onSubmitEmailBooking: (booking: SubmittedBooking) => void;
   onOpenFullModal?: (experienceId: string) => void;
+  onCustomizeTour?: () => void;
 }
 
 export default function TourDetailPage({
@@ -47,6 +48,7 @@ export default function TourDetailPage({
   onSelectExperience,
   onSubmitEmailBooking,
   onOpenFullModal,
+  onCustomizeTour,
 }: TourDetailPageProps) {
   const { lang } = useLanguage();
   const experiences = getExperiences(lang);
@@ -755,6 +757,45 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                   </span>
                 </li>
               </ul>
+              {experience.id === 'half-day-bali-temple-waterfall-terraces' && (
+                <p className="font-sans text-xs md:text-sm text-stone-600 leading-relaxed pt-1">
+                  {lang === 'en' ? (
+                    <>
+                      Staying along the southern coast? You can also adjust your pickup route and stops by planning{' '}
+                      <a
+                        href={getPathForRoute('custom-tour')}
+                        onClick={(e) => {
+                          if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onCustomizeTour) {
+                            e.preventDefault();
+                            onCustomizeTour();
+                          }
+                        }}
+                        className="text-gold-700 hover:text-gold-800 underline decoration-gold-500/60 underline-offset-4 font-semibold transition-colors"
+                      >
+                        day trips from Nusa Dua to Ubud
+                      </a>{' '}
+                      or direct transfers from Seminyak and Canggu.
+                    </>
+                  ) : (
+                    <>
+                      Menginap di area Bali Selatan? Anda juga bisa menyesuaikan rute serta jam jemput untuk{' '}
+                      <a
+                        href={getPathForRoute('custom-tour')}
+                        onClick={(e) => {
+                          if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onCustomizeTour) {
+                            e.preventDefault();
+                            onCustomizeTour();
+                          }
+                        }}
+                        className="text-gold-700 hover:text-gold-800 underline decoration-gold-500/60 underline-offset-4 font-semibold transition-colors"
+                      >
+                        perjalanan wisata privat dari Nusa Dua ke Ubud
+                      </a>{' '}
+                      maupun dari kawasan Seminyak dan Canggu.
+                    </>
+                  )}
+                </p>
+              )}
             </div>
 
             {/* Meeting Point */}
@@ -866,6 +907,45 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                     </li>
                   ))}
                 </ul>
+                {experience.id === 'ubud-ultimate-culture-crafts-cascades' && (
+                  <p className="font-sans text-xs md:text-sm text-stone-600 leading-relaxed pt-1">
+                    {lang === 'en' ? (
+                      <>
+                        Prefer to swap Celuk Village or add a jungle swing to this route? Create a{' '}
+                        <a
+                          href={getPathForRoute('custom-tour')}
+                          onClick={(e) => {
+                            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onCustomizeTour) {
+                              e.preventDefault();
+                              onCustomizeTour();
+                            }
+                          }}
+                          className="text-gold-700 hover:text-gold-800 underline decoration-gold-500/60 underline-offset-4 font-semibold transition-colors"
+                        >
+                          tailor-made Ubud waterfall and cultural itinerary
+                        </a>{' '}
+                        matched to your preferred pace and stops.
+                      </>
+                    ) : (
+                      <>
+                        Ingin mengganti perhentian atau menambah kunjungan swing di rute ini? Susun{' '}
+                        <a
+                          href={getPathForRoute('custom-tour')}
+                          onClick={(e) => {
+                            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onCustomizeTour) {
+                              e.preventDefault();
+                              onCustomizeTour();
+                            }
+                          }}
+                          className="text-gold-700 hover:text-gold-800 underline decoration-gold-500/60 underline-offset-4 font-semibold transition-colors"
+                        >
+                          rencana wisata air terjun dan budaya Ubud sesuai keinginan
+                        </a>{' '}
+                        berdasarkan ritme perjalanan Anda.
+                      </>
+                    )}
+                  </p>
+                )}
               </div>
             )}
 

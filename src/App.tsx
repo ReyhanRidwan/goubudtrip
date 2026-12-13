@@ -210,6 +210,7 @@ function AppContent({ initialPath }: AppProps) {
               <ExperienceDetails
                 onBookNow={handleOpenBooking}
                 onViewDetails={handleViewDetails}
+                onCustomizeTour={() => navigateTo('custom-tour')}
               />
 
               {/* Customize Your Own Tour Builder */}
@@ -255,6 +256,7 @@ function AppContent({ initialPath }: AppProps) {
                   onSelectExperience={handleViewDetails}
                   onSubmitEmailBooking={handleEmailBookingRedirect}
                   onOpenFullModal={handleOpenBooking}
+                  onCustomizeTour={() => navigateTo('custom-tour')}
                 />
               </div>
             )}

@@ -8,9 +8,14 @@ import TourImageSlider from './TourImageSlider';
 interface ExperienceDetailsProps {
   onBookNow: (experienceId: string) => void;
   onViewDetails?: (experienceId: string) => void;
+  onCustomizeTour?: () => void;
 }
 
-export default function ExperienceDetails({ onBookNow, onViewDetails }: ExperienceDetailsProps) {
+export default function ExperienceDetails({
+  onBookNow,
+  onViewDetails,
+  onCustomizeTour,
+}: ExperienceDetailsProps) {
   const { lang } = useLanguage();
   const signatureExperiences = getExperiences(lang).filter(
     (exp) => exp.category === 'activities'
@@ -174,8 +179,47 @@ export default function ExperienceDetails({ onBookNow, onViewDetails }: Experien
           ))}
         </div>
 
+        {/* Contextual Custom Tour Link Below Package Grid */}
+        <p className="text-center font-sans text-xs md:text-sm text-stone-600 leading-relaxed max-w-2xl mx-auto mt-12">
+          {lang === 'en' ? (
+            <>
+              Planning a flexible route with kids or companions? Build your own{' '}
+              <a
+                href={getPathForRoute('custom-tour')}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onCustomizeTour) {
+                    e.preventDefault();
+                    onCustomizeTour();
+                  }
+                }}
+                className="text-gold-700 hover:text-gold-800 underline decoration-gold-500/60 underline-offset-4 font-semibold transition-colors"
+              >
+                private Ubud custom day trip for families and small groups
+              </a>{' '}
+              with a dedicated AC vehicle and local host.
+            </>
+          ) : (
+            <>
+              Ingin menyusun rute fleksibel bersama keluarga? Rancang{' '}
+              <a
+                href={getPathForRoute('custom-tour')}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onCustomizeTour) {
+                    e.preventDefault();
+                    onCustomizeTour();
+                  }
+                }}
+                className="text-gold-700 hover:text-gold-800 underline decoration-gold-500/60 underline-offset-4 font-semibold transition-colors"
+              >
+                paket tur privat custom Ubud untuk keluarga dan rombongan kecil
+              </a>{' '}
+              lengkap dengan mobil AC dan driver lokal.
+            </>
+          )}
+        </p>
+
         {/* Footnote comfort seal */}
-        <div className="flex items-center justify-center space-x-2 text-[10px] text-stone-600 font-mono mt-12">
+        <div className="flex items-center justify-center space-x-2 text-[10px] text-stone-600 font-mono mt-6">
           <ShieldCheck size={13} className="text-emerald-700" />
           <span>
             {lang === 'en'

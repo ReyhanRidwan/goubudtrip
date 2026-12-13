@@ -288,9 +288,41 @@ export default function TourCatalog({ onBookNow, onViewDetails, onCustomizeTour 
                   : 'Ingin Customize Paket Tour Pilihan Sendiri?'}
               </h2>
               <p className="font-sans text-xs md:text-sm text-stone-600 leading-relaxed">
-                {lang === 'en'
-                  ? 'Pick your exact mix of temples, waterfalls, swings, ATV tracks, and dining stops with your preferred car and departure time.'
-                  : 'Bebas pilih sendiri kombinasi pura, air terjun, jungle swing, ATV, hingga spa sesuai durasi dan jenis mobil privat yang Anda inginkan.'}
+                {lang === 'en' ? (
+                  <>
+                    Pick your exact mix of temples, waterfalls, swings, ATV tracks, and dining stops—ideal for{' '}
+                    <a
+                      href={getPathForRoute('custom-tour')}
+                      onClick={(e) => {
+                        if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                          e.preventDefault();
+                          onCustomizeTour();
+                        }
+                      }}
+                      className="text-gold-700 hover:text-gold-800 underline decoration-gold-500/60 underline-offset-4 font-semibold transition-colors"
+                    >
+                      custom Ubud tours from Seminyak
+                    </a>
+                    , Canggu, or Ubud with your preferred car and departure time.
+                  </>
+                ) : (
+                  <>
+                    Bebas pilih sendiri kombinasi pura, air terjun, jungle swing, ATV, hingga spa—cocok untuk merencanakan{' '}
+                    <a
+                      href={getPathForRoute('custom-tour')}
+                      onClick={(e) => {
+                        if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                          e.preventDefault();
+                          onCustomizeTour();
+                        }
+                      }}
+                      className="text-gold-700 hover:text-gold-800 underline decoration-gold-500/60 underline-offset-4 font-semibold transition-colors"
+                    >
+                      tur privat custom Ubud dari Seminyak
+                    </a>
+                    , Canggu, atau Ubud sesuai durasi dan mobil pilihan Anda.
+                  </>
+                )}
               </p>
             </div>
             <a
