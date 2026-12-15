@@ -259,9 +259,9 @@ export function getPageSeoConfig(
 
   const seoMap: Record<Exclude<AppPage, 'tour-detail'>, SEOHeadProps> = {
     home: {
-      title: 'Ubud Tour & Private Bali Day Trips | GoUbudTrip Local Host',
+      title: 'Ubud Day Tours & Private Bali Trips | GoUbudTrip Local Host',
       description:
-        'Book your private Ubud tour with local Balinese hosts. Explore Ubud city tour highlights, temples, waterfalls & rice terraces with private AC car & driver.',
+        'Book private Ubud day tours with local Balinese hosts. Explore Ubud temples, waterfalls, rice terraces & custom day trips with a private AC car and driver.',
       canonicalUrl: `${SITE_URL}/`,
       ogImage: defaultSocialImage,
       schemas: [

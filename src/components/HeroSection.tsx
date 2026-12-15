@@ -234,32 +234,55 @@ export default function HeroSection({
       </div>
 
       {/* Main Content Arena */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full flex-grow flex flex-col justify-center pt-28 pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full flex-grow flex flex-col justify-center pt-24 sm:pt-28 pb-10 sm:pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           {/* Left Text Block */}
-          <div className="lg:col-span-5 flex flex-col items-start text-left" id="hero-text-block">
-            <div key={`${currentExp.id}-${lang}`} className="space-y-6">
+          <div className="lg:col-span-5 flex flex-col items-start text-left space-y-6 lg:space-y-5" id="hero-text-block">
+            <div className="space-y-2.5 sm:space-y-3">
+              <div className="flex items-center space-x-3">
+                <span className="h-[1.5px] w-5 bg-gold-400" />
+                <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-gold-300 font-bold drop-shadow-xs">
+                  {lang === 'en' ? 'GoUbudTrip • Local Balinese Host' : 'GoUbudTrip • Host Lokal Bali'}
+                </span>
+              </div>
+
+              {/* Single Homepage H1 */}
+              <h1 className="font-serif text-2xl sm:text-4xl md:text-[42px] leading-[1.2] sm:leading-[1.15] text-white font-medium tracking-wide drop-shadow-md pb-0.5">
+                {lang === 'en'
+                  ? 'Private Ubud Day Tours with a Local Balinese Host'
+                  : 'Tur Privat Ubud Sehari Penuh Bersama Host Lokal Bali'}
+              </h1>
+
+              {/* Short Hero Intro Copy */}
+              <p className="font-sans text-xs md:text-sm text-stone-100/95 leading-relaxed max-w-md font-normal drop-shadow-sm">
+                {lang === 'en'
+                  ? 'Explore Ubud temples, waterfalls, rice terraces & villages at your own pace with a Balinese host and private AC car.'
+                  : 'Jelajahi pura, air terjun, terasering sawah & desa Ubud secara privat dan santai bersama host lokal Bali.'}
+              </p>
+            </div>
+
+            <div key={`${currentExp.id}-${lang}`} className="space-y-3 sm:space-y-4 pt-5 border-t border-white/20 w-full">
                 {/* Dynamic Category/Tagline */}
                 <div className="flex items-center space-x-3">
-                  <span className="h-[1.5px] w-5 bg-gold-400" />
-                  <span className="font-mono text-xs uppercase tracking-[0.28em] text-gold-300 font-bold drop-shadow-xs">
+                  <span className="h-[1.5px] w-4 bg-gold-400/80" />
+                  <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-gold-300 font-bold drop-shadow-xs">
                     {currentExp.tagline}
                   </span>
                 </div>
 
-                {/* Hero Title */}
-                <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.15] text-white font-medium tracking-wide drop-shadow-md">
+                {/* Active Slide Title (H2 so it does not compete with Homepage H1) */}
+                <h2 className="font-serif text-xl sm:text-2xl md:text-3xl leading-[1.22] text-white font-medium tracking-wide drop-shadow-md">
                   {currentExp.title}
-                </h1>
+                </h2>
 
-                {/* Hero Description */}
-                <p className="font-sans text-xs md:text-sm text-stone-100 leading-relaxed max-w-sm font-normal drop-shadow-sm">
+                {/* Active Slide Description */}
+                <p className="font-sans text-xs md:text-sm text-stone-100 leading-relaxed max-w-sm font-normal drop-shadow-sm line-clamp-2 sm:line-clamp-none">
                   {formatHighlightedText(currentExp.shortDesc)}
                 </p>
 
                 {/* CTA Button */}
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-3">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1 sm:pt-3">
                   <button
                     onClick={() => onExploreClick(currentExp)}
                     id="btn-start-adventure"

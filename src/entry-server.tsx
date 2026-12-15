@@ -2,7 +2,7 @@ import { PassThrough } from 'node:stream';
 import { renderToPipeableStream } from 'react-dom/server';
 import { HelmetProvider } from 'react-helmet-async';
 import App from './App';
-import { EXPERIENCES } from './data';
+import { EXPERIENCES, getHeroExperiences } from './data';
 import {
   getExperienceSlug,
   getPageSeoConfig,
@@ -39,7 +39,8 @@ export function getAllPrerenderRoutes(): string[] {
 function getPreloadForRoute(routePath: string): PrerenderRouteEntry['preloadImage'] {
   const parsed = parsePathname(routePath);
   if (parsed.page === 'home') {
-    const firstImg = EXPERIENCES[0]?.bgImage || EXPERIENCES[0]?.cardImage;
+    const heroFirst = getHeroExperiences('en')[0];
+    const firstImg = heroFirst?.bgImage || heroFirst?.cardImage || EXPERIENCES[0]?.bgImage;
     if (firstImg) {
       return {
         href: optimizeCloudinaryUrl(firstImg, 1280),

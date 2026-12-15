@@ -9,13 +9,18 @@ import TourImageSlider from './TourImageSlider';
 interface ActivitySectionProps {
   onBookNow: (experienceId: string) => void;
   onViewDetails?: (experienceId: string) => void;
+  onBrowseTours?: () => void;
 }
 
-export default function ActivitySection({ onBookNow, onViewDetails }: ActivitySectionProps) {
+export default function ActivitySection({
+  onBookNow,
+  onViewDetails,
+  onBrowseTours,
+}: ActivitySectionProps) {
   const { lang } = useLanguage();
-  const experiences = getUbudExperiences(lang).filter(
-    (exp) => !exp.isHalfDay || exp.id === 'half-day-bali-temple-waterfall-terraces'
-  );
+  const experiences = getUbudExperiences(lang)
+    .filter((exp) => !exp.isHalfDay || exp.id === 'half-day-bali-temple-waterfall-terraces')
+    .slice(0, 3);
 
   const activities = experiences.map((exp) => {
     const isHalfDayFeatured = exp.id === 'half-day-bali-temple-waterfall-terraces';
@@ -338,8 +343,26 @@ export default function ActivitySection({ onBookNow, onViewDetails }: ActivitySe
           ))}
         </div>
 
+        {/* View All Tour Packages Button */}
+        <div className="mt-10 flex justify-center">
+          <a
+            href={getPathForRoute('tours')}
+            onClick={(e) => {
+              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onBrowseTours) {
+                e.preventDefault();
+                onBrowseTours();
+              }
+            }}
+            id="btn-home-view-all-featured-tours"
+            className="inline-flex items-center justify-center gap-2.5 bg-stone-900 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-[0.18em] font-bold px-8 py-4 rounded-sm transition-all shadow-sm active:scale-95 text-center"
+          >
+            <span>{lang === 'en' ? 'View All Tour Packages' : 'Lihat Semua Paket Tour'}</span>
+            <ArrowRight size={14} />
+          </a>
+        </div>
+
         {/* Dynamic Safe and Trust Badges */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-14 bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
           <div className="text-center p-3">
             <p className="font-mono text-gold-700 text-lg font-bold">0–1 & 2–10 PAX</p>
             <p className="font-sans text-[11px] text-stone-600 mt-1">

@@ -3382,13 +3382,15 @@ export const UBUD_EXPERIENCE_IDS = new Set<string>([
   'ubud-ultimate-culture-crafts-cascades',
 ]);
 
-export const HERO_EXPERIENCE_IDS = new Set<string>([
-  'half-day-bali-temple-waterfall-terraces',
+export const HERO_EXPERIENCE_ORDER: string[] = [
   'bali-swing-spa-transport',
+  'half-day-bali-temple-waterfall-terraces',
   'ubud-iconic-tirta-empul-swing',
   'white-water-rafting-monkey-forest',
   'ubud-ultimate-culture-crafts-cascades',
-]);
+];
+
+export const HERO_EXPERIENCE_IDS = new Set<string>(HERO_EXPERIENCE_ORDER);
 
 export function getExperiences(lang: Language): Experience[] {
   return lang === 'id' ? EXPERIENCES_ID : EXPERIENCES;
@@ -3399,7 +3401,10 @@ export function getUbudExperiences(lang: Language): Experience[] {
 }
 
 export function getHeroExperiences(lang: Language): Experience[] {
-  return getExperiences(lang).filter((exp) => HERO_EXPERIENCE_IDS.has(exp.id));
+  const list = getExperiences(lang);
+  return HERO_EXPERIENCE_ORDER.map((id) => list.find((exp) => exp.id === id)).filter(
+    (exp): exp is Experience => Boolean(exp)
+  );
 }
 
 export function getFullDayUbudExperiences(lang: Language): Experience[] {

@@ -9,17 +9,19 @@ interface ExperienceDetailsProps {
   onBookNow: (experienceId: string) => void;
   onViewDetails?: (experienceId: string) => void;
   onCustomizeTour?: () => void;
+  onBrowseTours?: () => void;
 }
 
 export default function ExperienceDetails({
   onBookNow,
   onViewDetails,
   onCustomizeTour,
+  onBrowseTours,
 }: ExperienceDetailsProps) {
   const { lang } = useLanguage();
-  const signatureExperiences = getExperiences(lang).filter(
-    (exp) => exp.category === 'activities'
-  );
+  const signatureExperiences = getExperiences(lang)
+    .filter((exp) => exp.category === 'activities')
+    .slice(0, 3);
 
   return (
     <section id="experiences" className="py-24 bg-[#F3EDE2] border-t border-b border-stone-200">
@@ -179,8 +181,26 @@ export default function ExperienceDetails({
           ))}
         </div>
 
+        {/* View All Tour Packages Button */}
+        <div className="mt-10 flex justify-center">
+          <a
+            href={getPathForRoute('tours')}
+            onClick={(e) => {
+              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onBrowseTours) {
+                e.preventDefault();
+                onBrowseTours();
+              }
+            }}
+            id="btn-home-view-all-activities"
+            className="inline-flex items-center justify-center gap-2.5 bg-stone-900 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-[0.18em] font-bold px-8 py-4 rounded-sm transition-all shadow-sm active:scale-95 text-center"
+          >
+            <span>{lang === 'en' ? 'View All Tour Packages' : 'Lihat Semua Paket Tour'}</span>
+            <ArrowRight size={14} />
+          </a>
+        </div>
+
         {/* Contextual Custom Tour Link Below Package Grid */}
-        <p className="text-center font-sans text-xs md:text-sm text-stone-600 leading-relaxed max-w-2xl mx-auto mt-12">
+        <p className="text-center font-sans text-xs md:text-sm text-stone-600 leading-relaxed max-w-2xl mx-auto mt-10">
           {lang === 'en' ? (
             <>
               Planning a flexible route with kids or companions? Build your own{' '}

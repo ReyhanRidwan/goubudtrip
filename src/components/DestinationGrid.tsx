@@ -12,6 +12,8 @@ interface CuratedPhotoItem {
   tagId: string;
   title: string;
   titleId: string;
+  subtitle: string;
+  subtitleId: string;
   image: string;
   cols: string;
   rows: string;
@@ -34,6 +36,8 @@ export default function DestinationGrid({ onLearnMoreAbout, onViewDetails }: Des
       tagId: 'Ayunan & Spa Ubud',
       title: 'Ubud Jungle Swing & Balinese Spa',
       titleId: 'Ubud Jungle Swing & Spa Bali',
+      subtitle: 'Ubud Day Tour • Private driver, local host & AC car included',
+      subtitleId: 'Ubud Day Tour • Termasuk driver privat, host lokal & mobil AC',
       image:
         'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164224/ubud-jungle-swing.png',
       cols: 'lg:col-span-2',
@@ -47,6 +51,8 @@ export default function DestinationGrid({ onLearnMoreAbout, onViewDetails }: Des
       tagId: 'Melukat & Ayunan',
       title: 'Ubud Palace, Tirta Empul & Jungle Swing',
       titleId: 'Puri Ubud, Tirta Empul & Jungle Swing',
+      subtitle: 'Ubud Day Tour • Guided by a local Balinese host & private driver',
+      subtitleId: 'Ubud Day Tour • Tur privat Ubud bersama host lokal & driver',
       image:
         'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795164676/tegalalang-rice-terrace-green-valley-ubud-bali.png',
       cols: 'lg:col-span-1',
@@ -60,6 +66,8 @@ export default function DestinationGrid({ onLearnMoreAbout, onViewDetails }: Des
       tagId: 'Budaya, Kerajinan & Air Terjun',
       title: 'Ubud Waterfall, Culture & Crafts Tour',
       titleId: 'Wisata Air Terjun, Budaya & Kerajinan Ubud',
+      subtitle: 'Ubud Day Tour • Full-day private trip with a local host',
+      subtitleId: 'Ubud Day Tour • Perjalanan seharian privat bersama host lokal',
       image:
         'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795173147/tegalalang-rice-terraces-ubud-bali.png',
       cols: 'lg:col-span-1',
@@ -267,13 +275,16 @@ export default function DestinationGrid({ onLearnMoreAbout, onViewDetails }: Des
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-stone-950/85 via-stone-950/35 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-stone-950/90 via-stone-950/45 to-transparent" />
               <div className="absolute bottom-4 left-5 right-5 text-left">
                 <span className="block font-mono text-[9px] uppercase tracking-[0.2em] text-gold-300 font-semibold">
                   {lang === 'en' ? dest.tag : dest.tagId}
                 </span>
                 <p className="font-serif text-sm md:text-base text-white group-hover:text-gold-200 transition-colors font-medium leading-snug mt-0.5 line-clamp-1">
                   {lang === 'en' ? dest.title : dest.titleId}
+                </p>
+                <p className="font-sans text-[11px] text-stone-200/95 leading-snug mt-0.5 line-clamp-1">
+                  {lang === 'en' ? dest.subtitle : dest.subtitleId}
                 </p>
               </div>
             </motion.a>

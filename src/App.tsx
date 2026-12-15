@@ -10,6 +10,7 @@ const GallerySection = lazy(() => import('./components/GallerySection'));
 const ReviewsSection = lazy(() => import('./components/ReviewsSection'));
 const TravelArticlesSection = lazy(() => import('./components/TravelArticlesSection'));
 const BookingModal = lazy(() => import('./components/BookingModal'));
+const CustomTourTeaser = lazy(() => import('./components/CustomTourTeaser'));
 
 // Multi-page components (lazy-loaded per route)
 const TourCatalog = lazy(() => import('./components/TourCatalog'));
@@ -204,6 +205,7 @@ function AppContent({ initialPath }: AppProps) {
               <ActivitySection
                 onBookNow={handleOpenBooking}
                 onViewDetails={handleViewDetails}
+                onBrowseTours={() => navigateTo('tours')}
               />
 
               {/* Signature Activity Section */}
@@ -211,10 +213,11 @@ function AppContent({ initialPath }: AppProps) {
                 onBookNow={handleOpenBooking}
                 onViewDetails={handleViewDetails}
                 onCustomizeTour={() => navigateTo('custom-tour')}
+                onBrowseTours={() => navigateTo('tours')}
               />
 
-              {/* Customize Your Own Tour Builder */}
-              <CustomTourSection onSubmitEmailBooking={handleEmailBookingRedirect} />
+              {/* Compact Custom Tour Teaser (links to /custom-tour) */}
+              <CustomTourTeaser onCustomizeTour={() => navigateTo('custom-tour')} />
 
               {/* Testimonials Review section */}
               <ReviewsSection />
