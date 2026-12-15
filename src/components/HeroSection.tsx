@@ -365,6 +365,7 @@ export default function HeroSection({
                         sizes="(max-width: 768px) 144px, 192px"
                         alt={getImageAltText(exp.cardImage, `${exp.title} — ${exp.tagline}`, lang)}
                         loading={index === 0 ? 'eager' : 'lazy'}
+                        fetchPriority={index === 0 ? 'high' : undefined}
                         decoding="async"
                         referrerPolicy="no-referrer"
                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
