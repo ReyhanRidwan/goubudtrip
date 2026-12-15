@@ -182,7 +182,7 @@ export default function BookingModal({
 ---------------------------------------
 *Tour Package:* ${currentExp.title}
 *Tour Date:* ${date}
-*Guests:* ${guests} Person(s) (${formatPrice(activeUnitPrice, currency)}/orang)
+*Guests:* ${guests} Person(s) (${formatPrice(activeUnitPrice, currency)}/pax)
 
 *PRIMARY CONTACT:*
 • Name: ${fullName}
@@ -346,7 +346,7 @@ Halo Tim ${BRAND.name}, saya ingin mengonfirmasi ketersediaan dan pemesanan untu
                   >
                     {experiences.map((exp) => (
                       <option key={exp.id} value={exp.id}>
-                        {exp.title} — {formatPrice(exp.pricePerPerson, exp.currency || 'USD')}/orang
+                        {exp.title} — {formatPrice(exp.pricePerPerson, exp.currency || 'USD')}{lang === 'en' ? '/pax' : '/orang'}
                       </option>
                     ))}
                   </select>

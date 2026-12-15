@@ -189,7 +189,9 @@ export default function ActivitySection({ onBookNow, onViewDetails }: ActivitySe
                   </p>
                   <p className="font-mono text-lg font-bold text-white">
                     {formatPrice(activity.pricePerPerson, activity.currency || 'USD')}{' '}
-                    <span className="text-[10px] font-normal text-stone-200">/orang</span>
+                    <span className="text-[10px] font-normal text-stone-200">
+                      {lang === 'en' ? '/pax' : '/orang'}
+                    </span>
                   </p>
                 </div>
 

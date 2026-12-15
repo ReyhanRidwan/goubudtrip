@@ -144,7 +144,7 @@ export default function ExperienceDetails({
                         {formatPrice(exp.pricePerPerson, exp.currency || 'USD')}
                       </span>
                       <span className="text-[10px] text-stone-500 font-normal">
-                        {' '}/orang
+                        {' '}{lang === 'en' ? '/pax' : '/orang'}
                       </span>
                     </div>
 

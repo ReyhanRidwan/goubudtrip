@@ -169,7 +169,7 @@ export default function TourCatalog({ onBookNow, onViewDetails, onCustomizeTour 
                       {formatPrice(exp.pricePerPerson, exp.currency || 'USD')}
                     </span>
                     <span className="text-[9px] text-stone-200 font-light block -mt-0.5">
-                      /orang
+                      {lang === 'en' ? '/pax' : '/orang'}
                     </span>
                   </div>
 

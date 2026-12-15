@@ -215,7 +215,7 @@ Package: ${experience.title} (${experience.duration})
 Tour Date: ${tourDate}
 Preferred Pickup Time: ${selectedPickupTime}
 Guests: ${guests} Person(s)
-Rate Applied: ${formattedUnit} /orang
+Rate Applied: ${formattedUnit} /pax
 Net Total (Includes Government Tax): ${formattedTotal}
 
 Guest Contact & Pickup Details:
@@ -253,7 +253,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
 
     const waText =
       lang === 'en'
-        ? `*BOOKING TOUR - ${BRAND.name.toUpperCase()}*\n---------------------------------------\nRef: ${bookingCode}\nPackage: ${experience.title} (${experience.duration})\nDate: ${tourDate}\nPickup Time: ${selectedPickupTime}\nGuests: ${guests} Person(s) (${formattedUnit}/orang)\nName: ${name.trim()}\nEmail: ${email.trim()}\nPhone / WhatsApp: ${phone.trim()}\nPickup Address: ${address.trim()}\nNotes: ${notes.trim() || '-'}\nTotal (Net): ${formattedTotal}\n---------------------------------------\nHello ${BRAND.name}, I would like to book this tour package. Please confirm availability!`
+        ? `*BOOKING TOUR - ${BRAND.name.toUpperCase()}*\n---------------------------------------\nRef: ${bookingCode}\nPackage: ${experience.title} (${experience.duration})\nDate: ${tourDate}\nPickup Time: ${selectedPickupTime}\nGuests: ${guests} Person(s) (${formattedUnit}/pax)\nName: ${name.trim()}\nEmail: ${email.trim()}\nPhone / WhatsApp: ${phone.trim()}\nPickup Address: ${address.trim()}\nNotes: ${notes.trim() || '-'}\nTotal (Net): ${formattedTotal}\n---------------------------------------\nHello ${BRAND.name}, I would like to book this tour package. Please confirm availability!`
         : `*BOOKING TOUR - ${BRAND.name.toUpperCase()}*\n---------------------------------------\nKode: ${bookingCode}\nPaket: ${experience.title} (${experience.duration})\nTanggal: ${tourDate}\nJam Jemput: ${selectedPickupTime}\nPeserta: ${guests} Orang (${formattedUnit}/orang)\nNama: ${name.trim()}\nEmail: ${email.trim()}\nTelepon / WhatsApp: ${phone.trim()}\nAlamat Jemput: ${address.trim()}\nCatatan: ${notes.trim() || '-'}\nTotal (Net): ${formattedTotal}\n---------------------------------------\nHalo ${BRAND.name}, saya ingin memesan paket tour ini. Mohon konfirmasi ketersediaan jadwal!`;
 
     const waHref = `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(
@@ -1030,7 +1030,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                       {formatPrice(experience.pricePerPerson, currency)}
                     </span>
                     <span className="font-sans text-xs text-stone-500">
-                      /orang
+                      {lang === 'en' ? '/pax' : '/orang'}
                     </span>
                   </div>
                 </div>
@@ -1261,7 +1261,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                         ? `Rate (${guests} ${guests === 1 ? 'person' : 'persons'})`
                         : `Tarif (${guests} orang)`}
                     </span>
-                    <span>{formatPrice(activeUnitPrice, currency)} /orang</span>
+                    <span>{formatPrice(activeUnitPrice, currency)} {lang === 'en' ? '/pax' : '/orang'}</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs uppercase tracking-wider text-stone-700 font-semibold">
