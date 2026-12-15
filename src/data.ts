@@ -3153,21 +3153,93 @@ export const FAQS_ID = [
 ];
 
 export const GALLERY_PHOTOS = [
-  { url: '/bali_volcano_bg_1783528702622.jpg', category: 'volcano', title: 'Mount Batur Caldera Peak' },
-  { url: '/bali_jeep_adventure_1783528719252.jpg', category: 'volcano', title: 'Highland Explorations' },
-  { url: '/bali_ocean_bg_1783528769356.jpg', category: 'ocean', title: 'Eastern Bali Clear Waters' },
-  { url: '/ocean_luxury_escape_1783528733687.jpg', category: 'ocean', title: 'Turquoise Reef Snorkeling' },
-  { url: '/bali_jungle_bg_1783528784335.jpg', category: 'jungle', title: 'Ubud Hidden Waterfalls' },
-  { url: '/serene_jungle_retreat_1783528749017.jpg', category: 'jungle', title: 'Ubud Jungle Sanctuary' },
+  {
+    url: '/bali_volcano_bg_1783528702622.jpg',
+    category: 'volcano',
+    title: 'Mount Batur Caldera Peak',
+    location: 'Mount Batur, Kintamani, Bali',
+    moment: 'Early-morning summit viewpoint looking across Lake Batur and Mount Agung at golden sunrise.',
+  },
+  {
+    url: '/bali_jeep_adventure_1783528719252.jpg',
+    category: 'volcano',
+    title: 'Highland Explorations',
+    location: 'Batur Black Lava, Kintamani, Bali',
+    moment: 'Off-road 4x4 highland trail crossing ancient volcanic lava fields beneath Mount Batur.',
+  },
+  {
+    url: '/bali_ocean_bg_1783528769356.jpg',
+    category: 'ocean',
+    title: 'Eastern Bali Clear Waters',
+    location: 'Padangbai & Blue Lagoon, East Bali',
+    moment: 'Calm turquoise morning cove along Bali’s eastern coastline before boarding a traditional jukung boat.',
+  },
+  {
+    url: '/ocean_luxury_escape_1783528733687.jpg',
+    category: 'ocean',
+    title: 'Turquoise Reef Snorkeling',
+    location: 'Tanjung Jepun & Blue Lagoon, Karangasem',
+    moment: 'Private snorkeling stop over shallow coral gardens teeming with tropical reef fish in East Bali.',
+  },
+  {
+    url: '/bali_jungle_bg_1783528784335.jpg',
+    category: 'jungle',
+    title: 'Ubud Hidden Waterfalls',
+    location: 'Tegenungan & Tibumana, Gianyar, Bali',
+    moment: 'Refreshing midday cascade tucked inside a lush rainforest canyon during our private Ubud waterfall tour.',
+  },
+  {
+    url: '/serene_jungle_retreat_1783528749017.jpg',
+    category: 'jungle',
+    title: 'Ubud Jungle Sanctuary',
+    location: 'Sayan & Tegallalang Highlands, Ubud, Bali',
+    moment: 'Tranquil emerald canopy and river valley views enjoyed along quiet backroads north of Ubud center.',
+  },
 ];
 
 export const GALLERY_PHOTOS_ID = [
-  { url: '/bali_volcano_bg_1783528702622.jpg', category: 'volcano', title: 'Puncak Kaldera Gunung Batur' },
-  { url: '/bali_jeep_adventure_1783528719252.jpg', category: 'volcano', title: 'Eksplorasi Dataran Tinggi' },
-  { url: '/bali_ocean_bg_1783528769356.jpg', category: 'ocean', title: 'Perairan Jernih Bali Timur' },
-  { url: '/ocean_luxury_escape_1783528733687.jpg', category: 'ocean', title: 'Terumbu Karang Snorkeling' },
-  { url: '/bali_jungle_bg_1783528784335.jpg', category: 'jungle', title: 'Air Terjun Tersembunyi Ubud' },
-  { url: '/serene_jungle_retreat_1783528749017.jpg', category: 'jungle', title: 'Suaka Hutan Tropis Ubud' },
+  {
+    url: '/bali_volcano_bg_1783528702622.jpg',
+    category: 'volcano',
+    title: 'Puncak Kaldera Gunung Batur',
+    location: 'Gunung Batur, Kintamani, Bali',
+    moment: 'Momen pendakian pagi dari puncak kawah menghadap Danau Batur dan Gunung Agung saat matahari terbit.',
+  },
+  {
+    url: '/bali_jeep_adventure_1783528719252.jpg',
+    category: 'volcano',
+    title: 'Eksplorasi Dataran Tinggi',
+    location: 'Black Lava Gunung Batur, Kintamani, Bali',
+    moment: 'Momen tur off-road melintasi hamparan lava hitam vulkanik di lereng pegunungan Kintamani.',
+  },
+  {
+    url: '/bali_ocean_bg_1783528769356.jpg',
+    category: 'ocean',
+    title: 'Perairan Jernih Bali Timur',
+    location: 'Padangbai & Blue Lagoon, Bali Timur',
+    moment: 'Suasana teluk berair jernih di pesisir timur Bali sebelum berlayar dengan perahu jukung tradisional.',
+  },
+  {
+    url: '/ocean_luxury_escape_1783528733687.jpg',
+    category: 'ocean',
+    title: 'Terumbu Karang Snorkeling',
+    location: 'Tanjung Jepun & Blue Lagoon, Karangasem',
+    moment: 'Momen snorkeling privat menikmati taman terumbu karang dangkal dan ikan tropis di perairan Bali Timur.',
+  },
+  {
+    url: '/bali_jungle_bg_1783528784335.jpg',
+    category: 'jungle',
+    title: 'Air Terjun Tersembunyi Ubud',
+    location: 'Tegenungan & Tibumana, Gianyar, Bali',
+    moment: 'Momen singgah di air terjun asri di balik lembah hutan tropis dalam tur privat kawasan Ubud.',
+  },
+  {
+    url: '/serene_jungle_retreat_1783528749017.jpg',
+    category: 'jungle',
+    title: 'Suaka Hutan Tropis Ubud',
+    location: 'Lembah Sayan & Tegallalang, Ubud, Bali',
+    moment: 'Pemandangan lembah hutan hijau yang tenang di sepanjang rute pedesaan sebelah utara pusat Ubud.',
+  },
 ];
 
 export const VEHICLES: Vehicle[] = [

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Eye, X, ChevronLeft, ChevronRight, Image as ImageIcon } from 'lucide-react';
+import { Eye, X, ChevronLeft, ChevronRight, Image as ImageIcon, MapPin } from 'lucide-react';
 import { getGalleryPhotos } from '../data';
 import { useLanguage } from '../i18n';
 import { optimizeCloudinaryUrl } from '../utils/image';
@@ -43,22 +43,36 @@ export default function GallerySection() {
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         
         {/* Gallery Headers */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-          <div className="text-left space-y-4 max-w-xl">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div className="text-left space-y-4 max-w-3xl">
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-gold-700 font-semibold">
               {lang === 'en' ? 'Visual Narrative' : 'Narasi Visual'}
             </p>
             <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl text-stone-900 font-medium tracking-wide">
               {lang === 'en' ? 'Capturing Divine Moments' : 'Mengabadikan Momen Istimewa'}
             </h1>
-            <p className="font-sans text-sm text-stone-600 leading-relaxed font-normal">
-              {lang === 'en'
-                ? 'Explore high-fidelity photographs from our bespoke private charters—rugged volcanic horizons, turquoise reefs, and Ubud’s misty valleys.'
-                : 'Jelajahi dokumentasi berkelas dari perjalanan privat kami: puncak gunung berapi, perairan biru jernih, dan lembah berkabut di Ubud.'}
-            </p>
+            {lang === 'en' ? (
+              <div className="space-y-3 font-sans text-sm md:text-[15px] text-stone-600 leading-relaxed font-normal">
+                <p>
+                  Explore real travel moments captured during our private Bali and Ubud day tours with local Balinese hosts. Every photograph in this gallery reflects unhurried journeys across the island’s diverse microclimates—from crisp pre-dawn hikes up Mount Batur in Kintamani and mist-covered volcanic valleys, to turquoise coral reefs in Blue Lagoon and Padangbai, and shaded rainforest trails around Ubud’s hidden waterfalls and terraced rice fields.
+                </p>
+                <p>
+                  Unlike rushed group excursions, traveling with a dedicated private driver allows you to pause when morning light breaks over the caldera, linger beside quiet jungle cascades before crowds arrive, or adjust your pace around photography, family comfort, and cultural stops. Whether you are planning a sunrise volcano trek, an eastern Bali snorkeling escape, or an authentic Ubud heritage and waterfall route, browse by volcano, ocean, or jungle setting below and click any photograph to read the exact location and tour moment behind each frame.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-3 font-sans text-sm md:text-[15px] text-stone-600 leading-relaxed font-normal">
+                <p>
+                  Jelajahi momen perjalanan nyata yang terekam sepanjang tur privat kami di Bali dan Ubud bersama pemandu lokal berpengalaman. Setiap foto di galeri ini menggambarkan perjalanan santai melintasi beragam bentang alam pulau dewata—mulai dari pendakian fajar menuju puncak kaldera Gunung Batur di Kintamani, pesisir perairan jernih dan terumbu karang di Blue Lagoon Padangbai Bali Timur, hingga jalur hutan tropis yang teduh menuju air terjun tersembunyi serta lembah terasering hijau di sekitar Ubud.
+                </p>
+                <p>
+                  Berbeda dengan rombongan besar yang serba terburu-buru, bepergian bersama driver privat memberi Anda kebebasan berhenti saat cahaya pagi menyinari punggungan gunung, menikmati suasana air terjun sebelum ramai pengunjung, atau menyesuaikan ritme perjalanan demi kenyamanan keluarga dan momen fotografi terbaik. Gunakan filter gunung, laut, atau hutan di bawah ini lalu klik setiap foto untuk melihat detail lokasi serta kisah momen tur di baliknya.
+                </p>
+              </div>
+            )}
           </div>
 
-          <div className="flex flex-wrap gap-2 md:gap-4 pb-px" id="gallery-filters">
+          <div className="flex flex-wrap gap-2 md:gap-3 pb-px flex-shrink-0" id="gallery-filters">
             {(['all', 'volcano', 'ocean', 'jungle'] as const).map((cat) => (
               <button
                 key={cat}
@@ -78,36 +92,50 @@ export default function GallerySection() {
         {/* Photogrid layout */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
           {filteredPhotos.map((photo, index) => (
-            <div
+            <article
               key={index}
               onClick={() => setLightboxIndex(index)}
-              className="group relative aspect-[4/3] bg-stone-200 border border-stone-200 rounded-sm overflow-hidden cursor-pointer shadow-md hover:shadow-xl hover:shadow-stone-900/15 hover:border-gold-500/40 transition-all duration-500"
+              className="group bg-white border border-stone-200 rounded-sm overflow-hidden cursor-pointer shadow-md hover:shadow-xl hover:shadow-stone-900/15 hover:border-gold-500/40 transition-all duration-500 flex flex-col"
             >
-              <img
-                src={optimizeCloudinaryUrl(photo.url, 640)}
-                alt={photo.title}
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
+              <div className="relative aspect-[4/3] bg-stone-200 overflow-hidden">
+                <img
+                  src={optimizeCloudinaryUrl(photo.url, 640)}
+                  alt={`${photo.title} — ${photo.location}`}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
 
-              <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/35 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-t from-stone-950/65 via-transparent to-transparent opacity-60 group-hover:opacity-85 transition-opacity duration-300" />
 
-              <div className="absolute inset-0 p-6 flex flex-col justify-end text-left transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-                <span className="font-mono text-[9px] uppercase tracking-widest text-gold-300 font-bold mb-1">
-                  {photo.category}
-                </span>
-                <h2 className="font-serif text-base text-white font-medium tracking-wide leading-tight">
-                  {photo.title}
-                </h2>
-                
-                <div className="mt-3 flex items-center space-x-1 text-[10px] uppercase font-mono tracking-widest text-gold-200/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className="absolute top-3 left-3">
+                  <span className="inline-block bg-stone-950/75 backdrop-blur-sm text-gold-300 font-mono text-[9px] uppercase tracking-widest font-bold px-2.5 py-1 rounded-sm border border-white/15">
+                    {photo.category}
+                  </span>
+                </div>
+
+                <div className="absolute bottom-3 right-3 flex items-center space-x-1.5 bg-stone-950/75 backdrop-blur-sm px-2.5 py-1 rounded-sm text-[10px] uppercase font-mono tracking-widest text-gold-200 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <Eye size={12} className="text-gold-300" />
-                  <span>{lang === 'en' ? 'Enlarge Snapshot' : 'Perbesar Foto'}</span>
+                  <span>{lang === 'en' ? 'Enlarge' : 'Perbesar'}</span>
                 </div>
               </div>
-            </div>
+
+              <div className="p-5 text-left space-y-1.5 flex-grow flex flex-col justify-between">
+                <div className="space-y-1.5">
+                  <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-gold-700 font-semibold">
+                    <MapPin size={11} className="flex-shrink-0" />
+                    <span>{photo.location}</span>
+                  </p>
+                  <h2 className="font-serif text-lg text-stone-900 font-medium tracking-wide leading-snug group-hover:text-gold-700 transition-colors">
+                    {photo.title}
+                  </h2>
+                  <p className="font-sans text-xs text-stone-600 leading-relaxed">
+                    {photo.moment}
+                  </p>
+                </div>
+              </div>
+            </article>
           ))}
         </div>
 
@@ -143,23 +171,27 @@ export default function GallerySection() {
               <ChevronLeft size={20} />
             </button>
 
-            <div className="relative max-w-5xl max-h-[80vh] flex flex-col items-center">
+            <div className="relative max-w-5xl max-h-[85vh] flex flex-col items-center">
               <img
                 src={optimizeCloudinaryUrl(filteredPhotos[lightboxIndex].url, 1280)}
-                alt={filteredPhotos[lightboxIndex].title}
+                alt={`${filteredPhotos[lightboxIndex].title} — ${filteredPhotos[lightboxIndex].location}`}
                 loading="lazy"
                 decoding="async"
                 referrerPolicy="no-referrer"
                 onClick={(e) => e.stopPropagation()}
-                className="object-contain max-h-[75vh] w-auto border border-white/15 shadow-2xl"
+                className="object-contain max-h-[70vh] w-auto border border-white/15 shadow-2xl"
               />
-              <div className="mt-4 text-center" onClick={(e) => e.stopPropagation()}>
-                <span className="font-mono text-[9px] uppercase tracking-widest text-gold-300 font-bold mb-1 block">
-                  {filteredPhotos[lightboxIndex].category} {lang === 'en' ? 'snapshot' : 'galeri'}
+              <div className="mt-4 text-center max-w-xl space-y-1" onClick={(e) => e.stopPropagation()}>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-gold-300 font-bold">
+                  <MapPin size={11} />
+                  <span>{filteredPhotos[lightboxIndex].location}</span>
                 </span>
                 <h3 className="font-serif text-lg text-white font-medium tracking-wide">
                   {filteredPhotos[lightboxIndex].title}
                 </h3>
+                <p className="font-sans text-xs text-stone-300 leading-relaxed">
+                  {filteredPhotos[lightboxIndex].moment}
+                </p>
               </div>
             </div>
 
