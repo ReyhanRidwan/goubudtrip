@@ -25,12 +25,77 @@
     {
       "source": "/home",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/beranda",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/pakettour",
+      "destination": "/paket-tour",
+      "statusCode": 301
+    },
+    {
+      "source": "/tours",
+      "destination": "/paket-tour",
+      "statusCode": 301
+    },
+    {
+      "source": "/tour-packages",
+      "destination": "/paket-tour",
+      "statusCode": 301
+    },
+    {
+      "source": "/packages",
+      "destination": "/paket-tour",
+      "statusCode": 301
+    },
+    {
+      "source": "/customize-tour",
+      "destination": "/custom-tour",
+      "statusCode": 301
+    },
+    {
+      "source": "/custom-paket",
+      "destination": "/custom-tour",
+      "statusCode": 301
+    },
+    {
+      "source": "/about",
+      "destination": "/tentang-kami",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery",
+      "destination": "/galeri",
+      "statusCode": 301
+    },
+    {
+      "source": "/why-us",
+      "destination": "/keunggulan",
+      "statusCode": 301
+    },
+    {
+      "source": "/whyus",
+      "destination": "/keunggulan",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact",
+      "destination": "/kontak",
+      "statusCode": 301
+    },
+    {
+      "source": "/thank-you",
+      "destination": "/terima-kasih",
+      "statusCode": 301
+    },
+    {
+      "source": "/thankyou",
+      "destination": "/terima-kasih",
+      "statusCode": 301
     }
   ],
   "rewrites": [

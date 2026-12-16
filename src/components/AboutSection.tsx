@@ -1,9 +1,15 @@
 import React from 'react';
-import { ShieldCheck, Compass, Heart } from 'lucide-react';
+import { ShieldCheck, Compass, Heart, MessageCircle, ArrowRight } from 'lucide-react';
 import { BRAND, useLanguage } from '../i18n';
+import { getPathForRoute } from '../routes';
 import SocialChannels from './SocialChannels';
 
-export default function AboutSection() {
+interface AboutSectionProps {
+  onBookNow?: () => void;
+  onBrowseTours?: () => void;
+}
+
+export default function AboutSection({ onBookNow, onBrowseTours }: AboutSectionProps = {}) {
   const { lang } = useLanguage();
 
   const stats =
@@ -169,6 +175,72 @@ export default function AboutSection() {
             </p>
           </div>
           <SocialChannels variant="cards" />
+        </div>
+
+        {/* Bottom Booking & WhatsApp CTA */}
+        <div
+          id="about-cta-block"
+          className="mt-16 bg-white border border-gold-500/35 rounded-xl p-8 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8 text-left shadow-sm"
+        >
+          <div className="space-y-3 max-w-2xl">
+            <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-gold-700 font-bold block">
+              {lang === 'en' ? 'Private Concierge & Booking' : 'Konsultasi & Pemesanan Privat'}
+            </span>
+            <h2 className="font-serif text-2xl md:text-3xl text-stone-900 font-medium tracking-wide">
+              {lang === 'en'
+                ? 'Ready to Plan Your Private Ubud Journey?'
+                : 'Siap Merencanakan Perjalanan Privat Anda di Ubud?'}
+            </h2>
+            <p className="font-sans text-xs md:text-sm text-stone-600 leading-relaxed">
+              {lang === 'en'
+                ? 'Book a curated private Bali day tour directly or chat with our local Balinese hosts on WhatsApp for instant availability and route recommendations.'
+                : 'Pesan paket tur privat Bali pilihan Anda secara langsung atau chat host lokal kami melalui WhatsApp untuk cek jadwal dan rekomendasi rute terbaik.'}
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 flex-shrink-0">
+            <a
+              href={`https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(
+                lang === 'en'
+                  ? `Hello ${BRAND.name}, I would like to inquire about a private Bali Ubud tour.`
+                  : `Halo ${BRAND.name}, saya ingin berkonsultasi mengenai paket tur privat Bali Ubud.`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              id="about-btn-whatsapp"
+              className="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-mono text-xs uppercase tracking-widest font-bold px-6 py-4 rounded-sm transition-all shadow-sm cursor-pointer active:scale-95"
+            >
+              <MessageCircle size={15} />
+              <span>{lang === 'en' ? 'Chat on WhatsApp' : 'Chat WhatsApp'}</span>
+            </a>
+
+            {onBookNow ? (
+              <button
+                type="button"
+                onClick={onBookNow}
+                id="about-btn-book"
+                className="inline-flex items-center justify-center gap-2 bg-gold-600 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-widest font-bold px-7 py-4 rounded-sm transition-all shadow-sm cursor-pointer active:scale-95"
+              >
+                <span>{lang === 'en' ? 'Book Now' : 'Pesan Sekarang'}</span>
+                <ArrowRight size={14} />
+              </button>
+            ) : (
+              <a
+                href={getPathForRoute('tours')}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onBrowseTours) {
+                    e.preventDefault();
+                    onBrowseTours();
+                  }
+                }}
+                id="about-btn-tours"
+                className="inline-flex items-center justify-center gap-2 bg-gold-600 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-widest font-bold px-7 py-4 rounded-sm transition-all shadow-sm cursor-pointer active:scale-95"
+              >
+                <span>{lang === 'en' ? 'Browse Tour Packages' : 'Lihat Paket Tour'}</span>
+                <ArrowRight size={14} />
+              </a>
+            )}
+          </div>
         </div>
 
       </div>

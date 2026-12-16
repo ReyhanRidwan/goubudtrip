@@ -1501,6 +1501,12 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                   key={`${imgUrl}-thumb-${idx}`}
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
+                  aria-label={
+                    lang === 'en'
+                      ? `View photo ${idx + 1} of ${galleryImages.length}: ${experience.title}`
+                      : `Lihat foto ${idx + 1} dari ${galleryImages.length}: ${experience.title}`
+                  }
+                  aria-pressed={idx === lightboxIndex}
                   className={`w-16 h-12 md:w-20 md:h-14 rounded-md overflow-hidden border-2 transition-all cursor-pointer flex-shrink-0 ${
                     idx === lightboxIndex
                       ? 'border-gold-400 scale-105'

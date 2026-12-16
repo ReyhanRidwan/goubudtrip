@@ -31,6 +31,7 @@ export function getAllPrerenderRoutes(): string[] {
     PAGE_PATHS.gallery,
     PAGE_PATHS.whyus,
     PAGE_PATHS.contact,
+    PAGE_PATHS.thankyou,
   ];
   const tourRoutes = EXPERIENCES.map((exp) => `/${getExperienceSlug(exp.id)}`);
   return [...staticRoutes, ...tourRoutes];

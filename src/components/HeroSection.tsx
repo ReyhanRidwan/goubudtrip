@@ -371,22 +371,22 @@ export default function HeroSection({
                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       />
 
-                      <div className="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/25 to-transparent" />
-                      <div className="absolute inset-0 bg-gold-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                      <span className="block absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/25 to-transparent" />
+                      <span className="block absolute inset-0 bg-gold-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-                      <div className="absolute bottom-0 left-0 right-0 p-4 flex flex-col justify-end">
-                        <p className="font-mono text-[9px] uppercase tracking-widest text-gold-300 font-bold mb-1">
+                      <span className="absolute bottom-0 left-0 right-0 p-4 flex flex-col justify-end">
+                        <span className="block font-mono text-[9px] uppercase tracking-widest text-gold-300 font-bold mb-1">
                           {getCardTag(exp)}
-                        </p>
-                        <p className="font-serif text-base md:text-lg text-white font-medium tracking-wide leading-snug">
+                        </span>
+                        <span className="block font-serif text-base md:text-lg text-white font-medium tracking-wide leading-snug">
                           {getCardTitle(exp)}
-                        </p>
+                        </span>
                         {isActive && (
                           <span className="font-mono text-[8px] text-gold-300 uppercase tracking-wider mt-1 flex items-center space-x-1">
                             <span>{lang === 'en' ? 'Active Experience' : 'Pilihan Aktif'}</span>
                           </span>
                         )}
-                      </div>
+                      </span>
                     </button>
                   );
                 })}
@@ -405,11 +405,11 @@ export default function HeroSection({
           className="flex flex-col items-center group cursor-pointer"
           aria-label={lang === 'en' ? 'Scroll to experiences' : 'Gulir ke bawah'}
         >
-          <div className="w-6 h-10 border border-white/45 bg-stone-950/25 backdrop-blur-xs rounded-full flex justify-center items-start p-1 hover:border-gold-400 transition-colors duration-300">
-            <div className="animate-bounce pt-1">
+          <span className="w-6 h-10 border border-white/45 bg-stone-950/25 backdrop-blur-xs rounded-full flex justify-center items-start p-1 hover:border-gold-400 transition-colors duration-300">
+            <span className="block animate-bounce pt-1">
               <ChevronDown size={12} className="text-white/85 group-hover:text-gold-300 transition-colors" />
-            </div>
-          </div>
+            </span>
+          </span>
         </button>
       </div>
     </section>

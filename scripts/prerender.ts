@@ -40,7 +40,9 @@ function buildRouteHeadReplacement(
   lines.push(`    <title>${escapeHtml(seo.title)}</title>`);
   lines.push(`    <meta name="description" content="${escapeHtml(seo.description)}" />`);
   lines.push(`    <meta name="robots" content="${escapeHtml(robots)}" />`);
-  lines.push(`    <link rel="canonical" href="${escapeHtml(seo.canonicalUrl)}" />`);
+  if (!seo.noindex) {
+    lines.push(`    <link rel="canonical" href="${escapeHtml(seo.canonicalUrl)}" />`);
+  }
 
   // OpenGraph
   lines.push(`    <meta property="og:type" content="${escapeHtml(ogType)}" />`);
@@ -60,7 +62,7 @@ function buildRouteHeadReplacement(
   if (seo.schemas && seo.schemas.length > 0) {
     for (const schema of seo.schemas) {
       lines.push(
-        `    <script type="application/ld+json">${JSON.stringify(schema)}</script>`
+        `    <script type="application/ld+json" data-route-schema="true">${JSON.stringify(schema)}</script>`
       );
     }
   }

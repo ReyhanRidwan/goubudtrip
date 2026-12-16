@@ -203,16 +203,76 @@ function buildBreadcrumbSchema(items: Array<{ name: string; url: string }>): Rec
   };
 }
 
-export const TOUR_SEO_OVERRIDES: Record<string, { title: string; description: string }> = {
+export const TOUR_SEO_OVERRIDES: Record<string, { title?: string; description: string }> = {
   'half-day-bali-temple-waterfall-terraces': {
     title: 'Ubud Half Day Tour & Bali Day Tour Highlights | GoUbudTrip',
     description:
       'Short on time? Join our private Ubud half day tour visiting a 944 AD village temple, Tegenungan Waterfall & Tegalalang Rice Terraces. Private car included.',
   },
+  'snorkeling-waterfall': {
+    description:
+      'Snorkel Blue Lagoon & Jepun reefs in East Bali, enjoy a local lunch, and visit Kanto Lampo & Tibumana Waterfalls with a private AC car and driver.',
+  },
+  'cooking-class-massage': {
+    description:
+      'Shop an Ubud morning market, cook authentic Balinese dishes in a local home, savor your feast, and relax with a 1-hour spa massage. Private car included.',
+  },
+  'batur-sunrise-tegalalang': {
+    description:
+      'Trek Mount Batur for sunrise with a private guide, enjoy crater-rim breakfast, and unwind at Tegalalang Rice Terraces with private hotel pickup included.',
+  },
   'ubud-waterfalls-monkey-market': {
     title: 'Bali Waterfall Tour: Ubud Waterfalls, Monkey Forest & Market',
     description:
       'Experience a private Bali waterfall tour in Ubud. Visit Tibumana & Kanto Lampo waterfalls, Tegalalang Rice Terrace, Sacred Monkey Forest & Ubud Art Market.',
+  },
+  'nungnung-sangeh-taman-ayun': {
+    description:
+      'Visit the 70-metre Nungnung Waterfall, meet friendly macaques at Sangeh Monkey Forest, and explore Taman Ayun Royal Temple with a private driver.',
+  },
+  'bali-swing-spa-transport': {
+    description:
+      'Fly above Ubud jungle & rice terraces on Bali’s iconic swings, enjoy lunch, and unwind with a 1-hour Balinese spa massage. Private AC transport included.',
+  },
+  'aling-aling-handara-lunch': {
+    description:
+      'Cliff-jump and slide at Aling-Aling & Kroya Waterfalls, pose at Handara Gate, and visit a coffee plantation with private AC car and driver.',
+  },
+  'ubud-iconic-tirta-empul-swing': {
+    description:
+      'Explore Sacred Monkey Forest, Ubud Royal Palace, Tegalalang Rice Terrace & Jungle Swing, plus Tirta Empul purification with a private local host.',
+  },
+  'water-sports-uluwatu-temple': {
+    description:
+      'Enjoy Tanjung Benoa water sports—jet ski, parasailing & banana boat—then watch ocean views at cliffside Uluwatu Temple with private AC car pickup.',
+  },
+  'bali-atv-quad-lunch-spa': {
+    description:
+      'Ride a guided 2-hour ATV quad bike through Ubud villages and jungle trails, enjoy a buffet lunch, and relax with a 1-hour Balinese spa massage.',
+  },
+  'white-water-rafting-monkey-forest': {
+    description:
+      'Raft 2 hours down Ubud’s scenic Ayung River past waterfalls, enjoy a rice-field buffet lunch, and explore Sacred Monkey Forest with private transfers.',
+  },
+  'ubud-atv-jungle-mud-track': {
+    description:
+      'Conquer Bali’s longest ATV trail through Ubud bamboo forests, a 45-degree valley slope, village tracks, and epic mud splashes with private pickup.',
+  },
+  'ubud-jungle-swing-photo-adventure': {
+    description:
+      'Soar 200 meters above Tegallalang’s emerald canopy with 5 swing types, 2 cute nests, a scenic rice paddy stone, and full AC hotel pickup & drop-off.',
+  },
+  'ubud-jungle-buggy-adventure': {
+    description:
+      'Drive Polaris Buggies across a private 4.5km Ubud jungle circuit (3 laps) with entry tickets, safety gear, and private AC hotel transfers included.',
+  },
+  'ubud-ultimate-culture-crafts-cascades': {
+    description:
+      'Spend 8 hours with a local host visiting Tegenungan Waterfall, Celuk silver village, Goa Gajah, Monkey Forest & Tegalalang Rice Terraces. Private car.',
+  },
+  'nusa-penida-day-tour': {
+    description:
+      'Explore West & East Nusa Penida in one private day trip—Broken Beach, Angel’s Billabong, Kelingking & Diamond Beach—with fast boat & lunch included.',
   },
 };
 

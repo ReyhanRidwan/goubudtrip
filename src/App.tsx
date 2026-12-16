@@ -11,6 +11,7 @@ const ReviewsSection = lazy(() => import('./components/ReviewsSection'));
 const TravelArticlesSection = lazy(() => import('./components/TravelArticlesSection'));
 const BookingModal = lazy(() => import('./components/BookingModal'));
 const CustomTourTeaser = lazy(() => import('./components/CustomTourTeaser'));
+const CookieNotice = lazy(() => import('./components/CookieNotice'));
 
 // Multi-page components (lazy-loaded per route)
 const TourCatalog = lazy(() => import('./components/TourCatalog'));
@@ -276,13 +277,19 @@ function AppContent({ initialPath }: AppProps) {
 
             {activePage === 'about' && (
               <div className="animate-fade-in">
-                <AboutSection />
+                <AboutSection
+                  onBookNow={handleGeneralBookNow}
+                  onBrowseTours={() => navigateTo('tours')}
+                />
               </div>
             )}
 
             {activePage === 'gallery' && (
               <div className="animate-fade-in">
-                <GallerySection />
+                <GallerySection
+                  onBookNow={handleGeneralBookNow}
+                  onBrowseTours={() => navigateTo('tours')}
+                />
               </div>
             )}
 
@@ -318,6 +325,11 @@ function AppContent({ initialPath }: AppProps) {
           />
         </Suspense>
       )}
+
+      {/* 5. Non-intrusive Cookie Notice */}
+      <Suspense fallback={null}>
+        <CookieNotice />
+      </Suspense>
 
     </div>
   );

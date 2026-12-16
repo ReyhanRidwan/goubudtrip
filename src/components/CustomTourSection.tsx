@@ -773,19 +773,19 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
                           : 'bg-[#FAF7F2] border-stone-200 hover:border-gold-500'
                       }`}
                     >
-                      <div className="space-y-0.5">
-                        <p
-                          className={`font-sans text-xs font-semibold leading-snug ${
+                      <span className="block space-y-0.5">
+                        <span
+                          className={`block font-sans text-xs font-semibold leading-snug ${
                             isSelected ? 'text-stone-900' : 'text-stone-800'
                           }`}
                         >
                           {lang === 'en' ? spot.nameEn : spot.nameId}
-                        </p>
-                        <p className="font-mono text-[10px] text-stone-600 flex items-center gap-1">
+                        </span>
+                        <span className="font-mono text-[10px] text-stone-600 flex items-center gap-1">
                           <MapPin size={10} className="text-gold-600 flex-shrink-0" />
                           <span>{spot.area}</span>
-                        </p>
-                      </div>
+                        </span>
+                      </span>
                       <span
                         className={`w-6 h-6 rounded-sm flex items-center justify-center flex-shrink-0 font-mono text-[10px] font-bold transition-colors ${
                           isSelected
@@ -886,15 +886,15 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
                             : 'bg-[#FAF7F2] border-stone-200 hover:border-gold-500'
                         }`}
                       >
-                        <p className="font-serif text-sm text-stone-900 font-semibold">
+                        <span className="block font-serif text-sm text-stone-900 font-semibold">
                           {lang === 'en' ? opt.labelEn : opt.labelId}
-                        </p>
-                        <p className="font-sans text-[11px] text-stone-600 mt-0.5">
+                        </span>
+                        <span className="block font-sans text-[11px] text-stone-600 mt-0.5">
                           {lang === 'en' ? opt.hoursEn : opt.hoursId}
-                        </p>
-                        <p className="font-mono text-xs text-gold-700 font-bold mt-2">
+                        </span>
+                        <span className="block font-mono text-xs text-gold-700 font-bold mt-2">
                           {formatPrice(opt.basePriceUsd, 'USD')}
-                        </p>
+                        </span>
                       </button>
                     );
                   })}
@@ -925,19 +925,19 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
                             : 'bg-[#FAF7F2] border-stone-200 hover:border-gold-500'
                         }`}
                       >
-                        <p className="font-serif text-sm text-stone-900 font-semibold">
+                        <span className="block font-serif text-sm text-stone-900 font-semibold">
                           {lang === 'en' ? veh.labelEn : veh.labelId}
-                        </p>
-                        <p className="font-sans text-[11px] text-stone-600 mt-0.5">
+                        </span>
+                        <span className="block font-sans text-[11px] text-stone-600 mt-0.5">
                           {lang === 'en' ? veh.capacityEn : veh.capacityId}
-                        </p>
-                        <p className="font-mono text-xs text-gold-700 font-bold mt-2">
+                        </span>
+                        <span className="block font-mono text-xs text-gold-700 font-bold mt-2">
                           {veh.addonPriceUsd === 0
                             ? lang === 'en'
                               ? 'Included'
                               : 'Sudah Termasuk'
                             : `+${formatPrice(veh.addonPriceUsd, 'USD')}`}
-                        </p>
+                        </span>
                       </button>
                     );
                   })}
@@ -968,7 +968,7 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
                             : 'bg-[#FAF7F2] border-stone-200 hover:border-gold-500'
                         }`}
                       >
-                        <div className="flex items-start justify-between gap-2">
+                        <span className="flex items-start justify-between gap-2">
                           <span className="font-sans text-xs text-stone-900 font-medium leading-snug">
                             {lang === 'en' ? addon.labelEn : addon.labelId}
                           </span>
@@ -981,7 +981,7 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
                           >
                             {checked && <Check size={11} className="stroke-[3]" />}
                           </span>
-                        </div>
+                        </span>
                         <span className="font-mono text-[11px] text-gold-700 font-bold mt-2">
                           +{formatPrice(addon.priceUsd, 'USD')}
                         </span>

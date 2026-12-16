@@ -347,15 +347,15 @@ export default function ContactSection() {
                     className="w-full flex items-center justify-between p-6 focus:outline-none text-left cursor-pointer"
                     id={`contact-faq-btn-${index}`}
                   >
-                    <div className="flex items-start space-x-4 pr-4">
+                    <span className="flex items-start space-x-4 pr-4">
                       <HelpCircle size={16} className="text-gold-600 mt-1 flex-shrink-0" />
                       <span className="font-serif text-base text-stone-900 font-medium tracking-wide">
                         {faq.question}
                       </span>
-                    </div>
-                    <div className="text-gold-600 flex-shrink-0">
+                    </span>
+                    <span className="block text-gold-600 flex-shrink-0">
                       {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-                    </div>
+                    </span>
                   </button>
 
                   {isOpen && (
