@@ -1,4 +1,5 @@
 import { EXPERIENCES, FAQS } from './data';
+import { BLOG_ARTICLES, BlogArticle, getBlogArticleBySlug } from './data/articles';
 import { Language } from './i18n';
 import type { SEOHeadProps } from './components/SEOHead';
 import { optimizeCloudinaryUrl } from './utils/image';
@@ -23,6 +24,8 @@ export type AppPage =
   | 'whyus'
   | 'contact'
   | 'thankyou'
+  | 'blog'
+  | 'blog-detail'
   | 'not-found';
 
 export function slugifyTitle(title: string): string {
@@ -32,7 +35,7 @@ export function slugifyTitle(title: string): string {
     .replace(/^-|-$/g, '');
 }
 
-export const PAGE_PATHS: Record<Exclude<AppPage, 'tour-detail' | 'not-found'>, string> = {
+export const PAGE_PATHS: Record<Exclude<AppPage, 'tour-detail' | 'blog-detail' | 'not-found'>, string> = {
   home: '/',
   tours: '/paket-tour',
   'custom-tour': '/custom-tour',
@@ -41,6 +44,7 @@ export const PAGE_PATHS: Record<Exclude<AppPage, 'tour-detail' | 'not-found'>, s
   whyus: '/keunggulan',
   contact: '/kontak',
   thankyou: '/terima-kasih',
+  blog: '/blog',
 };
 
 export function getExperienceSlug(experienceId: string): string {
@@ -48,17 +52,24 @@ export function getExperienceSlug(experienceId: string): string {
   return exp ? slugifyTitle(exp.title) : slugifyTitle(experienceId);
 }
 
-export function getPathForRoute(page: AppPage, experienceId?: string): string {
+export function getPathForRoute(page: AppPage, itemId?: string): string {
   if (page === 'not-found') {
     return typeof window !== 'undefined' ? window.location.pathname : '/404';
   }
-  if (page === 'tour-detail' && experienceId) {
-    return `/${getExperienceSlug(experienceId)}`;
+  if (page === 'tour-detail' && itemId) {
+    return `/${getExperienceSlug(itemId)}`;
+  }
+  if (page === 'blog-detail') {
+    return itemId ? `/blog/${itemId}` : '/blog';
   }
   return PAGE_PATHS[page === 'tour-detail' ? 'tours' : page];
 }
 
-export function parsePathname(pathname: string): { page: AppPage; experienceId?: string } {
+export function parsePathname(pathname: string): {
+  page: AppPage;
+  experienceId?: string;
+  articleSlug?: string;
+} {
   const clean = pathname.replace(/\/+$/, '').toLowerCase() || '/';
 
   if (clean === '/' || clean === '/home' || clean === '/beranda') {
@@ -94,6 +105,16 @@ export function parsePathname(pathname: string): { page: AppPage; experienceId?:
   }
   if (clean === '/terima-kasih' || clean === '/thank-you' || clean === '/thankyou') {
     return { page: 'thankyou' };
+  }
+  if (clean === '/blog') {
+    return { page: 'blog' };
+  }
+  if (clean.startsWith('/blog/')) {
+    const blogSlug = clean.slice('/blog/'.length);
+    const matchedArticle = getBlogArticleBySlug(blogSlug);
+    return matchedArticle
+      ? { page: 'blog-detail', articleSlug: matchedArticle.slug }
+      : { page: 'not-found' };
   }
 
   // Match tour detail by title slug, ID, /paket-tour/:slug, /tour/:slug, or /pakettour1..15
@@ -207,6 +228,41 @@ function buildBreadcrumbSchema(items: Array<{ name: string; url: string }>): Rec
   };
 }
 
+function buildBlogPostingSchema(
+  article: BlogArticle,
+  canonicalUrl: string,
+  lang: Language
+): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: lang === 'en' ? article.title : article.titleId,
+    description: lang === 'en' ? article.metaDescription : article.metaDescriptionId,
+    image: [article.image],
+    datePublished: article.datePublished,
+    dateModified: article.dateModified,
+    author: {
+      '@type': 'Organization',
+      name: article.author,
+      url: SITE_URL,
+    },
+    publisher: {
+      '@type': 'TravelAgency',
+      name: 'GoUbudTrip',
+      url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795085329/5ca8edac-43fa-4c98-a93b-9a71206f2a23.png',
+      },
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': canonicalUrl,
+    },
+    url: canonicalUrl,
+  };
+}
+
 export const TOUR_SEO_OVERRIDES: Record<string, { title?: string; description: string }> = {
   'half-day-bali-temple-waterfall-terraces': {
     title: 'Ubud Half Day Tour & Bali Day Tour Highlights | GoUbudTrip',
@@ -280,15 +336,43 @@ export const TOUR_SEO_OVERRIDES: Record<string, { title?: string; description: s
   },
 };
 
-export function getDocumentTitle(page: AppPage, lang: Language, experienceId?: string): string {
-  return getPageSeoConfig(page, lang, experienceId).title;
+export function getDocumentTitle(
+  page: AppPage,
+  lang: Language,
+  experienceId?: string,
+  articleSlug?: string
+): string {
+  return getPageSeoConfig(page, lang, experienceId, articleSlug).title;
 }
 
 export function getPageSeoConfig(
   page: AppPage,
   lang: Language,
-  experienceId?: string
+  experienceId?: string,
+  articleSlug?: string
 ): SEOHeadProps {
+  if (page === 'blog-detail' && articleSlug) {
+    const article = getBlogArticleBySlug(articleSlug);
+    if (article) {
+      const canonicalUrl = `${SITE_URL}/blog/${article.slug}`;
+      return {
+        title: lang === 'en' ? article.title : article.titleId,
+        description: lang === 'en' ? article.metaDescription : article.metaDescriptionId,
+        canonicalUrl,
+        ogImage: optimizeCloudinaryUrl(article.image, 1200),
+        ogType: 'article',
+        schemas: [
+          buildBlogPostingSchema(article, canonicalUrl, lang),
+          buildBreadcrumbSchema([
+            { name: 'Home', url: `${SITE_URL}/` },
+            { name: 'Travel Journal', url: `${SITE_URL}/blog` },
+            { name: lang === 'en' ? article.title : article.titleId, url: canonicalUrl },
+          ]),
+        ],
+      };
+    }
+  }
+
   if (page === 'tour-detail' && experienceId) {
     const exp = EXPERIENCES.find((e) => e.id === experienceId);
     if (exp) {
@@ -321,7 +405,7 @@ export function getPageSeoConfig(
     1200
   );
 
-  const seoMap: Record<Exclude<AppPage, 'tour-detail'>, SEOHeadProps> = {
+  const seoMap: Record<Exclude<AppPage, 'tour-detail' | 'blog-detail'>, SEOHeadProps> = {
     home: {
       title: 'Ubud Day Tours & Private Bali Trips | GoUbudTrip Local Host',
       description:
@@ -487,6 +571,36 @@ export function getPageSeoConfig(
       ogImage: defaultSocialImage,
       noindex: true,
     },
+    blog: {
+      title:
+        lang === 'en'
+          ? 'Bali Travel Journal & Ubud Guides | GoUbudTrip'
+          : 'Jurnal Wisata Bali & Panduan Ubud | GoUbudTrip',
+      description:
+        lang === 'en'
+          ? 'Read local Ubud travel guides, temple etiquette, Tegalalang Subak insights, and Bali waterfall tips written by the GoUbudTrip local team.'
+          : 'Baca panduan wisata lokal Ubud, etika pura Bali, wawasan Subak Tegalalang, dan tips air terjun langsung dari tim lokal GoUbudTrip.',
+      canonicalUrl: `${SITE_URL}/blog`,
+      ogImage: defaultSocialImage,
+      schemas: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Blog',
+          name: 'GoUbudTrip Bali Travel Journal',
+          url: `${SITE_URL}/blog`,
+          blogPost: BLOG_ARTICLES.map((a) => ({
+            '@type': 'BlogPosting',
+            headline: a.title,
+            url: `${SITE_URL}/blog/${a.slug}`,
+            datePublished: a.datePublished,
+          })),
+        },
+        buildBreadcrumbSchema([
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'Travel Journal', url: `${SITE_URL}/blog` },
+        ]),
+      ],
+    },
     'not-found': {
       title:
         lang === 'en'
@@ -502,5 +616,5 @@ export function getPageSeoConfig(
     },
   };
 
-  return seoMap[page === 'tour-detail' ? 'tours' : page];
+  return seoMap[page === 'tour-detail' ? 'tours' : page === 'blog-detail' ? 'blog' : page];
 }

@@ -3,6 +3,7 @@ import { renderToPipeableStream } from 'react-dom/server';
 import { HelmetProvider } from 'react-helmet-async';
 import App from './App';
 import { EXPERIENCES, getHeroExperiences } from './data';
+import { BLOG_ARTICLES } from './data/articles';
 import {
   getExperienceSlug,
   getPageSeoConfig,
@@ -33,9 +34,11 @@ export function getAllPrerenderRoutes(): string[] {
     PAGE_PATHS.whyus,
     PAGE_PATHS.contact,
     PAGE_PATHS.thankyou,
+    PAGE_PATHS.blog,
   ];
   const tourRoutes = EXPERIENCES.map((exp) => `/${getExperienceSlug(exp.id)}`);
-  return [...staticRoutes, ...tourRoutes];
+  const blogRoutes = BLOG_ARTICLES.map((article) => `/blog/${article.slug}`);
+  return [...staticRoutes, ...tourRoutes, ...blogRoutes];
 }
 
 function getPreloadForRoute(routePath: string): PrerenderRouteEntry['preloadImage'] {
@@ -72,7 +75,7 @@ export async function renderRoute(routePath: string): Promise<{
   preloadImage?: PrerenderRouteEntry['preloadImage'];
 }> {
   const parsed = parsePathname(routePath);
-  const seo = getPageSeoConfig(parsed.page, 'en', parsed.experienceId);
+  const seo = getPageSeoConfig(parsed.page, 'en', parsed.experienceId, parsed.articleSlug);
   const preloadImage = getPreloadForRoute(routePath);
 
   const appHtml = await new Promise<string>((resolve, reject) => {

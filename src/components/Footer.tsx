@@ -251,6 +251,7 @@ export default function Footer({ onNavigate, onSelectExperience }: FooterProps) 
             { id: 'about', en: 'About Us', idLabel: 'Tentang Kami' },
             { id: 'whyus', en: 'Why Us & FAQ', idLabel: 'Keunggulan & FAQ' },
             { id: 'gallery', en: 'Gallery', idLabel: 'Galeri' },
+            { id: 'blog', en: 'Travel Journal', idLabel: 'Blog & Artikel' },
             { id: 'contact', en: 'Contact', idLabel: 'Kontak' },
           ] as Array<{ id: AppPage; en: string; idLabel: string }>
         ).map((item) => (

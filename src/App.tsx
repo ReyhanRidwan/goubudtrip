@@ -22,9 +22,12 @@ const AboutSection = lazy(() => import('./components/AboutSection'));
 const WhyUsSection = lazy(() => import('./components/WhyUsSection'));
 const ContactSection = lazy(() => import('./components/ContactSection'));
 const NotFoundPage = lazy(() => import('./components/NotFoundPage'));
+const BlogListPage = lazy(() => import('./pages/BlogListPage'));
+const BlogDetailPage = lazy(() => import('./pages/BlogDetailPage'));
 
 import { BookingDetails, SubmittedBooking } from './types';
 import { EXPERIENCES, getHeroExperiences } from './data';
+import { BLOG_ARTICLES } from './data/articles';
 import { LanguageProvider, useLanguage } from './i18n';
 import SEOHead from './components/SEOHead';
 import {
@@ -53,27 +56,33 @@ function AppContent({ initialPath }: AppProps) {
   const [selectedDetailExperienceId, setSelectedDetailExperienceId] = useState<string>(
     initialRoute.experienceId || EXPERIENCES[0]?.id || 'snorkeling-waterfall'
   );
+  const [selectedBlogSlug, setSelectedBlogSlug] = useState<string>(
+    initialRoute.articleSlug || BLOG_ARTICLES[0]?.slug || 'ancient-village-temples-ubud'
+  );
   const [submittedBooking, setSubmittedBooking] = useState<SubmittedBooking | null>(null);
 
-  // Navigate to a named route (/, /paket-tour, /<tour-slug>, etc.) with History API sync
+  // Navigate to a named route (/, /paket-tour, /<tour-slug>, /blog, /blog/<slug>, etc.) with History API sync
   const navigateTo = useCallback(
-    (page: AppPage, experienceId?: string, replace = false) => {
-      if (experienceId) {
-        setSelectedDetailExperienceId(experienceId);
+    (page: AppPage, itemId?: string, replace = false) => {
+      if (page === 'blog-detail') {
+        if (itemId) setSelectedBlogSlug(itemId);
+      } else if (itemId) {
+        setSelectedDetailExperienceId(itemId);
       }
       setActivePage(page);
 
-      const targetPath = getPathForRoute(
-        page,
-        experienceId || (page === 'tour-detail' ? selectedDetailExperienceId : undefined)
-      );
+      const resolvedItemId =
+        page === 'blog-detail'
+          ? itemId || selectedBlogSlug
+          : itemId || (page === 'tour-detail' ? selectedDetailExperienceId : undefined);
+      const targetPath = getPathForRoute(page, resolvedItemId);
 
       try {
         if (window.location.pathname !== targetPath) {
           if (replace) {
-            window.history.replaceState({ page, experienceId }, '', targetPath);
+            window.history.replaceState({ page, itemId: resolvedItemId }, '', targetPath);
           } else {
-            window.history.pushState({ page, experienceId }, '', targetPath);
+            window.history.pushState({ page, itemId: resolvedItemId }, '', targetPath);
           }
         }
       } catch {
@@ -82,16 +91,23 @@ function AppContent({ initialPath }: AppProps) {
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
-    [selectedDetailExperienceId]
+    [selectedDetailExperienceId, selectedBlogSlug]
   );
 
   // Normalize alias paths and listen for browser Back/Forward buttons
   useEffect(() => {
     try {
-      const normalizedPath = getPathForRoute(initialRoute.page, initialRoute.experienceId);
+      const normalizedPath = getPathForRoute(
+        initialRoute.page,
+        initialRoute.articleSlug || initialRoute.experienceId
+      );
       if (window.location.pathname !== normalizedPath) {
         window.history.replaceState(
-          { page: initialRoute.page, experienceId: initialRoute.experienceId },
+          {
+            page: initialRoute.page,
+            experienceId: initialRoute.experienceId,
+            articleSlug: initialRoute.articleSlug,
+          },
           '',
           normalizedPath
         );
@@ -102,11 +118,18 @@ function AppContent({ initialPath }: AppProps) {
 
     const handlePopState = () => {
       const parsed = parsePathname(window.location.pathname);
-      const canonicalPath = getPathForRoute(parsed.page, parsed.experienceId);
+      const canonicalPath = getPathForRoute(
+        parsed.page,
+        parsed.articleSlug || parsed.experienceId
+      );
       try {
         if (window.location.pathname !== canonicalPath) {
           window.history.replaceState(
-            { page: parsed.page, experienceId: parsed.experienceId },
+            {
+              page: parsed.page,
+              experienceId: parsed.experienceId,
+              articleSlug: parsed.articleSlug,
+            },
             '',
             canonicalPath
           );
@@ -116,6 +139,9 @@ function AppContent({ initialPath }: AppProps) {
       }
       if (parsed.experienceId) {
         setSelectedDetailExperienceId(parsed.experienceId);
+      }
+      if (parsed.articleSlug) {
+        setSelectedBlogSlug(parsed.articleSlug);
       }
       setActivePage(parsed.page);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -128,7 +154,8 @@ function AppContent({ initialPath }: AppProps) {
   const seoConfig = getPageSeoConfig(
     activePage,
     lang,
-    activePage === 'tour-detail' ? selectedDetailExperienceId : undefined
+    activePage === 'tour-detail' ? selectedDetailExperienceId : undefined,
+    activePage === 'blog-detail' ? selectedBlogSlug : undefined
   );
 
   // Open booking modal preselected with a specific experience
@@ -225,7 +252,10 @@ function AppContent({ initialPath }: AppProps) {
               <ReviewsSection />
 
               {/* Bali Travel Articles at Bottom */}
-              <TravelArticlesSection />
+              <TravelArticlesSection
+                onSelectArticle={(slug) => navigateTo('blog-detail', slug)}
+                onViewAllArticles={() => navigateTo('blog')}
+              />
             </Suspense>
           </div>
         )}
@@ -303,6 +333,27 @@ function AppContent({ initialPath }: AppProps) {
             {activePage === 'contact' && (
               <div className="animate-fade-in">
                 <ContactSection />
+              </div>
+            )}
+
+            {activePage === 'blog' && (
+              <div className="animate-fade-in">
+                <BlogListPage
+                  onBackHome={() => navigateTo('home')}
+                  onSelectArticle={(slug) => navigateTo('blog-detail', slug)}
+                />
+              </div>
+            )}
+
+            {activePage === 'blog-detail' && (
+              <div className="animate-fade-in">
+                <BlogDetailPage
+                  articleSlug={selectedBlogSlug}
+                  onBackHome={() => navigateTo('home')}
+                  onBackToBlog={() => navigateTo('blog')}
+                  onSelectTour={handleViewDetails}
+                  onSelectArticle={(slug) => navigateTo('blog-detail', slug)}
+                />
               </div>
             )}
 

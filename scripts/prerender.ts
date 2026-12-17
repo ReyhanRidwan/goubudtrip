@@ -159,7 +159,9 @@ async function main() {
         await fs.writeFile(path.join(distDir, 'index.html'), finalHtml, 'utf8');
       } else {
         const cleanName = routePath.replace(/^\/+/, '').replace(/\/+$/, '');
-        await fs.writeFile(path.join(distDir, `${cleanName}.html`), finalHtml, 'utf8');
+        const outPath = path.join(distDir, `${cleanName}.html`);
+        await fs.mkdir(path.dirname(outPath), { recursive: true });
+        await fs.writeFile(outPath, finalHtml, 'utf8');
       }
     }
 
