@@ -94,7 +94,7 @@ export default function ContactSection() {
                       href={BRAND.googleMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-700 hover:text-emerald-800 mt-2 transition-colors"
+                      className="min-h-[48px] md:min-h-0 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-700 hover:text-emerald-800 mt-1 transition-colors"
                     >
                       <span>
                         {lang === 'en'
@@ -116,7 +116,7 @@ export default function ContactSection() {
                       href={`https://wa.me/${BRAND.whatsappNumber}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-stone-700 hover:text-gold-700 text-xs md:text-sm leading-relaxed mt-1 inline-block transition-colors font-medium"
+                      className="min-h-[48px] md:min-h-0 text-stone-700 hover:text-gold-700 text-xs md:text-sm leading-relaxed mt-0.5 inline-flex items-center transition-colors font-medium"
                     >
                       {BRAND.phoneDisplay} ({lang === 'en' ? 'Available 24/7' : 'Tersedia 24/7'})
                     </a>
@@ -131,7 +131,7 @@ export default function ContactSection() {
                     </h3>
                     <a
                       href={`mailto:${BRAND.email}`}
-                      className="text-stone-700 hover:text-gold-700 text-xs md:text-sm leading-relaxed mt-1 inline-block transition-colors font-medium"
+                      className="min-h-[48px] md:min-h-0 text-stone-700 hover:text-gold-700 text-xs md:text-sm leading-relaxed mt-0.5 inline-flex items-center transition-colors font-medium"
                     >
                       {BRAND.email}
                     </a>
@@ -269,7 +269,7 @@ export default function ContactSection() {
 
                 <button
                   type="submit"
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-mono font-bold uppercase tracking-widest py-4 rounded-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                  className="w-full min-h-[48px] bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-mono font-bold uppercase tracking-widest py-4 rounded-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-95"
                   id="btn-submit-contact"
                 >
                   <MessageCircle size={15} />
@@ -296,7 +296,7 @@ export default function ContactSection() {
                     href={buildWhatsAppInquiryUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-mono uppercase tracking-widest bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-sm transition-all flex items-center gap-2"
+                    className="min-h-[48px] text-xs font-mono uppercase tracking-widest bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-sm transition-all flex items-center justify-center gap-2"
                   >
                     <MessageCircle size={15} />
                     <span>{lang === 'en' ? `Chat on WhatsApp (${BRAND.phoneDisplay})` : `Chat WhatsApp (${BRAND.phoneDisplay})`}</span>
@@ -311,13 +311,70 @@ export default function ContactSection() {
                       setSelectedTour('');
                       setMessage('');
                     }}
-                    className="text-xs font-mono uppercase tracking-widest bg-[#FAF7F2] hover:bg-stone-100 border border-stone-300 text-stone-700 px-6 py-3 rounded-sm transition-all cursor-pointer font-semibold"
+                    className="min-h-[48px] inline-flex items-center justify-center text-xs font-mono uppercase tracking-widest bg-[#FAF7F2] hover:bg-stone-100 border border-stone-300 text-stone-700 px-6 py-3 rounded-sm transition-all cursor-pointer font-semibold"
                   >
                     {lang === 'en' ? 'Send Another Message' : 'Kirim Pesan Baru'}
                   </button>
                 </div>
               </div>
             )}
+          </div>
+        </div>
+
+        {/* Pickup Areas & Booking Process Guide */}
+        <div
+          id="contact-booking-guide"
+          className="mb-20 bg-white border border-stone-200 rounded-xl p-8 md:p-10 text-left shadow-sm space-y-6"
+        >
+          <div className="max-w-3xl space-y-2">
+            <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-gold-700 font-bold block">
+              {lang === 'en' ? 'Concierge Desk & Pickup Areas' : 'Area Penjemputan & Alur Pemesanan'}
+            </span>
+            <h2 className="font-serif text-2xl md:text-3xl text-stone-900 font-medium tracking-wide">
+              {lang === 'en'
+                ? 'Fast WhatsApp Replies & Island-Wide Hotel Pickup'
+                : 'Respon Cepat WhatsApp & Penjemputan Seluruh Area Bali'}
+            </h2>
+            <p className="text-stone-600 text-xs md:text-sm font-sans leading-relaxed">
+              {lang === 'en'
+                ? `Whether you are staying in central Ubud, coastal Seminyak, Canggu, Kuta, Sanur, Jimbaran, or Nusa Dua, our ${BRAND.name} coordinators reply promptly with exact departure times, vehicle recommendations, and transparent USD pricing.`
+                : `Baik Anda menginap di pusat Ubud, Seminyak, Canggu, Kuta, Sanur, Jimbaran, hingga Nusa Dua, tim koordinator ${BRAND.name} siap membalas pesan Anda dengan rekomendasi jam berangkat, pilihan mobil, serta total biaya USD yang jelas.`}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-stone-200">
+            <div className="space-y-1.5">
+              <h3 className="font-serif text-lg text-stone-900 font-medium">
+                {lang === 'en' ? '1. Share Your Travel Dates' : '1. Kirim Tanggal & Rencana Anda'}
+              </h3>
+              <p className="text-stone-600 text-xs leading-relaxed font-sans">
+                {lang === 'en'
+                  ? 'Send us your preferred date, hotel or villa name, group size, and the Ubud waterfalls, temples, or adventure stops you want to experience.'
+                  : 'Informasikan tanggal wisata, nama hotel atau vila penjemputan, jumlah peserta, serta destinasi Ubud atau petualangan yang ingin Anda kunjungi.'}
+              </p>
+            </div>
+
+            <div className="space-y-1.5">
+              <h3 className="font-serif text-lg text-stone-900 font-medium">
+                {lang === 'en' ? '2. Receive Your Tailored Plan' : '2. Terima Rute & Estimasi Jelas'}
+              </h3>
+              <p className="text-stone-600 text-xs leading-relaxed font-sans">
+                {lang === 'en'
+                  ? 'Our local host reviews traffic timing and route order so you spend less time in transit and more time enjoying Bali at an unhurried pace.'
+                  : 'Host lokal kami membantu mengatur urutan rute dan jam berangkat terbaik agar perjalanan Anda lebih efisien, santai, dan terhindar dari macet.'}
+              </p>
+            </div>
+
+            <div className="space-y-1.5">
+              <h3 className="font-serif text-lg text-stone-900 font-medium">
+                {lang === 'en' ? '3. Meet Your Private Driver' : '3. Dijemput Supir Pribadi Anda'}
+              </h3>
+              <p className="text-stone-600 text-xs leading-relaxed font-sans">
+                {lang === 'en'
+                  ? 'On tour morning, your English-speaking Balinese driver waits right at your lobby or villa gate—ready to host a seamless private day trip.'
+                  : 'Di hari keberangkatan, supir lokal berbahasa Inggris kami akan menunggu langsung di lobi hotel atau gerbang vila Anda untuk memulai perjalanan privat.'}
+              </p>
+            </div>
           </div>
         </div>
 

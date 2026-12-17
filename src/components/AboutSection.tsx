@@ -208,7 +208,7 @@ export default function AboutSection({ onBookNow, onBrowseTours }: AboutSectionP
               target="_blank"
               rel="noopener noreferrer"
               id="about-btn-whatsapp"
-              className="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-mono text-xs uppercase tracking-widest font-bold px-6 py-4 rounded-sm transition-all shadow-sm cursor-pointer active:scale-95"
+              className="min-h-[48px] inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-mono text-xs uppercase tracking-widest font-bold px-6 py-4 rounded-sm transition-all shadow-sm cursor-pointer active:scale-95"
             >
               <MessageCircle size={15} />
               <span>{lang === 'en' ? 'Chat on WhatsApp' : 'Chat WhatsApp'}</span>
@@ -219,7 +219,7 @@ export default function AboutSection({ onBookNow, onBrowseTours }: AboutSectionP
                 type="button"
                 onClick={onBookNow}
                 id="about-btn-book"
-                className="inline-flex items-center justify-center gap-2 bg-gold-600 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-widest font-bold px-7 py-4 rounded-sm transition-all shadow-sm cursor-pointer active:scale-95"
+                className="min-h-[48px] inline-flex items-center justify-center gap-2 bg-gold-600 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-widest font-bold px-7 py-4 rounded-sm transition-all shadow-sm cursor-pointer active:scale-95"
               >
                 <span>{lang === 'en' ? 'Book Now' : 'Pesan Sekarang'}</span>
                 <ArrowRight size={14} />
@@ -234,7 +234,7 @@ export default function AboutSection({ onBookNow, onBrowseTours }: AboutSectionP
                   }
                 }}
                 id="about-btn-tours"
-                className="inline-flex items-center justify-center gap-2 bg-gold-600 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-widest font-bold px-7 py-4 rounded-sm transition-all shadow-sm cursor-pointer active:scale-95"
+                className="min-h-[48px] inline-flex items-center justify-center gap-2 bg-gold-600 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-widest font-bold px-7 py-4 rounded-sm transition-all shadow-sm cursor-pointer active:scale-95"
               >
                 <span>{lang === 'en' ? 'Browse Tour Packages' : 'Lihat Paket Tour'}</span>
                 <ArrowRight size={14} />

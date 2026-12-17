@@ -89,7 +89,7 @@ export default function TourCatalog({ onBookNow, onViewDetails, onCustomizeTour 
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id as CategoryFilter)}
-                className={`px-5 py-2.5 rounded-sm text-xs uppercase tracking-wider font-mono font-semibold transition-all duration-300 cursor-pointer ${
+                className={`min-h-[48px] md:min-h-0 inline-flex items-center justify-center px-5 py-2.5 rounded-sm text-xs uppercase tracking-wider font-mono font-semibold transition-all duration-300 cursor-pointer ${
                   selectedCategory === cat.id
                     ? 'bg-gold-600 text-white shadow-sm font-bold'
                     : 'bg-[#FAF7F2] text-stone-700 border border-stone-200 hover:border-gold-600 hover:text-gold-700'
@@ -232,13 +232,13 @@ export default function TourCatalog({ onBookNow, onViewDetails, onCustomizeTour 
                           onViewDetails(exp.id);
                         }
                       }}
-                      className="bg-white border border-stone-300 hover:border-gold-600 text-stone-800 hover:text-gold-700 text-xs uppercase tracking-widest font-mono py-3 rounded-sm transition-all duration-300 cursor-pointer active:scale-95 text-center flex items-center justify-center"
+                      className="min-h-[48px] bg-white border border-stone-300 hover:border-gold-600 text-stone-800 hover:text-gold-700 text-xs uppercase tracking-widest font-mono py-3 rounded-sm transition-all duration-300 cursor-pointer active:scale-95 text-center flex items-center justify-center"
                     >
                       {lang === 'en' ? 'Route Details' : 'Detail Rute'}
                     </a>
                     <button
                       onClick={() => onBookNow(exp.id)}
-                      className="bg-gold-600 hover:bg-gold-700 text-white font-bold text-xs uppercase tracking-widest font-mono py-3 rounded-sm transition-all duration-300 shadow-sm cursor-pointer flex items-center justify-center gap-1 active:scale-95"
+                      className="min-h-[48px] bg-gold-600 hover:bg-gold-700 text-white font-bold text-xs uppercase tracking-widest font-mono py-3 rounded-sm transition-all duration-300 shadow-sm cursor-pointer flex items-center justify-center gap-1 active:scale-95"
                     >
                       <span>{lang === 'en' ? 'Book Now' : 'Pesan'}</span>
                       <ArrowRight size={12} className="stroke-[2.5]" />
@@ -267,7 +267,7 @@ export default function TourCatalog({ onBookNow, onViewDetails, onCustomizeTour 
                 setSearchQuery('');
                 setSelectedCategory('all');
               }}
-              className="text-xs uppercase tracking-widest font-mono bg-gold-600 hover:bg-gold-700 text-white font-bold px-5 py-2.5 rounded-sm transition-all cursor-pointer"
+              className="min-h-[48px] inline-flex items-center justify-center text-xs uppercase tracking-widest font-mono bg-gold-600 hover:bg-gold-700 text-white font-bold px-5 py-2.5 rounded-sm transition-all cursor-pointer"
             >
               {lang === 'en' ? 'Reset Filters' : 'Reset Filter'}
             </button>
@@ -334,7 +334,7 @@ export default function TourCatalog({ onBookNow, onViewDetails, onCustomizeTour 
                 }
               }}
               id="btn-catalog-customize-tour"
-              className="bg-gold-600 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-[0.2em] font-bold px-7 py-4 rounded-sm transition-all shadow-sm flex items-center gap-2 flex-shrink-0 cursor-pointer active:scale-95"
+              className="min-h-[48px] bg-gold-600 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-[0.2em] font-bold px-7 py-4 rounded-sm transition-all shadow-sm flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer active:scale-95"
             >
               <span>{lang === 'en' ? 'Customize Tour Now' : 'Customize Paket Tour'}</span>
               <ArrowRight size={14} />

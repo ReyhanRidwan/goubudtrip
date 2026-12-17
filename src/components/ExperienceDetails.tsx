@@ -160,14 +160,14 @@ export default function ExperienceDetails({
                               onViewDetails(exp.id);
                             }
                           }}
-                          className="bg-white border border-stone-300 hover:border-gold-600 text-stone-800 hover:text-gold-700 font-mono text-[10px] uppercase tracking-widest px-3.5 py-3.5 rounded-sm transition-all cursor-pointer text-center"
+                          className="bg-white border border-stone-300 hover:border-gold-600 text-stone-800 hover:text-gold-700 font-mono text-[10px] uppercase tracking-widest min-h-[48px] inline-flex items-center justify-center px-3.5 py-3.5 rounded-sm transition-all cursor-pointer text-center"
                         >
                           {lang === 'en' ? 'Details' : 'Detail'}
                         </a>
                       )}
                       <button
                         onClick={() => onBookNow(exp.id)}
-                        className="bg-gold-600 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-widest font-bold px-5 py-3.5 rounded-sm transition-all shadow-sm cursor-pointer flex items-center gap-1.5 active:scale-95"
+                        className="bg-gold-600 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-widest font-bold min-h-[48px] px-5 py-3.5 rounded-sm transition-all shadow-sm cursor-pointer flex items-center justify-center gap-1.5 active:scale-95"
                       >
                         <span>{lang === 'en' ? 'Book Now' : 'Pesan'}</span>
                         <ArrowRight size={12} className="stroke-[2.5]" />
@@ -192,7 +192,7 @@ export default function ExperienceDetails({
               }
             }}
             id="btn-home-view-all-activities"
-            className="inline-flex items-center justify-center gap-2.5 bg-stone-900 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-[0.18em] font-bold px-8 py-4 rounded-sm transition-all shadow-sm active:scale-95 text-center"
+            className="min-h-[48px] inline-flex items-center justify-center gap-2.5 bg-stone-900 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-[0.18em] font-bold px-8 py-4 rounded-sm transition-all shadow-sm active:scale-95 text-center"
           >
             <span>{lang === 'en' ? 'View All Tour Packages' : 'Lihat Semua Paket Tour'}</span>
             <ArrowRight size={14} />

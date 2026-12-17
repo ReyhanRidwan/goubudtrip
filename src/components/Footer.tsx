@@ -107,14 +107,14 @@ export default function Footer({ onNavigate, onSelectExperience }: FooterProps) 
           <h2 className="font-serif text-base text-stone-900 tracking-wide font-semibold">
             {lang === 'en' ? 'Head Office & Desk' : 'Kantor Pusat & Kontak'}
           </h2>
-          <ul className="space-y-3 text-xs md:text-sm text-stone-700 font-normal">
+          <ul className="space-y-1.5 md:space-y-3 text-xs md:text-sm text-stone-700 font-normal">
             <li className="flex items-start space-x-2.5">
-              <MapPin size={14} className="text-gold-700 mt-0.5 flex-shrink-0" />
+              <MapPin size={14} className="text-gold-700 mt-3.5 md:mt-0.5 flex-shrink-0" />
               <a
                 href={BRAND.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-gold-700 transition-colors"
+                className="min-h-[48px] md:min-h-0 inline-flex items-center hover:text-gold-700 transition-colors"
                 title={lang === 'en' ? 'Open on Google Maps' : 'Buka di Google Maps'}
               >
                 {BRAND.address}
@@ -126,7 +126,7 @@ export default function Footer({ onNavigate, onSelectExperience }: FooterProps) 
                 href={`https://wa.me/${BRAND.whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-gold-700 transition-colors font-medium"
+                className="min-h-[48px] md:min-h-0 inline-flex items-center hover:text-gold-700 transition-colors font-medium"
               >
                 {BRAND.phoneDisplay}
               </a>
@@ -135,7 +135,7 @@ export default function Footer({ onNavigate, onSelectExperience }: FooterProps) 
               <Mail size={14} className="text-gold-700 flex-shrink-0" />
               <a
                 href={`mailto:${BRAND.email}`}
-                className="hover:text-gold-700 transition-colors font-medium"
+                className="min-h-[48px] md:min-h-0 inline-flex items-center hover:text-gold-700 transition-colors font-medium"
               >
                 {BRAND.email}
               </a>
@@ -218,15 +218,15 @@ export default function Footer({ onNavigate, onSelectExperience }: FooterProps) 
                     if (emailError) setEmailError('');
                   }}
                   id="newsletter-email-input"
-                  className="flex-grow bg-transparent px-3 py-3 text-xs text-stone-900 placeholder-stone-400 focus:outline-none font-sans"
+                  className="flex-grow min-w-0 min-h-[48px] bg-transparent px-3 py-3 text-xs text-stone-900 placeholder-stone-400 focus:outline-none font-sans"
                 />
                 <button
                   type="submit"
-                  className="bg-gold-600 hover:bg-gold-700 text-white px-4 py-3 cursor-pointer transition-colors"
+                  className="bg-gold-600 hover:bg-gold-700 text-white min-w-[48px] min-h-[48px] flex items-center justify-center px-4 cursor-pointer transition-colors"
                   aria-label={lang === 'en' ? 'Subscribe to newsletter' : 'Berlangganan buletin'}
                   id="btn-newsletter-subscribe"
                 >
-                  <Send size={12} />
+                  <Send size={14} />
                 </button>
               </form>
               {emailError && (
@@ -241,7 +241,7 @@ export default function Footer({ onNavigate, onSelectExperience }: FooterProps) 
       {/* SEO Internal Navigation Strip: Core Pages */}
       <nav
         aria-label={lang === 'en' ? 'Footer navigation' : 'Navigasi footer'}
-        className="max-w-7xl mx-auto px-6 md:px-12 pt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-mono uppercase tracking-wider text-stone-600"
+        className="max-w-7xl mx-auto px-6 md:px-12 pt-6 flex flex-wrap items-center gap-x-6 gap-y-1 text-[11px] font-mono uppercase tracking-wider text-stone-600"
       >
         {(
           [
@@ -263,7 +263,7 @@ export default function Footer({ onNavigate, onSelectExperience }: FooterProps) 
                 onNavigate(item.id);
               }
             }}
-            className="hover:text-gold-700 transition-colors"
+            className="min-h-[48px] md:min-h-0 inline-flex items-center hover:text-gold-700 transition-colors"
           >
             {lang === 'en' ? item.en : item.idLabel}
           </a>
@@ -278,7 +278,7 @@ export default function Footer({ onNavigate, onSelectExperience }: FooterProps) 
         <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-stone-600 font-semibold mb-2">
           {lang === 'en' ? 'Private Bali & Ubud Tour Packages:' : 'Semua Paket Tour Privat Bali & Ubud:'}
         </p>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-stone-700">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-700">
           {experiences.map((exp) => (
             <a
               key={exp.id}
@@ -289,7 +289,7 @@ export default function Footer({ onNavigate, onSelectExperience }: FooterProps) 
                   onSelectExperience(exp.id);
                 }
               }}
-              className="hover:text-gold-700 underline-offset-4 hover:underline transition-colors"
+              className="min-h-[48px] md:min-h-0 inline-flex items-center hover:text-gold-700 underline-offset-4 hover:underline transition-colors"
             >
               {exp.title}
             </a>
@@ -301,12 +301,15 @@ export default function Footer({ onNavigate, onSelectExperience }: FooterProps) 
       <div className="max-w-7xl mx-auto px-6 md:px-12 pt-5 flex flex-col md:flex-row items-center justify-between text-xs font-mono text-stone-600 gap-4">
         <span>© {new Date().getFullYear()} {BRAND.name}. {lang === 'en' ? 'All Rights Reserved.' : 'Hak Cipta Dilindungi.'}</span>
         
-        <div className="flex space-x-6">
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1">
           <span className="flex items-center space-x-1.5">
             <Globe size={12} />
             <span>Bali, Indonesia</span>
           </span>
-          <a href={`mailto:${BRAND.email}`} className="hover:text-gold-700 transition-colors">
+          <a
+            href={`mailto:${BRAND.email}`}
+            className="min-h-[48px] md:min-h-0 inline-flex items-center hover:text-gold-700 transition-colors"
+          >
             {BRAND.email}
           </a>
         </div>

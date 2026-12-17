@@ -13,7 +13,7 @@ function escapeHtml(value: string): string {
 
 function buildRouteHeadReplacement(
   seo: SEOHeadProps,
-  preloadImage?: { href: string; srcSet?: string; sizes?: string }
+  preloadImage?: { href: string; mobileHref?: string; srcSet?: string; sizes?: string }
 ): string {
   const robots = seo.noindex
     ? 'noindex, nofollow'
@@ -25,7 +25,14 @@ function buildRouteHeadReplacement(
 
   const lines: string[] = [];
 
-  if (preloadImage?.href) {
+  if (preloadImage?.mobileHref) {
+    lines.push(
+      `    <link rel="preload" as="image" fetchpriority="high" media="(max-width: 767px)" href="${escapeHtml(preloadImage.mobileHref)}" />`
+    );
+    lines.push(
+      `    <link rel="preload" as="image" fetchpriority="high" media="(min-width: 768px)" href="${escapeHtml(preloadImage.href)}" />`
+    );
+  } else if (preloadImage?.href) {
     const srcSetAttr = preloadImage.srcSet
       ? ` imagesrcset="${escapeHtml(preloadImage.srcSet)}"`
       : '';
@@ -74,7 +81,7 @@ function injectIntoTemplate(
   template: string,
   appHtml: string,
   seo: SEOHeadProps,
-  preloadImage?: { href: string; srcSet?: string; sizes?: string }
+  preloadImage?: { href: string; mobileHref?: string; srcSet?: string; sizes?: string }
 ): string {
   // Strip any head-level tags React 19 might emit inline inside the root stream
   const cleanedAppHtml = appHtml

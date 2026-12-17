@@ -44,16 +44,16 @@ export default function CookieNotice() {
 
         <div className="flex-1 min-w-0 space-y-2.5">
           <div className="flex items-start justify-between gap-2">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold-700 font-bold">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold-700 font-bold pt-1">
               {lang === 'en' ? 'Cookie Notice' : 'Pemberitahuan Cookie'}
             </p>
             <button
               type="button"
               onClick={() => handleDismiss('dismissed')}
               aria-label={lang === 'en' ? 'Dismiss cookie notice' : 'Tutup pemberitahuan cookie'}
-              className="text-stone-500 hover:text-stone-900 transition-colors p-0.5 cursor-pointer flex-shrink-0"
+              className="text-stone-500 hover:text-stone-900 transition-colors min-w-[48px] min-h-[48px] -mr-2 -mt-2 flex items-center justify-center cursor-pointer flex-shrink-0"
             >
-              <X size={14} />
+              <X size={16} />
             </button>
           </div>
 
@@ -68,7 +68,7 @@ export default function CookieNotice() {
               type="button"
               id="btn-cookie-accept"
               onClick={() => handleDismiss('accepted')}
-              className="bg-gold-600 hover:bg-gold-700 text-white font-mono text-[10px] uppercase tracking-[0.18em] font-bold px-4 py-2 rounded-sm transition-colors shadow-xs cursor-pointer active:scale-95"
+              className="bg-gold-600 hover:bg-gold-700 text-white font-mono text-[10px] uppercase tracking-[0.18em] font-bold px-5 min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-sm transition-colors shadow-xs cursor-pointer active:scale-95"
             >
               {lang === 'en' ? 'Accept' : 'Mengerti'}
             </button>

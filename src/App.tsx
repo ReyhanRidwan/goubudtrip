@@ -21,6 +21,7 @@ const ThankYouPage = lazy(() => import('./components/ThankYouPage'));
 const AboutSection = lazy(() => import('./components/AboutSection'));
 const WhyUsSection = lazy(() => import('./components/WhyUsSection'));
 const ContactSection = lazy(() => import('./components/ContactSection'));
+const NotFoundPage = lazy(() => import('./components/NotFoundPage'));
 
 import { BookingDetails, SubmittedBooking } from './types';
 import { EXPERIENCES, getHeroExperiences } from './data';
@@ -172,7 +173,7 @@ function AppContent({ initialPath }: AppProps) {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#FAF7F2] text-stone-900 font-sans selection:bg-gold-500/20 selection:text-stone-900">
+    <div className="relative min-h-screen overflow-x-hidden bg-[#FAF7F2] text-stone-900 font-sans selection:bg-gold-500/20 selection:text-stone-900">
       <SEOHead {...seoConfig} />
 
       {/* 1. Universal Luxury Navbar */}
@@ -302,6 +303,15 @@ function AppContent({ initialPath }: AppProps) {
             {activePage === 'contact' && (
               <div className="animate-fade-in">
                 <ContactSection />
+              </div>
+            )}
+
+            {activePage === 'not-found' && (
+              <div className="animate-fade-in">
+                <NotFoundPage
+                  onBackHome={() => navigateTo('home')}
+                  onBrowseTours={() => navigateTo('tours')}
+                />
               </div>
             )}
           </Suspense>

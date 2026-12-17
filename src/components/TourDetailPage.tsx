@@ -1190,13 +1190,13 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                     <div
                       role="group"
                       aria-labelledby="enquiry-guests-label"
-                      className="flex items-center justify-between bg-[#FAF7F2] border border-stone-300 rounded-md px-2 py-1.5"
+                      className="flex items-center justify-between bg-[#FAF7F2] border border-stone-300 rounded-md px-1 py-0.5"
                     >
                       <button
                         type="button"
                         aria-label={lang === 'en' ? 'Decrease guests' : 'Kurangi jumlah peserta'}
                         onClick={() => setGuests(Math.max(1, guests - 1))}
-                        className="w-8 h-8 flex items-center justify-center text-stone-700 hover:text-gold-700 font-bold cursor-pointer"
+                        className="min-w-[48px] min-h-[48px] flex items-center justify-center text-stone-700 hover:text-gold-700 font-bold cursor-pointer"
                       >
                         -
                       </button>
@@ -1207,7 +1207,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                         type="button"
                         aria-label={lang === 'en' ? 'Increase guests' : 'Tambah jumlah peserta'}
                         onClick={() => setGuests(Math.min(maxPeople, guests + 1))}
-                        className="w-8 h-8 flex items-center justify-center text-stone-700 hover:text-gold-700 font-bold cursor-pointer"
+                        className="min-w-[48px] min-h-[48px] flex items-center justify-center text-stone-700 hover:text-gold-700 font-bold cursor-pointer"
                       >
                         +
                       </button>
@@ -1278,7 +1278,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                   type="submit"
                   disabled={isSubmitting}
                   id="btn-submit-email-booking"
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-mono text-xs uppercase tracking-[0.18em] font-bold py-4 rounded-md transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                  className="w-full min-h-[48px] bg-emerald-600 hover:bg-emerald-700 text-white font-mono text-xs uppercase tracking-[0.18em] font-bold py-4 rounded-md transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer active:scale-95"
                 >
                   <MessageCircle size={15} />
                   <span>
@@ -1302,7 +1302,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                   <button
                     type="button"
                     onClick={() => onOpenFullModal(experience.id)}
-                    className="w-full bg-[#FAF7F2] border border-stone-300 hover:border-gold-600 text-stone-800 hover:text-gold-700 font-mono text-[10px] uppercase tracking-[0.18em] py-2.5 rounded-md transition-colors cursor-pointer"
+                    className="w-full min-h-[48px] flex items-center justify-center bg-[#FAF7F2] border border-stone-300 hover:border-gold-600 text-stone-800 hover:text-gold-700 font-mono text-[10px] uppercase tracking-[0.18em] py-2.5 rounded-md transition-colors cursor-pointer"
                   >
                     {lang === 'en'
                       ? 'Customize VIP Add-Ons & Guest Roster'
@@ -1318,7 +1318,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 text-emerald-700 hover:text-emerald-800 font-mono text-[11px] font-semibold py-1.5 transition-colors"
+                  className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 text-emerald-700 hover:text-emerald-800 font-mono text-[11px] font-semibold py-2 transition-colors"
                 >
                   <MessageCircle size={14} />
                   <span>
@@ -1355,7 +1355,7 @@ Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih!`;
                   onBackToTours();
                 }
               }}
-              className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider font-bold text-gold-700 hover:text-stone-900 transition-colors"
+              className="min-h-[48px] md:min-h-0 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider font-bold text-gold-700 hover:text-stone-900 transition-colors"
             >
               <span>{lang === 'en' ? 'View All 17 Packages' : 'Lihat Semua 17 Paket'}</span>
               <ArrowRight size={14} />

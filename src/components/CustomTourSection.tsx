@@ -1353,7 +1353,7 @@ Halo Tim ${BRAND.name}, saya ingin mengajukan paket tour custom di atas dan mena
               <button
                 type="submit"
                 id="btn-custom-tour-whatsapp"
-                className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-mono text-xs uppercase tracking-[0.18em] font-bold py-4 px-5 rounded-sm transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                className="w-full min-h-[48px] bg-emerald-600 hover:bg-emerald-700 text-white font-mono text-xs uppercase tracking-[0.18em] font-bold py-4 px-5 rounded-sm transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer active:scale-95"
               >
                 <MessageCircle size={16} />
                 <span>

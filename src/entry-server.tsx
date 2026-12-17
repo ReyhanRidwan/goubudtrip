@@ -17,6 +17,7 @@ export interface PrerenderRouteEntry {
   seo: SEOHeadProps;
   preloadImage?: {
     href: string;
+    mobileHref?: string;
     srcSet?: string;
     sizes?: string;
   };
@@ -44,9 +45,8 @@ function getPreloadForRoute(routePath: string): PrerenderRouteEntry['preloadImag
     const firstImg = heroFirst?.bgImage || heroFirst?.cardImage || EXPERIENCES[0]?.bgImage;
     if (firstImg) {
       return {
-        href: optimizeCloudinaryUrl(firstImg, 1280),
-        srcSet: getCloudinarySrcSet(firstImg, [640, 960, 1280]),
-        sizes: '100vw',
+        href: optimizeCloudinaryUrl(firstImg, 1280, 'auto', false),
+        mobileHref: optimizeCloudinaryUrl(firstImg, 800, 'auto', false),
       };
     }
   }

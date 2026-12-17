@@ -161,7 +161,7 @@ export default function DestinationGrid({ onLearnMoreAbout, onViewDetails }: Des
                     onLearnMoreAbout();
                   }
                 }}
-                className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full border border-gold-600/60 bg-transparent hover:bg-gold-600 text-stone-800 hover:text-white font-sans text-sm font-medium transition-all duration-300 cursor-pointer group"
+                className="min-h-[48px] inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full border border-gold-600/60 bg-transparent hover:bg-gold-600 text-stone-800 hover:text-white font-sans text-sm font-medium transition-all duration-300 cursor-pointer group"
               >
                 <span>{lang === 'en' ? 'Learn More About Us' : 'Pelajari Tentang Kami'}</span>
                 <ArrowRight

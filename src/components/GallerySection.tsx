@@ -163,7 +163,7 @@ export default function GallerySection({ onBookNow, onBrowseTours }: GallerySect
               type="button"
               aria-label={lang === 'en' ? 'Close gallery' : 'Tutup galeri'}
               onClick={() => setLightboxIndex(null)}
-              className="absolute top-6 right-6 text-stone-300 hover:text-gold-300 transition-colors p-2 z-50 cursor-pointer"
+              className="absolute top-6 right-6 text-stone-300 hover:text-gold-300 transition-colors min-w-[48px] min-h-[48px] flex items-center justify-center p-2 z-50 cursor-pointer"
             >
               <X size={24} />
             </button>
@@ -171,7 +171,7 @@ export default function GallerySection({ onBookNow, onBrowseTours }: GallerySect
             <button
               type="button"
               onClick={handlePrev}
-              className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 bg-stone-900/80 border border-white/20 hover:border-gold-400 text-white p-3 rounded-full transition-colors z-50 cursor-pointer"
+              className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 bg-stone-900/80 border border-white/20 hover:border-gold-400 text-white min-w-[48px] min-h-[48px] flex items-center justify-center p-3 rounded-full transition-colors z-50 cursor-pointer"
               aria-label="Previous photograph"
             >
               <ChevronLeft size={20} />
@@ -203,7 +203,7 @@ export default function GallerySection({ onBookNow, onBrowseTours }: GallerySect
 
             <button
               onClick={handleNext}
-              className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 bg-stone-900/80 border border-white/20 hover:border-gold-400 text-white p-3 rounded-full transition-colors z-50 cursor-pointer"
+              className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 bg-stone-900/80 border border-white/20 hover:border-gold-400 text-white min-w-[48px] min-h-[48px] flex items-center justify-center p-3 rounded-full transition-colors z-50 cursor-pointer"
               aria-label="Next photograph"
             >
               <ChevronRight size={20} />
@@ -242,7 +242,7 @@ export default function GallerySection({ onBookNow, onBrowseTours }: GallerySect
               target="_blank"
               rel="noopener noreferrer"
               id="gallery-btn-whatsapp"
-              className="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-mono text-xs uppercase tracking-widest font-bold px-6 py-4 rounded-sm transition-all shadow-sm cursor-pointer active:scale-95"
+              className="min-h-[48px] inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-mono text-xs uppercase tracking-widest font-bold px-6 py-4 rounded-sm transition-all shadow-sm cursor-pointer active:scale-95"
             >
               <MessageCircle size={15} />
               <span>{lang === 'en' ? 'Chat on WhatsApp' : 'Chat WhatsApp'}</span>
@@ -253,7 +253,7 @@ export default function GallerySection({ onBookNow, onBrowseTours }: GallerySect
                 type="button"
                 onClick={onBookNow}
                 id="gallery-btn-book"
-                className="inline-flex items-center justify-center gap-2 bg-gold-600 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-widest font-bold px-7 py-4 rounded-sm transition-all shadow-sm cursor-pointer active:scale-95"
+                className="min-h-[48px] inline-flex items-center justify-center gap-2 bg-gold-600 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-widest font-bold px-7 py-4 rounded-sm transition-all shadow-sm cursor-pointer active:scale-95"
               >
                 <span>{lang === 'en' ? 'Book Now' : 'Pesan Sekarang'}</span>
                 <ArrowRight size={14} />
@@ -268,7 +268,7 @@ export default function GallerySection({ onBookNow, onBrowseTours }: GallerySect
                   }
                 }}
                 id="gallery-btn-tours"
-                className="inline-flex items-center justify-center gap-2 bg-gold-600 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-widest font-bold px-7 py-4 rounded-sm transition-all shadow-sm cursor-pointer active:scale-95"
+                className="min-h-[48px] inline-flex items-center justify-center gap-2 bg-gold-600 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-widest font-bold px-7 py-4 rounded-sm transition-all shadow-sm cursor-pointer active:scale-95"
               >
                 <span>{lang === 'en' ? 'Browse Tour Packages' : 'Lihat Paket Tour'}</span>
                 <ArrowRight size={14} />

@@ -74,11 +74,11 @@ export default function Navbar({ activePage, setActivePage, onBookNow }: NavbarP
         id="main-header"
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           isScrolled
-            ? 'bg-[#FAF7F2]/95 backdrop-blur-md border-b border-stone-200 py-3.5 shadow-sm'
-            : 'bg-[#FAF7F2]/90 backdrop-blur-md border-b border-stone-200/70 py-3.5 lg:py-4'
+            ? 'bg-[#FAF7F2]/95 backdrop-blur-md border-b border-stone-200 py-2 lg:py-3.5 shadow-sm'
+            : 'bg-[#FAF7F2]/90 backdrop-blur-md border-b border-stone-200/70 py-2 lg:py-4'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 flex items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 md:px-12 flex items-center justify-between gap-2 sm:gap-3">
           
           {/* Brand Logo & Lockup */}
           <a
@@ -87,7 +87,7 @@ export default function Navbar({ activePage, setActivePage, onBookNow }: NavbarP
               e.preventDefault();
               handleNavClick('home');
             }}
-            className="flex items-center space-x-2.5 sm:space-x-3 select-none group text-left cursor-pointer min-w-0 flex-shrink"
+            className="flex items-center space-x-2 sm:space-x-3 select-none group text-left cursor-pointer min-w-0 min-h-[48px] flex-shrink"
             id="nav-logo"
           >
             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-sm overflow-hidden bg-white border border-gold-500/30 flex items-center justify-center p-0.5 shadow-sm group-hover:border-gold-600 transition-colors flex-shrink-0">
@@ -141,14 +141,14 @@ export default function Navbar({ activePage, setActivePage, onBookNow }: NavbarP
           {/* Desktop Right Controls: Language Switcher + Book Now */}
           <div className="hidden lg:flex items-center space-x-3 flex-shrink-0">
             <div
-              className="flex items-center bg-white border border-stone-200 rounded-sm p-0.5 font-mono text-[10px] shadow-xs"
+              className="flex items-center gap-2 bg-white border border-stone-200 rounded-sm p-0.5 font-mono text-[10px] shadow-xs"
               aria-label="Language switcher"
             >
               <button
                 type="button"
                 onClick={() => setLang('en')}
                 id="btn-lang-en"
-                className={`px-2.5 py-1.5 rounded-sm transition-colors cursor-pointer font-bold ${
+                className={`min-w-[48px] min-h-[48px] flex items-center justify-center rounded-sm transition-colors cursor-pointer font-bold ${
                   lang === 'en'
                     ? 'bg-gold-600 text-white'
                     : 'text-stone-600 hover:text-stone-900'
@@ -160,7 +160,7 @@ export default function Navbar({ activePage, setActivePage, onBookNow }: NavbarP
                 type="button"
                 onClick={() => setLang('id')}
                 id="btn-lang-id"
-                className={`px-2.5 py-1.5 rounded-sm transition-colors cursor-pointer font-bold ${
+                className={`min-w-[48px] min-h-[48px] flex items-center justify-center rounded-sm transition-colors cursor-pointer font-bold ${
                   lang === 'id'
                     ? 'bg-gold-600 text-white'
                     : 'text-stone-600 hover:text-stone-900'
@@ -173,20 +173,23 @@ export default function Navbar({ activePage, setActivePage, onBookNow }: NavbarP
             <button
               onClick={onBookNow}
               id="btn-nav-book"
-              className="bg-gold-600 hover:bg-gold-700 text-white font-mono text-[10px] uppercase tracking-[0.2em] font-bold px-5 py-2.5 transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer rounded-sm active:scale-95 whitespace-nowrap"
+              className="bg-gold-600 hover:bg-gold-700 text-white font-mono text-[10px] uppercase tracking-[0.2em] font-bold px-5 min-h-[48px] inline-flex items-center justify-center transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer rounded-sm active:scale-95 whitespace-nowrap"
             >
               {lang === 'en' ? 'Book Now' : 'Pesan Sekarang'}
             </button>
           </div>
 
           {/* Mobile Right Controls (Language Toggle + 3-Line Hamburger Menu) */}
-          <div className="flex lg:hidden items-center space-x-2.5 flex-shrink-0">
-            <div className="flex items-center bg-white border border-stone-200 rounded-sm p-0.5 font-mono text-[10px] shadow-xs">
+          <div className="flex lg:hidden items-center gap-2 flex-shrink-0">
+            <div
+              className="flex items-center gap-2 bg-white border border-stone-200 rounded-sm p-0.5 font-mono text-[10px] shadow-xs"
+              aria-label="Language switcher"
+            >
               <button
                 type="button"
                 onClick={() => setLang('en')}
-                className={`px-2 py-1 rounded-sm font-bold cursor-pointer ${
-                  lang === 'en' ? 'bg-gold-600 text-white' : 'text-stone-600'
+                className={`min-w-[48px] min-h-[48px] flex items-center justify-center rounded-sm font-bold cursor-pointer transition-colors ${
+                  lang === 'en' ? 'bg-gold-600 text-white' : 'text-stone-600 hover:text-stone-900'
                 }`}
               >
                 EN
@@ -194,8 +197,8 @@ export default function Navbar({ activePage, setActivePage, onBookNow }: NavbarP
               <button
                 type="button"
                 onClick={() => setLang('id')}
-                className={`px-2 py-1 rounded-sm font-bold cursor-pointer ${
-                  lang === 'id' ? 'bg-gold-600 text-white' : 'text-stone-600'
+                className={`min-w-[48px] min-h-[48px] flex items-center justify-center rounded-sm font-bold cursor-pointer transition-colors ${
+                  lang === 'id' ? 'bg-gold-600 text-white' : 'text-stone-600 hover:text-stone-900'
                 }`}
               >
                 ID
@@ -205,12 +208,12 @@ export default function Navbar({ activePage, setActivePage, onBookNow }: NavbarP
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="w-10 h-10 flex items-center justify-center rounded-sm border border-stone-300 bg-white text-stone-900 hover:border-gold-600 hover:text-gold-700 transition-colors focus:outline-none shadow-xs cursor-pointer"
+              className="w-12 h-12 min-w-[48px] min-h-[48px] flex items-center justify-center rounded-sm border border-stone-300 bg-white text-stone-900 hover:border-gold-600 hover:text-gold-700 transition-colors focus:outline-none shadow-xs cursor-pointer"
               aria-label={isMobileMenuOpen ? 'Close menu' : 'Open navigation menu'}
               aria-expanded={isMobileMenuOpen}
               id="btn-mobile-menu"
             >
-              {isMobileMenuOpen ? <X size={21} /> : <Menu size={21} />}
+              {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
@@ -222,7 +225,7 @@ export default function Navbar({ activePage, setActivePage, onBookNow }: NavbarP
           className="fixed inset-x-0 top-[64px] bottom-0 z-40 bg-[#FAF7F2] lg:hidden overflow-y-auto flex flex-col justify-between py-6 px-5 border-t border-stone-200 animate-fade-in shadow-2xl"
           id="mobile-nav-panel"
         >
-          <div className="space-y-2 max-w-md w-full mx-auto">
+          <div className="space-y-2.5 max-w-md w-full mx-auto">
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-stone-500 font-semibold px-2 pb-1">
               {lang === 'en' ? 'Page Navigation' : 'Navigasi Halaman'}
             </p>
@@ -237,7 +240,7 @@ export default function Navbar({ activePage, setActivePage, onBookNow }: NavbarP
                     e.preventDefault();
                     handleNavClick(item.id);
                   }}
-                  className={`w-full flex items-center justify-between px-4 py-3.5 rounded-md border transition-all cursor-pointer ${
+                  className={`w-full min-h-[48px] flex items-center justify-between px-4 py-3 rounded-md border transition-all cursor-pointer ${
                     active
                       ? 'bg-white border-gold-500 text-gold-700 shadow-xs'
                       : 'bg-white/70 border-stone-200 text-stone-800 hover:border-gold-400 hover:text-gold-700'
@@ -272,7 +275,7 @@ export default function Navbar({ activePage, setActivePage, onBookNow }: NavbarP
                 setIsMobileMenuOpen(false);
                 onBookNow();
               }}
-              className="w-full bg-gold-600 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-[0.2em] font-bold py-4 transition-all rounded-sm shadow-md cursor-pointer"
+              className="w-full min-h-[48px] flex items-center justify-center bg-gold-600 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-[0.2em] font-bold py-3.5 transition-all rounded-sm shadow-md cursor-pointer"
             >
               {lang === 'en' ? 'Book Now' : 'Pesan Sekarang'}
             </button>

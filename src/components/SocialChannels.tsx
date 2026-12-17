@@ -128,7 +128,7 @@ export default function SocialChannels({ variant = 'inline' }: SocialChannelsPro
               rel="noopener noreferrer"
               aria-label={`${ch.name} - ${ch.handle}`}
               title={`${ch.name} (${ch.handle})`}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border text-[11px] font-mono font-semibold transition-all shadow-xs ${ch.accentClass}`}
+              className={`min-h-[48px] md:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 md:py-1.5 rounded-sm border text-[11px] font-mono font-semibold transition-all shadow-xs ${ch.accentClass}`}
             >
               <Icon className="w-3.5 h-3.5" />
               <span>{ch.name}</span>
@@ -233,7 +233,7 @@ export default function SocialChannels({ variant = 'inline' }: SocialChannelsPro
               href={ch.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-md border text-xs font-sans font-semibold transition-all shadow-xs ${
+              className={`min-h-[48px] md:min-h-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-md border text-xs font-sans font-semibold transition-all shadow-xs ${
                 isTripAdvisor
                   ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
                   : 'bg-white hover:bg-[#FAF7F2] text-stone-800 border-stone-300 hover:border-gold-600'

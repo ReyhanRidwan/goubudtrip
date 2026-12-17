@@ -22,7 +22,8 @@ export type AppPage =
   | 'gallery'
   | 'whyus'
   | 'contact'
-  | 'thankyou';
+  | 'thankyou'
+  | 'not-found';
 
 export function slugifyTitle(title: string): string {
   return title
@@ -31,7 +32,7 @@ export function slugifyTitle(title: string): string {
     .replace(/^-|-$/g, '');
 }
 
-export const PAGE_PATHS: Record<Exclude<AppPage, 'tour-detail'>, string> = {
+export const PAGE_PATHS: Record<Exclude<AppPage, 'tour-detail' | 'not-found'>, string> = {
   home: '/',
   tours: '/paket-tour',
   'custom-tour': '/custom-tour',
@@ -48,6 +49,9 @@ export function getExperienceSlug(experienceId: string): string {
 }
 
 export function getPathForRoute(page: AppPage, experienceId?: string): string {
+  if (page === 'not-found') {
+    return typeof window !== 'undefined' ? window.location.pathname : '/404';
+  }
   if (page === 'tour-detail' && experienceId) {
     return `/${getExperienceSlug(experienceId)}`;
   }
@@ -112,7 +116,7 @@ export function parsePathname(pathname: string): { page: AppPage; experienceId?:
     }
   }
 
-  return { page: 'home' };
+  return { page: 'not-found' };
 }
 
 function buildFaqSchema(): Record<string, unknown> {
@@ -480,6 +484,19 @@ export function getPageSeoConfig(
       description:
         'Your private GoUbudTrip Bali Ubud tour booking summary and WhatsApp confirmation.',
       canonicalUrl: `${SITE_URL}/terima-kasih`,
+      ogImage: defaultSocialImage,
+      noindex: true,
+    },
+    'not-found': {
+      title:
+        lang === 'en'
+          ? 'Page Not Found (404) — GoUbudTrip'
+          : 'Halaman Tidak Ditemukan (404) — GoUbudTrip',
+      description:
+        lang === 'en'
+          ? 'The requested page could not be found. Return to GoUbudTrip or browse our private Bali and Ubud tour packages.'
+          : 'Halaman yang Anda cari tidak ditemukan. Silakan kembali ke GoUbudTrip atau lihat pilihan paket tour privat Bali dan Ubud.',
+      canonicalUrl: `${SITE_URL}/`,
       ogImage: defaultSocialImage,
       noindex: true,
     },

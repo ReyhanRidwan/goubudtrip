@@ -67,7 +67,7 @@ export default function CustomTourTeaser({ onCustomizeTour }: CustomTourTeaserPr
                 }
               }}
               id="btn-home-custom-tour-teaser"
-              className="inline-flex items-center justify-center gap-2.5 bg-gold-600 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-[0.18em] font-bold px-7 py-4 rounded-sm transition-all shadow-sm active:scale-95 text-center"
+              className="min-h-[48px] inline-flex items-center justify-center gap-2.5 bg-gold-600 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-[0.18em] font-bold px-7 py-4 rounded-sm transition-all shadow-sm active:scale-95 text-center"
             >
               <span>
                 {lang === 'en'
