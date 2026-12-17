@@ -4,7 +4,8 @@ const UPLOAD_MARKER = '/image/upload/';
 export function optimizeCloudinaryUrl(
   url: string,
   width?: number,
-  quality: 'auto:good' | 'auto:eco' | 'auto' = 'auto:good'
+  quality: 'auto:good' | 'auto:eco' | 'auto' = 'auto:good',
+  includeCropLimit = true
 ): string {
   if (!url || !url.includes(CLOUDINARY_HOST) || !url.includes(UPLOAD_MARKER)) {
     return url;
@@ -21,7 +22,10 @@ export function optimizeCloudinaryUrl(
 
   const transforms = ['f_auto', `q_${quality}`];
   if (width && width > 0) {
-    transforms.push(`w_${width}`, 'c_limit');
+    transforms.push(`w_${width}`);
+    if (includeCropLimit) {
+      transforms.push('c_limit');
+    }
   }
 
   return `${prefix}${UPLOAD_MARKER}${transforms.join(',')}/${rest}`;

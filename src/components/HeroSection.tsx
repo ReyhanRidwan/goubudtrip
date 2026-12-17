@@ -26,10 +26,12 @@ export default function HeroSection({
   const currentExp = experiences[safeIndex] || experiences[0];
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const heroBgImgRef = useRef<HTMLImageElement>(null);
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [containerWidth, setContainerWidth] = useState(0);
+  const [firstSlideLoaded, setFirstSlideLoaded] = useState(false);
   const startXRef = useRef(0);
   const hasDraggedRef = useRef(false);
 
@@ -99,6 +101,17 @@ export default function HeroSection({
     checkMobile();
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  useEffect(() => {
+    if (heroBgImgRef.current?.complete) {
+      setFirstSlideLoaded(true);
+      return;
+    }
+    const fallbackTimer = window.setTimeout(() => {
+      setFirstSlideLoaded(true);
+    }, 1500);
+    return () => window.clearTimeout(fallbackTimer);
   }, []);
 
   useEffect(() => {
@@ -216,17 +229,30 @@ export default function HeroSection({
       {/* Background Image (Single stable high-priority LCP image, zero render delay) */}
       <div className="absolute inset-0 z-0">
         <div key={currentExp.id} className="absolute inset-0">
-          <img
-            src={optimizeCloudinaryUrl(currentExp.bgImage, 1280)}
-            srcSet={getCloudinarySrcSet(currentExp.bgImage, [640, 960, 1280])}
-            sizes="100vw"
-            alt={getImageAltText(currentExp.bgImage, `${currentExp.title} — ${currentExp.tagline}`, lang)}
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            className="absolute inset-0 w-full h-full object-cover"
-            referrerPolicy="no-referrer"
-          />
+          <picture className="block absolute inset-0 w-full h-full">
+            <source
+              media="(max-width: 767px)"
+              srcSet={optimizeCloudinaryUrl(currentExp.bgImage, 800, 'auto', false)}
+            />
+            <img
+              ref={safeIndex === 0 ? heroBgImgRef : undefined}
+              src={optimizeCloudinaryUrl(currentExp.bgImage, 1280, 'auto', false)}
+              srcSet={`${optimizeCloudinaryUrl(currentExp.bgImage, 800, 'auto', false)} 800w, ${optimizeCloudinaryUrl(currentExp.bgImage, 1280, 'auto', false)} 1280w`}
+              sizes="(max-width: 767px) 800px, 100vw"
+              alt={getImageAltText(currentExp.bgImage, `${currentExp.title} — ${currentExp.tagline}`, lang)}
+              loading="eager"
+              fetchPriority={safeIndex === 0 ? 'high' : 'auto'}
+              decoding="async"
+              onLoad={() => {
+                if (safeIndex === 0) setFirstSlideLoaded(true);
+              }}
+              onError={() => {
+                if (safeIndex === 0) setFirstSlideLoaded(true);
+              }}
+              className="absolute inset-0 w-full h-full object-cover"
+              referrerPolicy="no-referrer"
+            />
+          </picture>
           {/* Subtle dark tint so the background photo stays clear and vivid without white haze */}
           <div className="absolute inset-0 bg-stone-950/35" />
           <div className="absolute inset-0 bg-gradient-to-r from-stone-950/55 via-stone-950/20 to-transparent" />
@@ -353,23 +379,25 @@ export default function HeroSection({
                         setActiveIndex(index);
                       }}
                       id={`hero-card-${exp.id}`}
-                      className={`relative flex-shrink-0 w-36 md:w-48 h-[210px] md:h-[270px] rounded-sm overflow-hidden text-left transition-all duration-500 transform select-none cursor-pointer group ${
+                      className={`relative flex-shrink-0 w-36 md:w-48 h-[210px] md:h-[270px] rounded-sm overflow-hidden bg-stone-900 text-left transition-all duration-500 transform select-none cursor-pointer group ${
                         isActive
                           ? 'ring-2 ring-gold-600 scale-102 -translate-y-2 z-20 shadow-xl shadow-stone-900/25'
                           : 'opacity-80 hover:opacity-100 hover:-translate-y-1 z-10 scale-95 shadow-md shadow-stone-900/15'
                       }`}
                     >
-                      <img
-                        src={optimizeCloudinaryUrl(exp.cardImage, 240, 'auto:eco')}
-                        srcSet={getCloudinarySrcSet(exp.cardImage, [180, 240, 320], 'auto:eco')}
-                        sizes="(max-width: 768px) 144px, 192px"
-                        alt={getImageAltText(exp.cardImage, `${exp.title} — ${exp.tagline}`, lang)}
-                        loading={index === 0 ? 'eager' : 'lazy'}
-                        fetchPriority={index === 0 ? 'high' : undefined}
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                      />
+                      {(index === 0 || firstSlideLoaded || isActive) && (
+                        <img
+                          src={optimizeCloudinaryUrl(exp.cardImage, 240, 'auto:eco')}
+                          srcSet={getCloudinarySrcSet(exp.cardImage, [180, 240, 320], 'auto:eco')}
+                          sizes="(max-width: 768px) 144px, 192px"
+                          alt={getImageAltText(exp.cardImage, `${exp.title} — ${exp.tagline}`, lang)}
+                          loading={index === 0 ? 'eager' : 'lazy'}
+                          fetchPriority={index === 0 ? 'high' : 'low'}
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        />
+                      )}
 
                       <span className="block absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/25 to-transparent" />
                       <span className="block absolute inset-0 bg-gold-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
