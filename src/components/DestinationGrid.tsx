@@ -186,8 +186,15 @@ export default function DestinationGrid({ onLearnMoreAbout, onViewDetails }: Des
                 <img
                   src={optimizeCloudinaryUrl(
                     'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795319999/cb17c282-88a1-4826-b332-ba39c86b1a92.png',
-                    440
+                    200,
+                    'auto:eco'
                   )}
+                  srcSet={getCloudinarySrcSet(
+                    'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795319999/cb17c282-88a1-4826-b332-ba39c86b1a92.png',
+                    [160, 200, 240],
+                    'auto:eco'
+                  )}
+                  sizes="150px"
                   alt="TripAdvisor - Go Ubud Trip"
                   loading="lazy"
                   decoding="async"
@@ -266,8 +273,8 @@ export default function DestinationGrid({ onLearnMoreAbout, onViewDetails }: Des
               className={`${dest.cols} ${dest.rows} ${dest.heightClass} group relative block rounded-xl overflow-hidden shadow-lg shadow-stone-900/10 border border-stone-200 hover:border-gold-500/60 transition-all cursor-pointer`}
             >
               <img
-                src={optimizeCloudinaryUrl(dest.image, dest.cols.includes('2') ? 960 : 640)}
-                srcSet={getCloudinarySrcSet(dest.image, [480, 768, 1024])}
+                src={optimizeCloudinaryUrl(dest.image, dest.cols.includes('2') ? 800 : 540, 'auto:eco')}
+                srcSet={getCloudinarySrcSet(dest.image, [480, 768, 1024], 'auto:eco')}
                 sizes={dest.cols.includes('2') ? '(max-width: 1024px) 100vw, 66vw' : '(max-width: 1024px) 100vw, 33vw'}
                 alt={getImageAltText(dest.image, lang === 'en' ? dest.title : dest.titleId, lang)}
                 loading="lazy"

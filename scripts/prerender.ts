@@ -109,11 +109,36 @@ function injectIntoTemplate(
   return html;
 }
 
+async function inlineLocalStylesheets(html: string, distDir: string): Promise<string> {
+  const linkRegex = /<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi;
+  const matches = [...html.matchAll(linkRegex)];
+  let result = html;
+
+  for (const match of matches) {
+    const tag = match[0];
+    const hrefMatch = tag.match(/href=["'](\/assets\/[^"']+\.css)["']/i);
+    if (!hrefMatch) continue;
+
+    const relPath = hrefMatch[1].replace(/^\/+/, '');
+    const cssPath = path.join(distDir, relPath);
+    try {
+      const cssContent = await fs.readFile(cssPath, 'utf8');
+      const safeCss = cssContent.replace(/<\/style>/gi, '<\\/style>');
+      result = result.replace(tag, `<style data-inlined-href="${escapeHtml(hrefMatch[1])}">${safeCss}</style>`);
+    } catch {
+      // Keep external <link> if asset file cannot be read
+    }
+  }
+
+  return result;
+}
+
 async function main() {
   const rootDir = process.cwd();
   const distDir = path.resolve(rootDir, 'dist');
   const templatePath = path.join(distDir, 'index.html');
-  const template = await fs.readFile(templatePath, 'utf8');
+  const rawTemplate = await fs.readFile(templatePath, 'utf8');
+  const template = await inlineLocalStylesheets(rawTemplate, distDir);
 
   const vite = await createServer({
     root: rootDir,

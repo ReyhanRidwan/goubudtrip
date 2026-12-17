@@ -232,13 +232,13 @@ export default function HeroSection({
           <picture className="block absolute inset-0 w-full h-full">
             <source
               media="(max-width: 767px)"
-              srcSet={optimizeCloudinaryUrl(currentExp.bgImage, 800, 'auto', false)}
+              srcSet={optimizeCloudinaryUrl(currentExp.bgImage, 480, 'auto:eco', false)}
             />
             <img
               ref={safeIndex === 0 ? heroBgImgRef : undefined}
               src={optimizeCloudinaryUrl(currentExp.bgImage, 1280, 'auto', false)}
-              srcSet={`${optimizeCloudinaryUrl(currentExp.bgImage, 800, 'auto', false)} 800w, ${optimizeCloudinaryUrl(currentExp.bgImage, 1280, 'auto', false)} 1280w`}
-              sizes="(max-width: 767px) 800px, 100vw"
+              srcSet={`${optimizeCloudinaryUrl(currentExp.bgImage, 480, 'auto:eco', false)} 480w, ${optimizeCloudinaryUrl(currentExp.bgImage, 1280, 'auto', false)} 1280w`}
+              sizes="(max-width: 767px) 480px, 100vw"
               alt={getImageAltText(currentExp.bgImage, `${currentExp.title} — ${currentExp.tagline}`, lang)}
               loading="eager"
               fetchPriority={safeIndex === 0 ? 'high' : 'auto'}
@@ -387,12 +387,12 @@ export default function HeroSection({
                     >
                       {(index === 0 || firstSlideLoaded || isActive) && (
                         <img
-                          src={optimizeCloudinaryUrl(exp.cardImage, 240, 'auto:eco')}
-                          srcSet={getCloudinarySrcSet(exp.cardImage, [180, 240, 320], 'auto:eco')}
+                          src={optimizeCloudinaryUrl(exp.cardImage, 200, 'auto:eco')}
+                          srcSet={getCloudinarySrcSet(exp.cardImage, [160, 200, 240], 'auto:eco')}
                           sizes="(max-width: 768px) 144px, 192px"
                           alt={getImageAltText(exp.cardImage, `${exp.title} — ${exp.tagline}`, lang)}
                           loading={index === 0 ? 'eager' : 'lazy'}
-                          fetchPriority={index === 0 ? 'high' : 'low'}
+                          fetchPriority={index === 0 ? 'auto' : 'low'}
                           decoding="async"
                           referrerPolicy="no-referrer"
                           className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
