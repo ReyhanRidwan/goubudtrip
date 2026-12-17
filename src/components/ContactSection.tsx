@@ -401,7 +401,9 @@ export default function ContactSection() {
                   <button
                     type="button"
                     onClick={() => toggleFaq(index)}
-                    className="w-full flex items-center justify-between p-6 focus:outline-none text-left cursor-pointer"
+                    aria-expanded={isOpen}
+                    aria-controls={`contact-faq-panel-${index}`}
+                    className="w-full min-h-[48px] flex items-center justify-between p-6 focus:outline-none text-left cursor-pointer"
                     id={`contact-faq-btn-${index}`}
                   >
                     <span className="flex items-start space-x-4 pr-4">
@@ -415,13 +417,21 @@ export default function ContactSection() {
                     </span>
                   </button>
 
-                  {isOpen && (
-                    <div className="px-6 pb-6 pl-[38px] pt-3 border-t border-stone-100 animate-fade-in">
-                      <p className="font-sans text-xs md:text-sm text-stone-600 leading-relaxed font-normal">
-                        {faq.answer}
-                      </p>
+                  <div
+                    id={`contact-faq-panel-${index}`}
+                    aria-hidden={!isOpen}
+                    className={`grid transition-all duration-300 ease-out ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="px-6 pb-6 pl-[38px] pt-3 border-t border-stone-100">
+                        <p className="font-sans text-xs md:text-sm text-stone-600 leading-relaxed font-normal">
+                          {faq.answer}
+                        </p>
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}

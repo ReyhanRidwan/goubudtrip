@@ -40,9 +40,11 @@ export default function FaqSection() {
                 className="bg-white border border-stone-200 hover:border-gold-500/40 rounded-sm overflow-hidden transition-all duration-300 shadow-sm"
               >
                 <button
+                  type="button"
                   onClick={() => toggleAccordion(index)}
-                  className="w-full flex items-center justify-between p-6 focus:outline-none text-left cursor-pointer select-none"
+                  className="w-full min-h-[48px] flex items-center justify-between p-6 focus:outline-none text-left cursor-pointer select-none"
                   aria-expanded={isOpen}
+                  aria-controls={`faq-panel-${index}`}
                   id={`faq-btn-${index}`}
                 >
                   <span className="flex items-start space-x-4 pr-4">
@@ -56,13 +58,21 @@ export default function FaqSection() {
                   </span>
                 </button>
 
-                {isOpen && (
-                  <div className="px-6 pb-6 pl-[38px] pt-3 border-t border-stone-100 animate-fade-in">
-                    <p className="font-sans text-xs md:text-sm text-stone-600 leading-relaxed font-normal">
-                      {faq.answer}
-                    </p>
+                <div
+                  id={`faq-panel-${index}`}
+                  aria-hidden={!isOpen}
+                  className={`grid transition-all duration-300 ease-out ${
+                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="px-6 pb-6 pl-[38px] pt-3 border-t border-stone-100">
+                      <p className="font-sans text-xs md:text-sm text-stone-600 leading-relaxed font-normal">
+                        {faq.answer}
+                      </p>
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}
