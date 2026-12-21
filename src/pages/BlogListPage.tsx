@@ -88,7 +88,7 @@ export default function BlogListPage({ onBackHome, onSelectArticle }: BlogListPa
                       src={optimizeCloudinaryUrl(article.image, 640, 'auto:eco')}
                       srcSet={getCloudinarySrcSet(article.image, [400, 640, 800], 'auto:eco')}
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      alt={getImageAltText(article.image, title, lang)}
+                      alt={article.imageAlt || getImageAltText(article.image, title, lang)}
                       loading="lazy"
                       decoding="async"
                       referrerPolicy="no-referrer"

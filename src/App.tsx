@@ -353,6 +353,7 @@ function AppContent({ initialPath }: AppProps) {
                   onBackToBlog={() => navigateTo('blog')}
                   onSelectTour={handleViewDetails}
                   onSelectArticle={(slug) => navigateTo('blog-detail', slug)}
+                  onNavigatePage={(page) => navigateTo(page)}
                 />
               </div>
             )}

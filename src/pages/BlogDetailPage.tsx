@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Calendar, Clock, Compass, User } from 'lucide-re
 import { getBlogArticleBySlug, BLOG_ARTICLES } from '../data/articles';
 import { getExperiences, formatPrice } from '../data';
 import { useLanguage } from '../i18n';
-import { getPathForRoute } from '../routes';
+import { AppPage, getPathForRoute } from '../routes';
 import { getCloudinarySrcSet, getImageAltText, optimizeCloudinaryUrl } from '../utils/image';
 
 interface BlogDetailPageProps {
@@ -12,6 +12,7 @@ interface BlogDetailPageProps {
   onBackToBlog: () => void;
   onSelectTour: (experienceId: string) => void;
   onSelectArticle: (slug: string) => void;
+  onNavigatePage?: (page: AppPage) => void;
 }
 
 export default function BlogDetailPage({
@@ -20,6 +21,7 @@ export default function BlogDetailPage({
   onBackToBlog,
   onSelectTour,
   onSelectArticle,
+  onNavigatePage,
 }: BlogDetailPageProps) {
   const { lang } = useLanguage();
   const article = getBlogArticleBySlug(articleSlug) || BLOG_ARTICLES[0];
@@ -33,6 +35,51 @@ export default function BlogDetailPage({
   const readTime = lang === 'en' ? article.readTime : article.readTimeId;
   const sections = lang === 'en' ? article.content : article.contentId;
   const otherArticles = BLOG_ARTICLES.filter((item) => item.slug !== article.slug);
+
+  const renderInlineLinks = (text: string) => {
+    const linkPattern = /\[([^\]]+)\]\((\/[^)]*)\)/g;
+    const parts: React.ReactNode[] = [];
+    let lastIndex = 0;
+    let match: RegExpExecArray | null;
+
+    while ((match = linkPattern.exec(text)) !== null) {
+      if (match.index > lastIndex) {
+        parts.push(text.slice(lastIndex, match.index));
+      }
+      const label = match[1];
+      const href = match[2];
+      parts.push(
+        <a
+          key={`${href}-${match.index}`}
+          href={href}
+          onClick={(e) => {
+            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+              if (href === '/') {
+                e.preventDefault();
+                onBackHome();
+              } else if (href === '/custom-tour' && onNavigatePage) {
+                e.preventDefault();
+                onNavigatePage('custom-tour');
+              } else if (href === '/paket-tour' && onNavigatePage) {
+                e.preventDefault();
+                onNavigatePage('tours');
+              }
+            }
+          }}
+          className="text-gold-700 hover:text-gold-800 underline decoration-gold-600/75 decoration-2 underline-offset-4 font-semibold transition-colors"
+        >
+          {label}
+        </a>
+      );
+      lastIndex = linkPattern.lastIndex;
+    }
+
+    if (lastIndex < text.length) {
+      parts.push(text.slice(lastIndex));
+    }
+
+    return parts.length > 0 ? parts : text;
+  };
 
   return (
     <article
@@ -116,7 +163,7 @@ export default function BlogDetailPage({
             src={optimizeCloudinaryUrl(article.image, 1024, 'auto:good')}
             srcSet={getCloudinarySrcSet(article.image, [480, 768, 1024], 'auto:good')}
             sizes="(max-width: 768px) 100vw, 896px"
-            alt={getImageAltText(article.image, title, lang)}
+            alt={article.imageAlt || getImageAltText(article.image, title, lang)}
             loading="eager"
             fetchPriority="high"
             decoding="async"
@@ -129,14 +176,83 @@ export default function BlogDetailPage({
         <div className="space-y-8 pt-2">
           {sections.map((section, idx) => (
             <section key={idx} className="space-y-3.5">
-              <h2 className="font-serif text-2xl sm:text-3xl text-stone-900 font-medium tracking-wide leading-snug">
-                {section.heading}
-              </h2>
-              <div className="space-y-4 font-sans text-sm sm:text-base text-stone-700 leading-relaxed">
-                {section.paragraphs.map((paragraph, pIdx) => (
-                  <p key={pIdx}>{paragraph}</p>
-                ))}
-              </div>
+              {section.heading && (
+                <h2 className="font-serif text-2xl sm:text-3xl text-stone-900 font-medium tracking-wide leading-snug">
+                  {section.heading}
+                </h2>
+              )}
+              {section.blocks && section.blocks.length > 0 ? (
+                <div className="space-y-4 font-sans text-sm sm:text-base text-stone-700 leading-relaxed">
+                  {section.blocks.map((block, bIdx) => {
+                    if (block.type === 'h3') {
+                      return (
+                        <h3
+                          key={bIdx}
+                          className="font-serif text-xl sm:text-2xl text-stone-900 font-medium tracking-wide pt-2"
+                        >
+                          {block.text}
+                        </h3>
+                      );
+                    }
+                    if (block.type === 'ul') {
+                      return (
+                        <ul key={bIdx} className="list-disc pl-6 space-y-2">
+                          {block.items.map((item, iIdx) => (
+                            <li key={iIdx}>
+                              {item.label && (
+                                <strong className="font-semibold text-stone-900">
+                                  {item.label}{' '}
+                                </strong>
+                              )}
+                              {renderInlineLinks(item.text)}
+                            </li>
+                          ))}
+                        </ul>
+                      );
+                    }
+                    if (block.type === 'image') {
+                      const isWide = block.maxWidth === 450;
+                      return (
+                        <figure
+                          key={bIdx}
+                          className={`my-6 mx-auto w-full ${isWide ? 'max-w-[450px]' : 'max-w-[400px]'}`}
+                        >
+                          <img
+                            src={optimizeCloudinaryUrl(block.src, isWide ? 900 : 800, 'auto:good')}
+                            srcSet={getCloudinarySrcSet(
+                              block.src,
+                              isWide ? [450, 720, 900] : [400, 640, 800],
+                              'auto:good'
+                            )}
+                            sizes={
+                              isWide
+                                ? '(max-width: 498px) 100vw, 450px'
+                                : '(max-width: 448px) 100vw, 400px'
+                            }
+                            alt={block.alt}
+                            loading="lazy"
+                            decoding="async"
+                            referrerPolicy="no-referrer"
+                            className="w-full h-auto block rounded-xl border border-stone-200 shadow-md bg-stone-100"
+                          />
+                          {block.caption && (
+                            <figcaption className="mt-2.5 text-center font-sans text-xs text-stone-600 italic leading-relaxed">
+                              {block.caption}
+                            </figcaption>
+                          )}
+                        </figure>
+                      );
+                    }
+                    return <p key={bIdx}>{renderInlineLinks(block.text)}</p>;
+                  })}
+                </div>
+              ) : (
+                <div className="space-y-4 font-sans text-sm sm:text-base text-stone-700 leading-relaxed">
+                  {section.paragraphs.map((paragraph, pIdx) => (
+                    <p key={pIdx}>{renderInlineLinks(paragraph)}</p>
+                  ))}
+                </div>
+              )}
             </section>
           ))}
         </div>

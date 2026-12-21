@@ -1,6 +1,13 @@
+export type ArticleContentBlock =
+  | { type: 'p'; text: string }
+  | { type: 'h3'; text: string }
+  | { type: 'ul'; items: Array<{ label?: string; text: string }> }
+  | { type: 'image'; src: string; alt: string; caption?: string; maxWidth?: number };
+
 export interface ArticleContentSection {
-  heading: string;
+  heading?: string;
   paragraphs: string[];
+  blocks?: ArticleContentBlock[];
 }
 
 export interface BlogArticle {
@@ -8,6 +15,7 @@ export interface BlogArticle {
   slug: string;
   title: string;
   titleId: string;
+  seoTitle?: string;
   metaDescription: string;
   metaDescriptionId: string;
   category: string;
@@ -18,6 +26,7 @@ export interface BlogArticle {
   readTime: string;
   readTimeId: string;
   image: string;
+  imageAlt?: string;
   excerpt: string;
   excerptId: string;
   content: ArticleContentSection[];
@@ -238,6 +247,856 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         paragraphs: [
           'Agar bisa menikmati beberapa air terjun tanpa terasa terburu-buru, mulailah penjemputan sekitar pukul 08.00 pagi. Mengunjungi Tibumana dan Kanto Lampo terlebih dahulu membantu Anda menghindari antrean foto siang hari sebelum melanjutkan rute ke Terasering Tegalalang, Sacred Monkey Forest, atau Pasar Seni Ubud.',
           'Siapkan pakaian cepat kering, handuk kecil, kantong ponsel tahan air, serta sandal gunung atau alas kaki bertali yang tidak licin. Dengan mobil AC privat yang menunggu di area parkir tiap lokasi, Anda selalu bisa meninggalkan baju ganti dan barang berharga dengan aman di dalam kendaraan.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ubud-travel-tips-for-first-timers',
+    slug: 'ubud-travel-tips-for-first-timers',
+    title: 'Ubud Travel Tips for First Timers, From Local Drivers',
+    titleId: 'Ubud Travel Tips for First Timers, From Local Drivers',
+    seoTitle: 'Ubud Travel Tips for First Timers: Timing, Rain & Temples',
+    metaDescription:
+      'Ubud travel tips for first timers from local drivers: when to reach Tegallalang and Tirta Empul, rainy season advice, and temple dress rules.',
+    metaDescriptionId:
+      'Ubud travel tips for first timers from local drivers: when to reach Tegallalang and Tirta Empul, rainy season advice, and temple dress rules.',
+    category: 'Local Travel Tips',
+    categoryId: 'Local Travel Tips',
+    datePublished: '2026-12-21',
+    dateModified: '2026-12-21',
+    author: 'GoUbudTrip Local Team',
+    readTime: '4 min read',
+    readTimeId: '4 min read',
+    image:
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795274286/tirta-empul-holy-water-temple-melukat-purification-bali.png',
+    excerpt:
+      'The short version: reach Tegallalang Rice Terrace and Tirta Empul around 8 or 9 a.m., and no later than 9:30. In the rainy season, consider skipping Kintamani, and for temple visits, plan on wearing a sarong.',
+    excerptId:
+      'The short version: reach Tegallalang Rice Terrace and Tirta Empul around 8 or 9 a.m., and no later than 9:30. In the rainy season, consider skipping Kintamani, and for temple visits, plan on wearing a sarong.',
+    relatedTourSlug: 'ubud-palace-tirta-empul-jungle-swing',
+    relatedTourId: 'ubud-iconic-tirta-empul-swing',
+    content: [
+      {
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'The short version: reach Tegallalang Rice Terrace and Tirta Empul around 8 or 9 a.m., and no later than 9:30. In the rainy season, consider skipping Kintamani, and for temple visits, plan on wearing a sarong.',
+          },
+          {
+            type: 'p',
+            text: 'From our daily experience guiding travelers around Ubud, these small details can change how your whole day feels. Here is what we tell our own guests.',
+          },
+        ],
+      },
+      {
+        heading: 'Best Time to Visit Tegallalang Rice Terrace and Tirta Empul',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'For both of these popular spots, morning is the most comfortable time to arrive. Aim for 8 or 9 a.m., or 9:30 at the latest.',
+          },
+          {
+            type: 'ul',
+            items: [
+              { label: 'Fewer people:', text: "It's not too crowded yet." },
+              {
+                label: 'A more natural feel:',
+                text: 'With a quieter atmosphere, the scenery feels more like itself.',
+              },
+              {
+                label: 'An easier cleansing ritual:',
+                text: "If you'd like to take part at Tirta Empul, this window is more comfortable for it.",
+              },
+            ],
+          },
+          { type: 'h3', text: 'Planning your morning' },
+          {
+            type: 'p',
+            text: 'If these two places are on your list, build the start of your day around them. A [private Ubud custom day trip](/custom-tour) lets you set your pickup so you can arrive in that morning window.',
+          },
+        ],
+      },
+      {
+        heading: 'Visiting Ubud in Rainy Season',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: "If it's the rainy season, we usually suggest avoiding the Kintamani area. Kintamani is known for its volcano and lake views, but rain often brings heavy fog up there.",
+          },
+          {
+            type: 'ul',
+            items: [
+              {
+                label: 'The view may disappear:',
+                text: 'Fog can hide both the volcano and the lake.',
+              },
+              {
+                label: 'Your time matters:',
+                text: 'You could make the trip up and not see the scenery you came for.',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'If Kintamani is high on your wish list, talk to your driver about the weather before you set off.',
+          },
+        ],
+      },
+      {
+        heading: 'Tirta Empul Dress Code and Temple Etiquette',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'image',
+            src: 'https://res.cloudinary.com/di6ziqvtp/image/upload/v1797848171/balinese-temple-sarong-dress-code-ubud-driver.png',
+            alt: 'Local Ubud driver with guests wearing traditional Balinese sarongs at a sacred temple gate',
+            caption: 'Wearing traditional Balinese sarongs before entering a sacred temple in Ubud.',
+          },
+          {
+            type: 'p',
+            text: "Temples around Ubud are sacred places, so there are a few customs to respect before you go in. The good news is that they're simple.",
+          },
+          { type: 'h3', text: 'What to wear' },
+          {
+            type: 'ul',
+            items: [
+              {
+                label: 'Wear a sarong:',
+                text: 'Balinese temple attire is required, and the sarong is the key piece.',
+              },
+              {
+                label: 'Think of it as a sign of respect:',
+                text: "You're stepping into a place of worship, not just a sightseeing stop.",
+              },
+            ],
+          },
+          { type: 'h3', text: 'A note for women' },
+          {
+            type: 'p',
+            text: "In keeping with Balinese temple custom, women who are menstruating are asked not to enter temples. If you're planning a visit to Tirta Empul, including the cleansing ritual, it helps to keep this in mind when choosing your date.",
+          },
+          {
+            type: 'p',
+            text: "You're welcome to mention it to your driver privately, so your route can be adjusted without any fuss.",
+          },
+        ],
+      },
+      {
+        heading: 'Plan Your Ubud Day Tour With a Local Driver',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: "You don't need to memorize every detail. Our local drivers can remind you about timing, weather, and temple customs along the way.",
+          },
+          {
+            type: 'p',
+            text: "When you're ready, [book an Ubud day tour with GoUbudTrip](/) and let us help you plan a relaxed, respectful day.",
+          },
+        ],
+      },
+    ],
+    contentId: [
+      {
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'The short version: reach Tegallalang Rice Terrace and Tirta Empul around 8 or 9 a.m., and no later than 9:30. In the rainy season, consider skipping Kintamani, and for temple visits, plan on wearing a sarong.',
+          },
+          {
+            type: 'p',
+            text: 'From our daily experience guiding travelers around Ubud, these small details can change how your whole day feels. Here is what we tell our own guests.',
+          },
+        ],
+      },
+      {
+        heading: 'Best Time to Visit Tegallalang Rice Terrace and Tirta Empul',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'For both of these popular spots, morning is the most comfortable time to arrive. Aim for 8 or 9 a.m., or 9:30 at the latest.',
+          },
+          {
+            type: 'ul',
+            items: [
+              { label: 'Fewer people:', text: "It's not too crowded yet." },
+              {
+                label: 'A more natural feel:',
+                text: 'With a quieter atmosphere, the scenery feels more like itself.',
+              },
+              {
+                label: 'An easier cleansing ritual:',
+                text: "If you'd like to take part at Tirta Empul, this window is more comfortable for it.",
+              },
+            ],
+          },
+          { type: 'h3', text: 'Planning your morning' },
+          {
+            type: 'p',
+            text: 'If these two places are on your list, build the start of your day around them. A [private Ubud custom day trip](/custom-tour) lets you set your pickup so you can arrive in that morning window.',
+          },
+        ],
+      },
+      {
+        heading: 'Visiting Ubud in Rainy Season',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: "If it's the rainy season, we usually suggest avoiding the Kintamani area. Kintamani is known for its volcano and lake views, but rain often brings heavy fog up there.",
+          },
+          {
+            type: 'ul',
+            items: [
+              {
+                label: 'The view may disappear:',
+                text: 'Fog can hide both the volcano and the lake.',
+              },
+              {
+                label: 'Your time matters:',
+                text: 'You could make the trip up and not see the scenery you came for.',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'If Kintamani is high on your wish list, talk to your driver about the weather before you set off.',
+          },
+        ],
+      },
+      {
+        heading: 'Tirta Empul Dress Code and Temple Etiquette',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'image',
+            src: 'https://res.cloudinary.com/di6ziqvtp/image/upload/v1797848171/balinese-temple-sarong-dress-code-ubud-driver.png',
+            alt: 'Local Ubud driver with guests wearing traditional Balinese sarongs at a sacred temple gate',
+            caption: 'Wearing traditional Balinese sarongs before entering a sacred temple in Ubud.',
+          },
+          {
+            type: 'p',
+            text: "Temples around Ubud are sacred places, so there are a few customs to respect before you go in. The good news is that they're simple.",
+          },
+          { type: 'h3', text: 'What to wear' },
+          {
+            type: 'ul',
+            items: [
+              {
+                label: 'Wear a sarong:',
+                text: 'Balinese temple attire is required, and the sarong is the key piece.',
+              },
+              {
+                label: 'Think of it as a sign of respect:',
+                text: "You're stepping into a place of worship, not just a sightseeing stop.",
+              },
+            ],
+          },
+          { type: 'h3', text: 'A note for women' },
+          {
+            type: 'p',
+            text: "In keeping with Balinese temple custom, women who are menstruating are asked not to enter temples. If you're planning a visit to Tirta Empul, including the cleansing ritual, it helps to keep this in mind when choosing your date.",
+          },
+          {
+            type: 'p',
+            text: "You're welcome to mention it to your driver privately, so your route can be adjusted without any fuss.",
+          },
+        ],
+      },
+      {
+        heading: 'Plan Your Ubud Day Tour With a Local Driver',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: "You don't need to memorize every detail. Our local drivers can remind you about timing, weather, and temple customs along the way.",
+          },
+          {
+            type: 'p',
+            text: "When you're ready, [book an Ubud day tour with GoUbudTrip](/) and let us help you plan a relaxed, respectful day.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ubud-day-tour-best-start-time-route',
+    slug: 'ubud-day-tour-best-start-time-route',
+    title: 'Ubud Day Tour: When to Leave and Which Route Works Best',
+    titleId: 'Ubud Day Tour: When to Leave and Which Route Works Best',
+    seoTitle: 'Ubud Day Tour: Best Start Time & Route Guide',
+    metaDescription:
+      "Planning an Ubud day tour? See the best pickup time from South Bali and how our stop order changes if you're staying in Ubud. Tips from local drivers.",
+    metaDescriptionId:
+      "Planning an Ubud day tour? See the best pickup time from South Bali and how our stop order changes if you're staying in Ubud. Tips from local drivers.",
+    category: 'Local Travel Tips',
+    categoryId: 'Local Travel Tips',
+    datePublished: '2026-12-21',
+    dateModified: '2026-12-21',
+    author: 'GoUbudTrip Local Team',
+    readTime: '4 min read',
+    readTimeId: '4 min read',
+    image:
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1797848798/ubud-day-tour-tegallalang-rice-terrace-local-driver.png',
+    imageAlt:
+      'Local Ubud driver with guests at Tegalalang Rice Terrace during an Ubud day tour',
+    excerpt:
+      'Staying in Kuta, Legian, Seminyak or Canggu? Plan your pickup for 7:00 or 8:00 AM, so you can avoid the traffic jams and enjoy a more comfortable drive.',
+    excerptId:
+      'Staying in Kuta, Legian, Seminyak or Canggu? Plan your pickup for 7:00 or 8:00 AM, so you can avoid the traffic jams and enjoy a more comfortable drive.',
+    relatedTourSlug: 'half-day-bali-tour',
+    relatedTourId: 'half-day-bali-temple-waterfall-terraces',
+    content: [
+      {
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Staying in Kuta, Legian, Seminyak or Canggu? Plan your pickup for 7:00 or 8:00 AM, so you can avoid the traffic jams and enjoy a more comfortable drive.',
+          },
+          {
+            type: 'p',
+            text: "The best route then depends on where you wake up. From South Bali, we usually finish at a rice terrace, but if you're already staying in Ubud, we usually start there.",
+          },
+        ],
+      },
+      {
+        heading: 'Best Time to Visit Ubud on a Day Trip: Start Early',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: "Based on our daily experience driving guests around Ubud, 7:00 or 8:00 AM is the ideal time to set off from the south. It's a simple choice that can make the whole ride feel much easier.",
+          },
+          {
+            type: 'p',
+            text: 'So enjoy your coffee, but try not to leave the hotel too late. Your Ubud tour will begin on a far more relaxed note.',
+          },
+        ],
+      },
+      {
+        heading: 'Ubud Tour Route from South Bali',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: "If we're picking you up in Kuta, Legian, Seminyak, Canggu or a nearby southern area, we usually begin with one of the cultural or nature stops. The rice terrace comes last.",
+          },
+          { type: 'h3', text: 'Suggested order of stops' },
+          {
+            type: 'ul',
+            items: [
+              { text: 'Pickup from your hotel in South Bali at 7:00 or 8:00 AM' },
+              {
+                text: 'First visit: a scenic waterfall near Ubud, a village temple or a traditional Balinese house',
+              },
+              { text: 'Last stop: a rice terrace' },
+              { text: 'Drive back to your hotel in South Bali' },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'This gives your day a clear flow. You head out early, start exploring, and save the green rice terrace views for the final visit before the drive back.',
+          },
+        ],
+      },
+      {
+        heading: "Ubud Itinerary If You're Staying in Ubud",
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Staying in Ubud changes the plan. In this case, we usually take guests to Tegalalang Rice Terrace first.',
+          },
+          { type: 'h3', text: 'Suggested order of stops' },
+          {
+            type: 'ul',
+            items: [
+              { text: 'First stop: Tegalalang Rice Terrace' },
+              { text: 'Next: a temple or a coffee plantation' },
+              { text: 'Last stop: a waterfall, if it fits your plan' },
+              { text: 'Drive back to your accommodation in Ubud' },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Think of this as a practical starting point rather than a strict schedule. It shows how we normally arrange the day when your hotel is already in the Ubud area.',
+          },
+        ],
+      },
+      {
+        heading: 'How to Choose Between These Ubud Tours',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Start with one question: where are you sleeping the night before? Your answer shapes which [Ubud day tour](/) route makes the most sense.',
+          },
+          {
+            type: 'ul',
+            items: [
+              {
+                label: 'Staying in South Bali:',
+                text: 'leave at 7:00 or 8:00 AM and finish at a rice terrace.',
+              },
+              {
+                label: 'Staying in Ubud:',
+                text: 'begin at Tegalalang Rice Terrace, then continue to a temple or coffee plantation, with a waterfall as a possible final stop.',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: "When you contact a driver, share your hotel area and the places you'd most like to see. That makes it much easier to talk through your day.",
+          },
+        ],
+      },
+      {
+        heading: 'Plan Your Ubud Day Tour with GoUbudTrip',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: "Whether you're coming up from the coast or already enjoying a few nights in Ubud, we'd be happy to help you work out a comfortable route. Tell us where you're staying and what you're curious to see.",
+          },
+          {
+            type: 'p',
+            text: "Whenever you're ready, you're welcome to explore [private Ubud tours with GoUbudTrip](/). No rush, just start with your hotel area and your wish list.",
+          },
+        ],
+      },
+    ],
+    contentId: [
+      {
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Staying in Kuta, Legian, Seminyak or Canggu? Plan your pickup for 7:00 or 8:00 AM, so you can avoid the traffic jams and enjoy a more comfortable drive.',
+          },
+          {
+            type: 'p',
+            text: "The best route then depends on where you wake up. From South Bali, we usually finish at a rice terrace, but if you're already staying in Ubud, we usually start there.",
+          },
+        ],
+      },
+      {
+        heading: 'Best Time to Visit Ubud on a Day Trip: Start Early',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: "Based on our daily experience driving guests around Ubud, 7:00 or 8:00 AM is the ideal time to set off from the south. It's a simple choice that can make the whole ride feel much easier.",
+          },
+          {
+            type: 'p',
+            text: 'So enjoy your coffee, but try not to leave the hotel too late. Your Ubud tour will begin on a far more relaxed note.',
+          },
+        ],
+      },
+      {
+        heading: 'Ubud Tour Route from South Bali',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: "If we're picking you up in Kuta, Legian, Seminyak, Canggu or a nearby southern area, we usually begin with one of the cultural or nature stops. The rice terrace comes last.",
+          },
+          { type: 'h3', text: 'Suggested order of stops' },
+          {
+            type: 'ul',
+            items: [
+              { text: 'Pickup from your hotel in South Bali at 7:00 or 8:00 AM' },
+              {
+                text: 'First visit: a scenic waterfall near Ubud, a village temple or a traditional Balinese house',
+              },
+              { text: 'Last stop: a rice terrace' },
+              { text: 'Drive back to your hotel in South Bali' },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'This gives your day a clear flow. You head out early, start exploring, and save the green rice terrace views for the final visit before the drive back.',
+          },
+        ],
+      },
+      {
+        heading: "Ubud Itinerary If You're Staying in Ubud",
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Staying in Ubud changes the plan. In this case, we usually take guests to Tegalalang Rice Terrace first.',
+          },
+          { type: 'h3', text: 'Suggested order of stops' },
+          {
+            type: 'ul',
+            items: [
+              { text: 'First stop: Tegalalang Rice Terrace' },
+              { text: 'Next: a temple or a coffee plantation' },
+              { text: 'Last stop: a waterfall, if it fits your plan' },
+              { text: 'Drive back to your accommodation in Ubud' },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Think of this as a practical starting point rather than a strict schedule. It shows how we normally arrange the day when your hotel is already in the Ubud area.',
+          },
+        ],
+      },
+      {
+        heading: 'How to Choose Between These Ubud Tours',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Start with one question: where are you sleeping the night before? Your answer shapes which [Ubud day tour](/) route makes the most sense.',
+          },
+          {
+            type: 'ul',
+            items: [
+              {
+                label: 'Staying in South Bali:',
+                text: 'leave at 7:00 or 8:00 AM and finish at a rice terrace.',
+              },
+              {
+                label: 'Staying in Ubud:',
+                text: 'begin at Tegalalang Rice Terrace, then continue to a temple or coffee plantation, with a waterfall as a possible final stop.',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: "When you contact a driver, share your hotel area and the places you'd most like to see. That makes it much easier to talk through your day.",
+          },
+        ],
+      },
+      {
+        heading: 'Plan Your Ubud Day Tour with GoUbudTrip',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: "Whether you're coming up from the coast or already enjoying a few nights in Ubud, we'd be happy to help you work out a comfortable route. Tell us where you're staying and what you're curious to see.",
+          },
+          {
+            type: 'p',
+            text: "Whenever you're ready, you're welcome to explore [private Ubud tours with GoUbudTrip](/). No rush, just start with your hotel area and your wish list.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'private-ubud-custom-day-trip-families-small-groups',
+    slug: 'private-ubud-custom-day-trip-families-small-groups',
+    title: 'Private Ubud Custom Day Trip for Families and Small Groups',
+    titleId: 'Private Ubud Custom Day Trip for Families and Small Groups',
+    seoTitle: 'Private Ubud Custom Day Trip for Families & Small Groups',
+    metaDescription:
+      'Plan a private Ubud day trip your way: flexible route, early starts to beat traffic, and easy options for kids and grandparents. Ask GoUbudTrip.',
+    metaDescriptionId:
+      'Plan a private Ubud day trip your way: flexible route, early starts to beat traffic, and easy options for kids and grandparents. Ask GoUbudTrip.',
+    category: 'Local Travel Tips',
+    categoryId: 'Local Travel Tips',
+    datePublished: '2026-12-21',
+    dateModified: '2026-12-21',
+    author: 'GoUbudTrip Local Team',
+    readTime: '5 min read',
+    readTimeId: '5 min read',
+    image:
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1795162357/tegalalang-rice-terraces-aerial-view-ubud.png',
+    imageAlt:
+      'Aerial panoramic view of iconic Tegalalang Rice Terraces and Subak irrigation valleys in Ubud',
+    excerpt:
+      'Yes, you can spend a full day in Ubud at your own pace, on a route built around your family or group. We usually combine Balinese tradition, culture and scenery, then adjust the plan to suit you.',
+    excerptId:
+      'Yes, you can spend a full day in Ubud at your own pace, on a route built around your family or group. We usually combine Balinese tradition, culture and scenery, then adjust the plan to suit you.',
+    relatedTourSlug: 'half-day-bali-tour',
+    relatedTourId: 'half-day-bali-temple-waterfall-terraces',
+    content: [
+      {
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Yes, you can spend a full day in Ubud at your own pace, on a route built around your family or group. We usually combine Balinese tradition, culture and scenery, then adjust the plan to suit you.',
+          },
+          {
+            type: 'p',
+            text: "Starting around 7 AM helps you avoid traffic, and we can swap out stair-heavy stops if you're travelling with young children or older relatives.",
+          },
+        ],
+      },
+      {
+        heading: 'Custom Ubud Tour: The Route We Usually Suggest',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'From our experience, these highlights give first-time visitors a memorable picture of Ubud. Think of them as a starting point, not a fixed schedule.',
+          },
+          {
+            type: 'ul',
+            items: [
+              { text: 'A Balinese family home' },
+              { text: 'An archaeological site' },
+              { text: 'Central Ubud' },
+              { text: 'Rice terraces' },
+              { text: 'A waterfall' },
+            ],
+          },
+          { type: 'h3', text: 'Step inside a Balinese home' },
+          {
+            type: 'p',
+            text: "We like to take guests to a local family's house. You'll see traditional Balinese architecture and learn how the layout of the compound is tied to ideas about energy.",
+          },
+          { type: 'h3', text: 'History, town life and scenery' },
+          {
+            type: 'p',
+            text: 'An archaeological site adds some history to the day, and a look at central Ubud gives you a feel for the town itself. The rice terraces and a waterfall bring in the scenery many travellers come here for.',
+          },
+          {
+            type: 'image',
+            src: 'https://res.cloudinary.com/di6ziqvtp/image/upload/v1797851267/private-ubud-custom-day-trip-small-group-balinese-culture.png',
+            alt: 'Local Ubud driver with a small group of travelers wearing traditional sarongs at a Balinese cultural site during a private custom day trip',
+            caption:
+              'Exploring Balinese culture and sacred sites at a relaxed pace with a small group.',
+            maxWidth: 450,
+          },
+        ],
+      },
+      {
+        heading: 'A Flexible Ubud Itinerary That Works Around You',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: "Have a place in mind, or something you'd rather skip? Tell us, and we can rework the route.",
+          },
+          { type: 'h3', text: 'What time should you start?' },
+          {
+            type: 'p',
+            text: "Traffic is the most common problem on the road, so we recommend leaving early, at around 7 AM. If your family isn't made of early risers, a later pick-up can be arranged too.",
+          },
+          { type: 'h3', text: 'What about pushy vendors?' },
+          {
+            type: 'p',
+            text: 'Some sellers can be persistent. We give our guests advice on how to handle them beforehand, and our team can step in and help.',
+          },
+        ],
+      },
+      {
+        heading: 'Private Ubud Tour for Family: Kids and Grandparents',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: "With young children or older travellers, we don't like to take chances. We adjust the day so nobody has to struggle to keep up.",
+          },
+          { type: 'h3', text: 'Skip the long staircases' },
+          {
+            type: 'p',
+            text: 'Reaching some waterfalls can mean walking as many as 300 steps. Instead, we can take you somewhere you can enjoy the waterfall view from above.',
+          },
+          { type: 'h3', text: 'Gentler stops to consider' },
+          {
+            type: 'ul',
+            items: [
+              {
+                label: 'A little culture:',
+                text: 'a historic sacred site, so you still get a sense of local tradition.',
+              },
+              {
+                label: 'Animals around Ubud:',
+                text: 'an elephant park or another wildlife attraction.',
+              },
+              {
+                label: 'Butterfly park:',
+                text: 'another option we often mention for families.',
+              },
+            ],
+          },
+          { type: 'h3', text: 'Comfort and safety in the car' },
+          {
+            type: 'p',
+            text: 'Our cars are air-conditioned and have seat belts. Let us know the ages in your group and any mobility concerns before the trip, so we can plan with them in mind.',
+          },
+        ],
+      },
+      {
+        heading: 'Quick Tips Before You Go',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              { text: 'Start around 7 AM if you can.' },
+              { text: 'Tell us if anyone finds stairs difficult.' },
+              { text: 'Share your must-sees so we can build the route around them.' },
+              { text: 'Ask us how to deal with street vendors.' },
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Plan Your Ubud Day With GoUbudTrip',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: "Tell us who's coming, what you'd love to see and when you'd like to be picked up. We'll help you shape a day that suits your group on a [private Ubud custom day trip](/custom-tour).",
+          },
+          {
+            type: 'p',
+            text: "When you're ready, send us a message through GoUbudTrip to talk through your [custom trip](/custom-tour). Questions are welcome, even if you're still deciding.",
+          },
+        ],
+      },
+    ],
+    contentId: [
+      {
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Yes, you can spend a full day in Ubud at your own pace, on a route built around your family or group. We usually combine Balinese tradition, culture and scenery, then adjust the plan to suit you.',
+          },
+          {
+            type: 'p',
+            text: "Starting around 7 AM helps you avoid traffic, and we can swap out stair-heavy stops if you're travelling with young children or older relatives.",
+          },
+        ],
+      },
+      {
+        heading: 'Custom Ubud Tour: The Route We Usually Suggest',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'From our experience, these highlights give first-time visitors a memorable picture of Ubud. Think of them as a starting point, not a fixed schedule.',
+          },
+          {
+            type: 'ul',
+            items: [
+              { text: 'A Balinese family home' },
+              { text: 'An archaeological site' },
+              { text: 'Central Ubud' },
+              { text: 'Rice terraces' },
+              { text: 'A waterfall' },
+            ],
+          },
+          { type: 'h3', text: 'Step inside a Balinese home' },
+          {
+            type: 'p',
+            text: "We like to take guests to a local family's house. You'll see traditional Balinese architecture and learn how the layout of the compound is tied to ideas about energy.",
+          },
+          { type: 'h3', text: 'History, town life and scenery' },
+          {
+            type: 'p',
+            text: 'An archaeological site adds some history to the day, and a look at central Ubud gives you a feel for the town itself. The rice terraces and a waterfall bring in the scenery many travellers come here for.',
+          },
+          {
+            type: 'image',
+            src: 'https://res.cloudinary.com/di6ziqvtp/image/upload/v1797851267/private-ubud-custom-day-trip-small-group-balinese-culture.png',
+            alt: 'Local Ubud driver with a small group of travelers wearing traditional sarongs at a Balinese cultural site during a private custom day trip',
+            caption:
+              'Exploring Balinese culture and sacred sites at a relaxed pace with a small group.',
+            maxWidth: 450,
+          },
+        ],
+      },
+      {
+        heading: 'A Flexible Ubud Itinerary That Works Around You',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: "Have a place in mind, or something you'd rather skip? Tell us, and we can rework the route.",
+          },
+          { type: 'h3', text: 'What time should you start?' },
+          {
+            type: 'p',
+            text: "Traffic is the most common problem on the road, so we recommend leaving early, at around 7 AM. If your family isn't made of early risers, a later pick-up can be arranged too.",
+          },
+          { type: 'h3', text: 'What about pushy vendors?' },
+          {
+            type: 'p',
+            text: 'Some sellers can be persistent. We give our guests advice on how to handle them beforehand, and our team can step in and help.',
+          },
+        ],
+      },
+      {
+        heading: 'Private Ubud Tour for Family: Kids and Grandparents',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: "With young children or older travellers, we don't like to take chances. We adjust the day so nobody has to struggle to keep up.",
+          },
+          { type: 'h3', text: 'Skip the long staircases' },
+          {
+            type: 'p',
+            text: 'Reaching some waterfalls can mean walking as many as 300 steps. Instead, we can take you somewhere you can enjoy the waterfall view from above.',
+          },
+          { type: 'h3', text: 'Gentler stops to consider' },
+          {
+            type: 'ul',
+            items: [
+              {
+                label: 'A little culture:',
+                text: 'a historic sacred site, so you still get a sense of local tradition.',
+              },
+              {
+                label: 'Animals around Ubud:',
+                text: 'an elephant park or another wildlife attraction.',
+              },
+              {
+                label: 'Butterfly park:',
+                text: 'another option we often mention for families.',
+              },
+            ],
+          },
+          { type: 'h3', text: 'Comfort and safety in the car' },
+          {
+            type: 'p',
+            text: 'Our cars are air-conditioned and have seat belts. Let us know the ages in your group and any mobility concerns before the trip, so we can plan with them in mind.',
+          },
+        ],
+      },
+      {
+        heading: 'Quick Tips Before You Go',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              { text: 'Start around 7 AM if you can.' },
+              { text: 'Tell us if anyone finds stairs difficult.' },
+              { text: 'Share your must-sees so we can build the route around them.' },
+              { text: 'Ask us how to deal with street vendors.' },
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Plan Your Ubud Day With GoUbudTrip',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: "Tell us who's coming, what you'd love to see and when you'd like to be picked up. We'll help you shape a day that suits your group on a [private Ubud custom day trip](/custom-tour).",
+          },
+          {
+            type: 'p',
+            text: "When you're ready, send us a message through GoUbudTrip to talk through your [custom trip](/custom-tour). Questions are welcome, even if you're still deciding.",
+          },
         ],
       },
     ],

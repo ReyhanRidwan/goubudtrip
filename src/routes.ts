@@ -356,7 +356,7 @@ export function getPageSeoConfig(
     if (article) {
       const canonicalUrl = `${SITE_URL}/blog/${article.slug}`;
       return {
-        title: lang === 'en' ? article.title : article.titleId,
+        title: lang === 'en' ? (article.seoTitle || article.title) : (article.seoTitle && article.titleId === article.title ? article.seoTitle : article.titleId),
         description: lang === 'en' ? article.metaDescription : article.metaDescriptionId,
         canonicalUrl,
         ogImage: optimizeCloudinaryUrl(article.image, 1200),
