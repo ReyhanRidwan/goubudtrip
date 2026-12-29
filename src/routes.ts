@@ -361,6 +361,7 @@ export function getPageSeoConfig(
         canonicalUrl,
         ogImage: optimizeCloudinaryUrl(article.image, 1200),
         ogType: 'article',
+        author: article.author,
         schemas: [
           buildBlogPostingSchema(article, canonicalUrl, lang),
           buildBreadcrumbSchema([

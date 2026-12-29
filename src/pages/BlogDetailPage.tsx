@@ -63,6 +63,9 @@ export default function BlogDetailPage({
               } else if (href === '/paket-tour' && onNavigatePage) {
                 e.preventDefault();
                 onNavigatePage('tours');
+              } else if (href === '/half-day-bali-tour') {
+                e.preventDefault();
+                onSelectTour('half-day-bali-temple-waterfall-terraces');
               }
             }
           }}
@@ -168,7 +171,9 @@ export default function BlogDetailPage({
             fetchPriority="high"
             decoding="async"
             referrerPolicy="no-referrer"
-            className="w-full h-[240px] sm:h-[360px] md:h-[420px] object-cover"
+            className={`w-full h-[240px] sm:h-[360px] md:h-[420px] object-cover ${
+              article.imagePosition === 'lower' ? 'object-[center_72%]' : 'object-center'
+            }`}
           />
         </figure>
 

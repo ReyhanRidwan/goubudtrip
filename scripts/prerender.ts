@@ -46,6 +46,9 @@ function buildRouteHeadReplacement(
 
   lines.push(`    <title>${escapeHtml(seo.title)}</title>`);
   lines.push(`    <meta name="description" content="${escapeHtml(seo.description)}" />`);
+  if (seo.author) {
+    lines.push(`    <meta name="author" content="${escapeHtml(seo.author)}" />`);
+  }
   lines.push(`    <meta name="robots" content="${escapeHtml(robots)}" />`);
   if (!seo.noindex) {
     lines.push(`    <link rel="canonical" href="${escapeHtml(seo.canonicalUrl)}" />`);
@@ -86,7 +89,7 @@ function injectIntoTemplate(
   // Strip any head-level tags React 19 might emit inline inside the root stream
   const cleanedAppHtml = appHtml
     .replace(/<title>[\s\S]*?<\/title>/gi, '')
-    .replace(/<meta\s+[^>]*(?:name|property)=["'](?:description|robots|og:[^"']+|twitter:[^"']+)["'][^>]*\/?>/gi, '')
+    .replace(/<meta\s+[^>]*(?:name|property)=["'](?:description|author|robots|og:[^"']+|twitter:[^"']+)["'][^>]*\/?>/gi, '')
     .replace(/<link\s+[^>]*rel=["']canonical["'][^>]*\/?>/gi, '')
     .replace(/<script\s+type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, '');
 

@@ -27,6 +27,7 @@ export interface BlogArticle {
   readTimeId: string;
   image: string;
   imageAlt?: string;
+  imagePosition?: 'center' | 'lower';
   excerpt: string;
   excerptId: string;
   content: ArticleContentSection[];
@@ -1096,6 +1097,291 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           {
             type: 'p',
             text: "When you're ready, send us a message through GoUbudTrip to talk through your [custom trip](/custom-tour). Questions are welcome, even if you're still deciding.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'how-to-choose-half-day-tour-vs-custom-tour-ubud',
+    slug: 'how-to-choose-half-day-tour-vs-custom-tour-ubud',
+    title: "Half Day Tour vs. Custom Tour in Ubud: A Local Driver's Guide",
+    titleId: 'Half Day Tour vs Custom Tour Ubud: Panduan Driver Lokal',
+    seoTitle: "Half Day Tour vs Custom Tour Ubud: Local Driver's Guide",
+    metaDescription:
+      'Not sure whether to book an Ubud half day tour or a custom tour? Compare duration, inclusions, pickup times, and route flexibility from local Bali drivers.',
+    metaDescriptionId:
+      'Bingung pilih half day tour atau custom tour di Ubud? Bandingkan durasi, fasilitas, jam jemput, dan fleksibilitas rute langsung dari driver lokal Bali.',
+    category: 'Local Travel Tips',
+    categoryId: 'Tips Wisata Lokal',
+    datePublished: '2026-12-29',
+    dateModified: '2026-12-29',
+    author: 'GoUbudTrip Local Team',
+    readTime: '5 min read',
+    readTimeId: '5 menit baca',
+    image:
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1798545921/380eb88f-10a9-46c8-96d2-864b902f40d7.png',
+    imageAlt:
+      'Pak Ketut, a local Balinese tour guide from GoUbudTrip, guiding travelers during a private Ubud tour',
+    imagePosition: 'lower',
+    excerpt:
+      'Every week, guests ask us the same practical question before landing in Bali: should I book a fixed Half Day Tour or build a Custom Tour? Here is an honest breakdown from the local team driving these routes every day.',
+    excerptId:
+      'Setiap minggu banyak tamu menanyakan hal yang sama sebelum tiba di Bali: lebih cocok ambil Half Day Tour atau menyusun Custom Tour sendiri? Berikut perbandingan jujur dari tim driver lokal kami.',
+    relatedTourSlug: 'half-day-bali-tour',
+    relatedTourId: 'half-day-bali-temple-waterfall-terraces',
+    content: [
+      {
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: "Every week, guests ask us the same practical question before landing in Bali: should I book a fixed half day tour or build a full private itinerary around my own list? From our daily experience driving across Gianyar and Ubud, the right answer comes down to three things: how many hours you actually have, where you are sleeping the night before, and how much you want to adjust stops along the way.",
+          },
+          {
+            type: 'p',
+            text: 'Instead of pushing everyone toward the longest trip, here is the honest comparison our local Balinese hosts share when guests message us.',
+          },
+        ],
+      },
+      {
+        heading: 'When an Ubud Half Day Tour Makes the Most Sense',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Our [Ubud half day tour](/half-day-bali-tour) is designed specifically for travelers with a shorter window—usually 4 to 5 hours door to door—who still want to experience Ubud’s core heritage and scenery without feeling rushed or spending the entire day in the car.',
+          },
+          {
+            type: 'ul',
+            items: [
+              {
+                label: 'Fixed, balanced highlights:',
+                text: 'One historic village temple (dating back to 944 AD), Tegenungan Waterfall, and the Subak valleys of Tegalalang Rice Terraces.',
+              },
+              {
+                label: 'Clear pickup windows:',
+                text: 'Choose from 08:00 AM, 09:00 AM, or 01:00 PM pickup from Ubud, Kuta, Legian, Seminyak, Canggu, Nusa Dua, or Uluwatu.',
+              },
+              {
+                label: 'Transparent inclusions:',
+                text: 'Net pricing ($40 per person for 2–10 guests, or $55 solo) already covers entry tickets to those three stops, a private air-conditioned car, English-speaking local driver/host, fuel, parking fees, mineral water, and a sarong for the temple visit. Lunch and personal expenses are excluded.',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'In practice, morning pickups (08:00 or 09:00 AM) feel cooler and quieter at both the village temple and Tegalalang. The 01:00 PM slot works well if you arrived late the night before or want a slow hotel breakfast first.',
+          },
+        ],
+      },
+      {
+        heading: 'When a Private Custom Tour Is the Better Fit',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'If you already have a wish list—say you want to skip stair-heavy waterfalls, linger over lunch, visit a specific temple, or combine cultural stops with activities like ATV, spa, or coffee tasting—a [private custom tour in Ubud](/custom-tour) gives you full control over pacing and route order.',
+          },
+          {
+            type: 'ul',
+            items: [
+              {
+                label: 'Flexible charter durations:',
+                text: 'Choose a half-day charter (4–5 hours), a full-day private charter (8–10 hours), or an extended day up to 12 hours.',
+              },
+              {
+                label: 'Route built around your hotel:',
+                text: 'Staying in South Bali versus central Ubud changes the smartest stop order to avoid traffic bottlenecks.',
+              },
+              {
+                label: 'Family and mobility friendly:',
+                text: 'Traveling with young children or older relatives? We can swap steep staircases for scenic viewpoints, gentler sacred sites, or relaxed town stops.',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'A [custom tour](/custom-tour) is also the better choice whenever you want to leave at a specific time (for example, 07:00 AM from South Bali to stay ahead of traffic) rather than sticking to standard departure slots.',
+          },
+        ],
+      },
+      {
+        heading: 'Quick Comparison: Half Day Tour vs. Custom Tour',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              {
+                label: 'Best for short schedules (4–5 hrs):',
+                text: 'Book the [Half Day Bali Tour](/half-day-bali-tour) if you want three classic stops bundled with entrance tickets ready to go.',
+              },
+              {
+                label: 'Best for personalized pace (4–12 hrs):',
+                text: 'Choose a [custom tour](/custom-tour) when you want to pick your own stops, add activities, or adapt the day for kids and grandparents.',
+              },
+              {
+                label: 'Privacy & comfort:',
+                text: 'Both options are 100% private—never shared with strangers—with an air-conditioned vehicle and a local English-speaking Balinese driver.',
+              },
+              {
+                label: 'Booking & cancellation transparency:',
+                text: 'Both come with net tax-inclusive pricing and no hidden fees. Cancellations made 48 hours before departure receive a 100% refund, while same-day cancellations incur a 100% fee.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Honest Advice From Local Drivers Before You Decide',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'We generally advise guests not to squeeze five or six locations into a half-day window—driving times around Ubud fluctuate with ceremonies and midday traffic, and rushing turns a great trip into a checklist. If your day only has 4 to 5 hours, three well-chosen highlights will always leave you with better memories than six hurried photo stops.',
+          },
+          {
+            type: 'p',
+            text: 'Conversely, do not overpay for a 10-hour charter on a jet-lagged arrival afternoon when a focused half-day morning or afternoon loop covers everything you genuinely want to see.',
+          },
+        ],
+      },
+      {
+        heading: 'How to Choose Your Trip Today',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Want an easy, ticket-included introduction to Ubud’s temple, waterfall, and rice terraces? Start with our [Half Day Bali Tour](/half-day-bali-tour). Ready to map out your own mix of stops, timing, and optional add-ons with our local team? Build your itinerary on our [custom tour](/custom-tour) page—we are always happy to review your route and suggest practical adjustments before you book.',
+          },
+        ],
+      },
+    ],
+    contentId: [
+      {
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Setiap minggu banyak tamu menanyakan hal yang sama sebelum tiba di Bali: sebaiknya memilih half day tour dengan rute siap pakai, atau menyusun jadwal privat sendiri? Berdasarkan pengalaman tim driver lokal kami di lapangan setiap hari di kawasan Ubud dan Gianyar, jawabannya bergantung pada tiga hal utama: berapa jam waktu luang Anda, di mana lokasi menginap Anda, dan seberapa fleksibel rute yang Anda inginkan.',
+          },
+          {
+            type: 'p',
+            text: 'Alih-alih langsung menyarankan paket terlama, berikut perbandingan jujur dari host lokal Bali kami agar Anda bisa memilih opsi yang paling pas.',
+          },
+        ],
+      },
+      {
+        heading: 'Kapan Half Day Tour Ubud Menjadi Pilihan Terbaik?',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Paket [half day tour Ubud](/half-day-bali-tour) dirancang khusus untuk wisatawan dengan jadwal terbatas—sekitar 4 sampai 5 jam perjalanan—yang tetap ingin menikmati ikon budaya dan alam Ubud tanpa terburu-buru atau menghabiskan seharian penuh di jalan.',
+          },
+          {
+            type: 'ul',
+            items: [
+              {
+                label: 'Rute ringkas dan seimbang:',
+                text: 'Mengunjungi pura desa kuno tahun 944 M, Air Terjun Tegenungan, serta hamparan Terasering Sawah Tegalalang dan sistem irigasi Subak.',
+              },
+              {
+                label: 'Pilihan jam jemput jelas:',
+                text: 'Tersedia slot 08:00 pagi, 09:00 pagi, atau 13:00 siang dari area Ubud, Kuta, Legian, Seminyak, Canggu, Nusa Dua, hingga Uluwatu.',
+              },
+              {
+                label: 'Harga & fasilitas transparan:',
+                text: 'Tarif bersih ($40 per orang untuk 2–10 tamu, atau $55 untuk solo) sudah mencakup tiket masuk ketiga destinasi, mobil AC privat, driver lokal berbahasa Inggris, BBM, parkir, air mineral, dan sarung untuk masuk pura. Makan siang dan pengeluaran pribadi tidak termasuk.',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Di lapangan, jam jemput pagi (08:00 atau 09:00) terasa paling sejuk dan lengang di area pura desa maupun Tegalalang. Sementara slot 13:00 cocok jika Anda baru tiba malam sebelumnya atau ingin menikmati sarapan santai di hotel terlebih dahulu.',
+          },
+        ],
+      },
+      {
+        heading: 'Kapan Sebaiknya Memilih Custom Tour Privat?',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Jika Anda sudah memiliki daftar destinasi impian sendiri—misalnya ingin menghindari tangga curam di air terjun, makan siang lebih lama, mengunjungi pura tertentu, atau menggabungkan wisata budaya dengan aktivitas tambahan seperti ATV, spa, atau mencicipi kopi—maka [custom tour Ubud](/custom-tour) memberi kebebasan penuh atas urutan rute dan ritme perjalanan.',
+          },
+          {
+            type: 'ul',
+            items: [
+              {
+                label: 'Durasi charter fleksibel:',
+                text: 'Pilih durasi half-day (4–5 jam), full-day privat (8–10 jam), atau extended day hingga 12 jam.',
+              },
+              {
+                label: 'Urutan rute mengikuti lokasi hotel:',
+                text: 'Berangkat dari Bali Selatan vs menginap di pusat Ubud memerlukan urutan pemberhentian berbeda agar terhindar dari kepadatan lalu lintas.',
+              },
+              {
+                label: 'Ramah keluarga & mobilitas:',
+                text: 'Bepergian bersama anak kecil atau orang tua? Kami bisa mengganti jalur bertangga tinggi dengan sudut pandang yang lebih landai atau situs budaya yang lebih santai.',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Memilih [paket custom tour privat](/custom-tour) juga lebih tepat apabila Anda ingin menentukan jam berangkat sendiri (misalnya pukul 07:00 pagi dari Bali Selatan untuk mendahului kemacetan).',
+          },
+        ],
+      },
+      {
+        heading: 'Perbandingan Singkat: Half Day Tour vs Custom Tour',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              {
+                label: 'Cocok untuk waktu singkat (4–5 jam):',
+                text: 'Pilih [Half Day Bali Tour](/half-day-bali-tour) jika Anda menginginkan tiga destinasi klasik yang tiket masuknya sudah langsung diurus.',
+              },
+              {
+                label: 'Cocok untuk jadwal personal (4–12 jam):',
+                text: 'Pilih [custom tour](/custom-tour) bila Anda ingin menentukan sendiri tujuan wisata, menambahkan aktivitas, atau menyesuaikan ritme untuk keluarga.',
+              },
+              {
+                label: 'Privasi & kenyamanan:',
+                text: 'Kedua opsi bersifat 100% privat—tidak digabung tamu lain—dengan mobil ber-AC dan driver lokal Bali berbahasa Inggris.',
+              },
+              {
+                label: 'Kebijakan transparan:',
+                text: 'Harga sudah bersih termasuk pajak tanpa biaya tersembunyi. Pembatalan 48 jam sebelum keberangkatan mendapatkan pengembalian dana penuh (100% refund), sedangkan pembatalan pada hari H dikenakan biaya 100%.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Saran Jujur dari Driver Lokal Sebelum Memesan',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Kami biasanya menyarankan tamu agar tidak memaksakan lima atau enam lokasi dalam durasi setengah hari—waktu tempuh di sekitar Ubud bisa berubah karena upacara adat dan arus lalu lintas siang hari. Dengan waktu 4 hingga 5 jam, tiga destinasi pilihan yang dinikmati santai selalu memberikan kenangan lebih baik dibanding tergesa-gesa mengejar foto.',
+          },
+          {
+            type: 'p',
+            text: 'Sebaliknya, Anda juga tidak perlu mengambil charter 10 jam di hari kedatangan yang masih lelah jika rute setengah hari sudah cukup mewakili tempat yang ingin Anda lihat.',
+          },
+        ],
+      },
+      {
+        heading: 'Pilih Rute Perjalanan Anda Sekarang',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Ingin pengenalan praktis ke pura desa, air terjun, dan terasering sawah Ubud lengkap dengan tiket masuk? Mulai dari [Half Day Bali Tour](/half-day-bali-tour). Ingin menyusun sendiri kombinasi destinasi, jam jemput, dan aktivitas tambahan bersama tim lokal kami? Rencanakan langsung di halaman [custom tour](/custom-tour)—kami siap meninjau rute Anda dan memberi saran praktis sebelum keberangkatan.',
           },
         ],
       },

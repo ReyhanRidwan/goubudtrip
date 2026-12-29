@@ -92,7 +92,9 @@ export default function BlogListPage({ onBackHome, onSelectArticle }: BlogListPa
                       loading="lazy"
                       decoding="async"
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ${
+                        article.imagePosition === 'lower' ? 'object-[center_72%]' : 'object-center'
+                      }`}
                     />
                     <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-stone-950/60 to-transparent" />
                     <span className="absolute top-3 left-3 px-2.5 py-1 bg-white/95 text-stone-900 font-mono text-[10px] uppercase tracking-wider font-bold rounded-sm shadow-sm">

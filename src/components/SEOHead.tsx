@@ -7,6 +7,7 @@ export interface SEOHeadProps {
   canonicalUrl: string;
   ogImage?: string;
   ogType?: string;
+  author?: string;
   noindex?: boolean;
   schemas?: Record<string, unknown>[];
 }
@@ -20,6 +21,7 @@ export default function SEOHead({
   canonicalUrl,
   ogImage = DEFAULT_OG_IMAGE,
   ogType = 'website',
+  author,
   noindex = false,
   schemas = [],
 }: SEOHeadProps) {
@@ -47,6 +49,7 @@ export default function SEOHead({
     };
 
     dedupeStaticMeta('meta[name="description"]', 'meta[name="description"][data-seo-managed="true"]');
+    dedupeStaticMeta('meta[name="author"]', 'meta[name="author"][data-seo-managed="true"]');
     dedupeStaticMeta('meta[name="robots"]', 'meta[name="robots"][data-seo-managed="true"]');
     dedupeStaticMeta('meta[property="og:type"]', 'meta[property="og:type"][data-seo-managed="true"]');
     dedupeStaticMeta('meta[property="og:site_name"]', 'meta[property="og:site_name"][data-seo-managed="true"]');
@@ -70,6 +73,7 @@ export default function SEOHead({
     <Helmet>
       <title>{title}</title>
       <meta name="description" content={description} data-seo-managed="true" />
+      {author && <meta name="author" content={author} data-seo-managed="true" />}
       <meta name="robots" content={robotsContent} data-seo-managed="true" />
       {!noindex && <link rel="canonical" href={canonicalUrl} data-seo-managed="true" />}
 
