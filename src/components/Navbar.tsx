@@ -6,7 +6,15 @@ import { optimizeCloudinaryUrl } from '../utils/image';
 
 export type { AppPage };
 
-type NavTabId = 'home' | 'tours' | 'custom-tour' | 'about' | 'gallery' | 'whyus' | 'contact';
+type NavTabId =
+  | 'home'
+  | 'tours'
+  | 'custom-tour'
+  | 'blog'
+  | 'about'
+  | 'gallery'
+  | 'whyus'
+  | 'contact';
 
 interface NavbarProps {
   activePage: AppPage;
@@ -45,6 +53,7 @@ export default function Navbar({ activePage, setActivePage, onBookNow }: NavbarP
           { id: 'home', label: 'Home' },
           { id: 'tours', label: 'Tour Packages' },
           { id: 'custom-tour', label: 'Customize Tour' },
+          { id: 'blog', label: 'Blog' },
           { id: 'about', label: 'About' },
           { id: 'gallery', label: 'Gallery' },
           { id: 'whyus', label: 'Why Us' },
@@ -54,6 +63,7 @@ export default function Navbar({ activePage, setActivePage, onBookNow }: NavbarP
           { id: 'home', label: 'Beranda' },
           { id: 'tours', label: 'Paket Tour' },
           { id: 'custom-tour', label: 'Custom Paket' },
+          { id: 'blog', label: 'Blog' },
           { id: 'about', label: 'Tentang Kami' },
           { id: 'gallery', label: 'Galeri' },
           { id: 'whyus', label: 'Keunggulan' },
@@ -61,7 +71,9 @@ export default function Navbar({ activePage, setActivePage, onBookNow }: NavbarP
         ];
 
   const isNavItemActive = (itemId: NavTabId) =>
-    activePage === itemId || (itemId === 'tours' && activePage === 'tour-detail');
+    activePage === itemId ||
+    (itemId === 'tours' && activePage === 'tour-detail') ||
+    (itemId === 'blog' && activePage === 'blog-detail');
 
   const handleNavClick = (pageId: AppPage) => {
     setActivePage(pageId);
@@ -111,7 +123,7 @@ export default function Navbar({ activePage, setActivePage, onBookNow }: NavbarP
           </a>
 
           {/* Desktop Links */}
-          <nav className="hidden lg:flex items-center space-x-5 xl:space-x-7" id="desktop-nav">
+          <nav className="hidden lg:flex items-center space-x-3.5 xl:space-x-6" id="desktop-nav">
             {menuItems.map((item) => {
               const active = isNavItemActive(item.id);
               const href = getPathForRoute(item.id);
@@ -123,7 +135,7 @@ export default function Navbar({ activePage, setActivePage, onBookNow }: NavbarP
                     e.preventDefault();
                     handleNavClick(item.id);
                   }}
-                  className={`text-[11px] uppercase tracking-[0.18em] font-mono font-semibold transition-all duration-300 cursor-pointer relative py-1 whitespace-nowrap ${
+                  className={`text-[11px] uppercase tracking-[0.14em] xl:tracking-[0.18em] font-mono font-semibold transition-all duration-300 cursor-pointer relative py-1 whitespace-nowrap ${
                     active
                       ? 'text-gold-700 font-bold'
                       : 'text-stone-700 hover:text-gold-700'

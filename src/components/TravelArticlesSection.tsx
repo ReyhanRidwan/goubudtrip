@@ -16,6 +16,15 @@ export default function TravelArticlesSection({
   onViewAllArticles,
 }: TravelArticlesSectionProps) {
   const { lang } = useLanguage();
+  const featuredArticles = [...BLOG_ARTICLES]
+    .map((article, index) => ({ article, index }))
+    .sort((a, b) => {
+      const dateCompare = b.article.datePublished.localeCompare(a.article.datePublished);
+      return dateCompare !== 0 ? dateCompare : b.index - a.index;
+    })
+    .slice(0, 3)
+    .map(({ article }) => article);
+  const remainingCount = Math.max(0, BLOG_ARTICLES.length - featuredArticles.length);
 
   return (
     <section
@@ -54,7 +63,7 @@ export default function TravelArticlesSection({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {BLOG_ARTICLES.map((article, idx) => {
+          {featuredArticles.map((article, idx) => {
             const title = lang === 'en' ? article.title : article.titleId;
             const excerpt = lang === 'en' ? article.excerpt : article.excerptId;
             const category = lang === 'en' ? article.category : article.categoryId;
@@ -85,11 +94,17 @@ export default function TravelArticlesSection({
                       src={optimizeCloudinaryUrl(article.image, 640)}
                       srcSet={getCloudinarySrcSet(article.image, [400, 640, 800])}
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      alt={getImageAltText(article.image, title, lang)}
+                      alt={article.imageAlt || getImageAltText(article.image, title, lang)}
                       loading="lazy"
                       decoding="async"
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ${
+                        article.imagePosition === 'lower'
+                          ? 'object-[center_72%]'
+                          : article.imagePosition === 'upper'
+                            ? 'object-top'
+                            : 'object-center'
+                      }`}
                     />
                     <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-stone-950/60 to-transparent" />
                     <span className="absolute top-3 left-3 px-2.5 py-1 bg-white/95 text-stone-900 font-mono text-[10px] uppercase tracking-wider font-bold rounded-sm shadow-sm">
@@ -131,6 +146,28 @@ export default function TravelArticlesSection({
             );
           })}
         </div>
+
+        {remainingCount > 0 && (
+          <div className="mt-10 text-center">
+            <a
+              href={getPathForRoute('blog')}
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onViewAllArticles) {
+                  e.preventDefault();
+                  onViewAllArticles();
+                }
+              }}
+              className="min-h-[48px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-sm bg-gold-600 hover:bg-gold-700 text-white font-mono text-xs uppercase tracking-[0.18em] font-bold shadow-sm hover:shadow-md transition-all"
+            >
+              <span>
+                {lang === 'en'
+                  ? `Read ${remainingCount} More Articles on Our Blog`
+                  : `Baca ${remainingCount} Artikel Lainnya di Blog`}
+              </span>
+              <ArrowRight size={15} />
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );

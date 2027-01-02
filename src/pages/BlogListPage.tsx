@@ -93,7 +93,11 @@ export default function BlogListPage({ onBackHome, onSelectArticle }: BlogListPa
                       decoding="async"
                       referrerPolicy="no-referrer"
                       className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ${
-                        article.imagePosition === 'lower' ? 'object-[center_72%]' : 'object-center'
+                        article.imagePosition === 'lower'
+                          ? 'object-[center_72%]'
+                          : article.imagePosition === 'upper'
+                            ? 'object-top'
+                            : 'object-center'
                       }`}
                     />
                     <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-stone-950/60 to-transparent" />

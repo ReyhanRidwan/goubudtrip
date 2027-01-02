@@ -27,7 +27,7 @@ export interface BlogArticle {
   readTimeId: string;
   image: string;
   imageAlt?: string;
-  imagePosition?: 'center' | 'lower';
+  imagePosition?: 'center' | 'lower' | 'upper';
   excerpt: string;
   excerptId: string;
   content: ArticleContentSection[];
@@ -1382,6 +1382,287 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           {
             type: 'p',
             text: 'Ingin pengenalan praktis ke pura desa, air terjun, dan terasering sawah Ubud lengkap dengan tiket masuk? Mulai dari [Half Day Bali Tour](/half-day-bali-tour). Ingin menyusun sendiri kombinasi destinasi, jam jemput, dan aktivitas tambahan bersama tim lokal kami? Rencanakan langsung di halaman [custom tour](/custom-tour)—kami siap meninjau rute Anda dan memberi saran praktis sebelum keberangkatan.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ubud-half-day-tour-routes-timing-local-tips',
+    slug: 'ubud-half-day-tour-routes-timing-local-tips',
+    title: 'Ubud Half Day Tour: How to See Ubud When You’re Short on Time',
+    titleId: 'Ubud Half Day Tour: How to See Ubud When You’re Short on Time',
+    seoTitle: 'Ubud Half Day Tour: Routes, Timing & Local Tips',
+    metaDescription:
+      'Short on time? Our Ubud half day tour covers temples, a waterfall and more, with flexible timing for Kuta, south Bali and airport guests.',
+    metaDescriptionId:
+      'Short on time? Our Ubud half day tour covers temples, a waterfall and more, with flexible timing for Kuta, south Bali and airport guests.',
+    category: 'Local Travel Tips',
+    categoryId: 'Local Travel Tips',
+    datePublished: '2027-01-01',
+    dateModified: '2027-01-01',
+    author: 'GoUbudTrip Local Team',
+    readTime: '4 min read',
+    readTimeId: '4 min read',
+    image:
+      'https://res.cloudinary.com/di6ziqvtp/image/upload/v1798545438/ubud-half-day-tour-local-guide-temple-visit.png',
+    imageAlt:
+      'A traveler wearing a temple sash with a friendly Balinese local guide during an Ubud half day tour',
+    imagePosition: 'upper',
+    excerpt:
+      'Only have a few hours to spare? An Ubud half day tour can work well, even if you’ve just landed, have a flight to catch or are staying down in Kuta.',
+    excerptId:
+      'Only have a few hours to spare? An Ubud half day tour can work well, even if you’ve just landed, have a flight to catch or are staying down in Kuta.',
+    relatedTourSlug: 'half-day-bali-tour',
+    relatedTourId: 'half-day-bali-temple-waterfall-terraces',
+    content: [
+      {
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Only have a few hours to spare? An Ubud half day tour can work well, even if you’ve just landed, have a flight to catch or are staying down in Kuta.',
+          },
+          {
+            type: 'p',
+            text: 'Based on our daily experience driving guests around Ubud, four to five hours is often enough for a taste of local life, culture and nature. The key is a plan that fits your schedule.',
+          },
+        ],
+      },
+      {
+        heading: 'What Can You See on a Half Day Bali Tour?',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'We keep the route simple and flexible. These are the stops we usually suggest:',
+          },
+          {
+            type: 'ul',
+            items: [
+              {
+                text: 'A traditional Balinese house, for a closer look at how local families live.',
+              },
+              {
+                text: 'A temple (pura), an important part of daily life in Bali.',
+              },
+              {
+                text: 'A kopi luwak tasting, if you’d like to try it.',
+              },
+              {
+                text: 'A waterfall, for some fresh air and greenery.',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Have something particular in mind? Tell us, and we can adjust the day around you. You can see how we arrange our [Ubud half day tour](/half-day-bali-tour) before you decide.',
+          },
+        ],
+      },
+      {
+        heading: 'The Best Time for a Short Ubud Itinerary',
+        paragraphs: [],
+        blocks: [
+          { type: 'h3', text: 'Morning departure (our recommendation)' },
+          {
+            type: 'p',
+            text: 'We like to set off at 7:00 am, or 8:00 am at the latest. With this schedule, we usually head back at around 3:00 pm.',
+          },
+          { type: 'h3', text: 'Afternoon departure' },
+          {
+            type: 'p',
+            text: 'Not a morning person, or busy until lunch? We can start at around 1:00 pm and finish at about 5:00 or 6:00 pm, depending on traffic.',
+          },
+        ],
+      },
+      {
+        heading: 'Can You Join From Kuta or South Bali?',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Yes, you can. If you’re staying in Kuta or elsewhere in the south, we recommend leaving at 7:00 or 8:00 am at the latest.',
+          },
+          {
+            type: 'p',
+            text: 'Traffic in Bali can be hard to predict. We stay flexible and don’t watch the clock too strictly when the roads slow us down.',
+          },
+        ],
+      },
+      {
+        heading: 'Arriving at or Leaving From the Airport?',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'If you’ve just landed and have some time to fill, we can arrange your tour straight from the airport.',
+          },
+          {
+            type: 'p',
+            text: 'Flying out later? We can also finish your tour with an airport drop-off. Just share your flight time and plans, so our team can work out a schedule that fits.',
+          },
+        ],
+      },
+      {
+        heading: 'Quick Tips Before You Book',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              { text: 'Choose a morning start if you can.' },
+              {
+                text: 'Leave by 8:00 am at the latest if you’re coming from the south and want a morning tour.',
+              },
+              {
+                text: 'Tell us about flights, reservations or other appointments in advance.',
+              },
+              {
+                text: 'Allow some breathing room, because traffic can change your finishing time.',
+              },
+              { text: 'Let us know which stops matter most to you.' },
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Plan Your Ubud Half Day Tour With Us',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Every guest has a different schedule, and your tour can reflect that. Send GoUbudTrip your pickup location, available hours and wish list, and we’ll be happy to talk through the options.',
+          },
+          {
+            type: 'p',
+            text: 'There’s no rush to decide. When you’re ready, [ask us about your half day trip](/half-day-bali-tour) and we’ll help you plan it.',
+          },
+        ],
+      },
+    ],
+    contentId: [
+      {
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Only have a few hours to spare? An Ubud half day tour can work well, even if you’ve just landed, have a flight to catch or are staying down in Kuta.',
+          },
+          {
+            type: 'p',
+            text: 'Based on our daily experience driving guests around Ubud, four to five hours is often enough for a taste of local life, culture and nature. The key is a plan that fits your schedule.',
+          },
+        ],
+      },
+      {
+        heading: 'What Can You See on a Half Day Bali Tour?',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'We keep the route simple and flexible. These are the stops we usually suggest:',
+          },
+          {
+            type: 'ul',
+            items: [
+              {
+                text: 'A traditional Balinese house, for a closer look at how local families live.',
+              },
+              {
+                text: 'A temple (pura), an important part of daily life in Bali.',
+              },
+              {
+                text: 'A kopi luwak tasting, if you’d like to try it.',
+              },
+              {
+                text: 'A waterfall, for some fresh air and greenery.',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Have something particular in mind? Tell us, and we can adjust the day around you. You can see how we arrange our [Ubud half day tour](/half-day-bali-tour) before you decide.',
+          },
+        ],
+      },
+      {
+        heading: 'The Best Time for a Short Ubud Itinerary',
+        paragraphs: [],
+        blocks: [
+          { type: 'h3', text: 'Morning departure (our recommendation)' },
+          {
+            type: 'p',
+            text: 'We like to set off at 7:00 am, or 8:00 am at the latest. With this schedule, we usually head back at around 3:00 pm.',
+          },
+          { type: 'h3', text: 'Afternoon departure' },
+          {
+            type: 'p',
+            text: 'Not a morning person, or busy until lunch? We can start at around 1:00 pm and finish at about 5:00 or 6:00 pm, depending on traffic.',
+          },
+        ],
+      },
+      {
+        heading: 'Can You Join From Kuta or South Bali?',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Yes, you can. If you’re staying in Kuta or elsewhere in the south, we recommend leaving at 7:00 or 8:00 am at the latest.',
+          },
+          {
+            type: 'p',
+            text: 'Traffic in Bali can be hard to predict. We stay flexible and don’t watch the clock too strictly when the roads slow us down.',
+          },
+        ],
+      },
+      {
+        heading: 'Arriving at or Leaving From the Airport?',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'If you’ve just landed and have some time to fill, we can arrange your tour straight from the airport.',
+          },
+          {
+            type: 'p',
+            text: 'Flying out later? We can also finish your tour with an airport drop-off. Just share your flight time and plans, so our team can work out a schedule that fits.',
+          },
+        ],
+      },
+      {
+        heading: 'Quick Tips Before You Book',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              { text: 'Choose a morning start if you can.' },
+              {
+                text: 'Leave by 8:00 am at the latest if you’re coming from the south and want a morning tour.',
+              },
+              {
+                text: 'Tell us about flights, reservations or other appointments in advance.',
+              },
+              {
+                text: 'Allow some breathing room, because traffic can change your finishing time.',
+              },
+              { text: 'Let us know which stops matter most to you.' },
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Plan Your Ubud Half Day Tour With Us',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Every guest has a different schedule, and your tour can reflect that. Send GoUbudTrip your pickup location, available hours and wish list, and we’ll be happy to talk through the options.',
+          },
+          {
+            type: 'p',
+            text: 'There’s no rush to decide. When you’re ready, [ask us about your half day trip](/half-day-bali-tour) and we’ll help you plan it.',
           },
         ],
       },

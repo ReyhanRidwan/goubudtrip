@@ -172,7 +172,11 @@ export default function BlogDetailPage({
             decoding="async"
             referrerPolicy="no-referrer"
             className={`w-full h-[240px] sm:h-[360px] md:h-[420px] object-cover ${
-              article.imagePosition === 'lower' ? 'object-[center_72%]' : 'object-center'
+              article.imagePosition === 'lower'
+                ? 'object-[center_72%]'
+                : article.imagePosition === 'upper'
+                  ? 'object-top'
+                  : 'object-center'
             }`}
           />
         </figure>
